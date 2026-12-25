@@ -1,0 +1,275 @@
+[
+  {
+    "name": "GetEligibleHierarchies",
+    "description": "Retrieve eligible corporate hierarchies based on financial criteria and company information.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetEligibleHierarchies/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetEligibleHierarchies\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetEligibleHierarchies/V2\":{\"post\":{\"summary\":\"Retrieve eligible corporate hierarchies based on financial criteria and company information.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/GetEligibleHierarchies.yaml\"}}"
+  },
+  {
+    "name": "CreateCorporate",
+    "description": "Create a corporate entity and manage its details, accounts, employee products and settlement rules.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/CreateCorporate/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"CreateCorporate\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/CreateCorporate/V2\":{\"post\":{\"summary\":\"Create a corporate entity and manage its details, accounts, employee products and settlement rules.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/CreateCorporate.yaml\"}}"
+  },
+  {
+    "name": "AddCorporateAccounts",
+    "description": "Add new accounts to an existing corporate entity.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/AddCorporateAccounts/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"AddCorporateAccounts\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/AddCorporateAccounts/V2\":{\"post\":{\"summary\":\"Add new accounts to an existing corporate entity.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/AddCorporateAccounts.yaml\"}}"
+  },
+  {
+    "name": "GetCorporateDetails",
+    "description": "Retrieve corporate details by corporate ID, including addresses, contacts and product selections.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetCorporateDetails/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetCorporateDetails\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetCorporateDetails/V2\":{\"post\":{\"summary\":\"Retrieve corporate details by corporate ID, including addresses, contacts and product selections.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/GetCorporateDetails.yaml\"}}"
+  },
+  {
+    "name": "SearchCorporate",
+    "description": "Search corporate entities using institution, hierarchy code, corporate name or corporate ID.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/SearchCorporate/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"SearchCorporate\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/SearchCorporate/V2\":{\"post\":{\"summary\":\"Search corporate entities using institution, hierarchy code, corporate name or corporate ID.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/SearchCorporate.yaml\"}}"
+  },
+  {
+    "name": "SetCorporateDetails",
+    "description": "Update corporate information, addresses, documents, contacts, signatories and employee products.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/SetCorporateDetails/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"SetCorporateDetails\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/SetCorporateDetails/V2\":{\"post\":{\"summary\":\"Update corporate information, addresses, documents, contacts, signatories and employee products.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/SetCorporateDetails.yaml\"}}"
+  },
+  {
+    "name": "UpdateCorporateStatus",
+    "description": "Cancel or reinstate a corporate status; cancellation can propagate to sub-corporates and optionally linked cards and accounts.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCorporateStatus/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCorporateStatus\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCorporateStatus/V2\":{\"post\":{\"summary\":\"Cancel or reinstate a corporate status; cancellation can propagate to sub-corporates and optionally linked cards and accounts.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/UpdateCorporateStatus.yaml\"}}"
+  },
+  {
+    "name": "GetCorporateHierarchy",
+    "description": "Retrieve the sub-corporates under a specified corporate ID.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetCorporateHierarchy/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetCorporateHierarchy\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetCorporateHierarchy/V2\":{\"post\":{\"summary\":\"Retrieve the sub-corporates under a specified corporate ID.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/GetCorporateHierarchyV2.yaml\"}}"
+  },
+  {
+    "name": "GetCorporateSelectedProducts",
+    "description": "Retrieve products and packs selected by a corporate for its employees.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetCorporateSelectedProducts/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetCorporateSelectedProducts\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetCorporateSelectedProducts/V2\":{\"post\":{\"summary\":\"Retrieve products and packs selected by a corporate for its employees.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/GetCorporateSelectedProductsV2.yaml\"}}"
+  },
+  {
+    "name": "SetCorpDomain",
+    "description": "Set the corporate domain.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/SetCorpDomain/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"SetCorpDomain\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/SetCorpDomain/V2\":{\"post\":{\"summary\":\"Set the corporate domain.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/SetCorpDomain.yaml\"}}"
+  },
+  {
+    "name": "GetCorpDomain",
+    "description": "Retrieve the corporate domain for a product.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetCorpDomain/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetCorpDomain\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetCorpDomain/V2\":{\"post\":{\"summary\":\"Retrieve the corporate domain for a product.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/GetCorpDomain.yaml\"}}"
+  },
+  {
+    "name": "SearchTransactions",
+    "description": "Search transactions performed by a client.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/SearchTransactions/V4",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"SearchTransactions\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/SearchTransactions/V4\":{\"post\":{\"summary\":\"Search transactions performed by a client.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/SearchTransactions.yaml\"}}"
+  },
+  {
+    "name": "UpdateCollaboratorAuthenticationCode",
+    "description": "Consult or update the collaborator 3DS authentication code for e-commerce purchases.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCollaboratorAuthenticationCode/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCollaboratorAuthenticationCode\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCollaboratorAuthenticationCode/V2\":{\"post\":{\"summary\":\"Consult or update the collaborator 3DS authentication code for e-commerce purchases.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/UpdateCollaboratorAuthenticationCode.yaml\"}}"
+  },
+  {
+    "name": "GetCardCharacteristics",
+    "description": "Retrieve card characteristics, including employee and product information.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetCardCharacteristics/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetCardCharacteristics\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetCardCharacteristics/V2\":{\"post\":{\"summary\":\"Retrieve card characteristics, including employee and product information.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/GetCardCharacteristicsV2.yaml\"}}"
+  },
+  {
+    "name": "GetSummaryCardTransactions",
+    "description": "Retrieve a summary of card transactions based on corporate, card and date criteria.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetSummaryCardTransactions/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetSummaryCardTransactions\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetSummaryCardTransactions/V2\":{\"post\":{\"summary\":\"Retrieve a summary of card transactions based on corporate, card and date criteria.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/GetSummaryCardTransactionsV2.yaml\"}}"
+  },
+  {
+    "name": "TokenAuthentication",
+    "description": "Authenticate user credentials and obtain a token.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/TokenAuthentication",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"TokenAuthentication\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/TokenAuthentication\":{\"post\":{\"summary\":\"Authenticate user credentials and obtain a token.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Corporate\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/corporate/api/schemas/tokenAuthentication.yaml\"}}"
+  },
+  {
+    "name": "SetCustomerDetail",
+    "description": "Create or update customer details.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/SetCustomerDetail/V3",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"SetCustomerDetail\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/SetCustomerDetail/V3\":{\"post\":{\"summary\":\"Create or update customer details.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/SetCustomerDetailV3POST.yaml\"}}"
+  },
+  {
+    "name": "GetCustomerDetails",
+    "description": "Retrieve customer details using flexible customer identification criteria.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetCustomerDetails/V3",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetCustomerDetails\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetCustomerDetails/V3\":{\"post\":{\"summary\":\"Retrieve customer details using flexible customer identification criteria.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/GetCustomerDetailsV3Post.yaml\"}}"
+  },
+  {
+    "name": "CheckCorporateContactInformation",
+    "description": "Check whether a corporate administrator is valid in the corporate database.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/CheckCorporateContactInformation/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"CheckCorporateContactInformation\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/CheckCorporateContactInformation/V2\":{\"post\":{\"summary\":\"Check whether a corporate administrator is valid in the corporate database.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/CheckCorporateContactInformationV2.yaml\"}}"
+  },
+  {
+    "name": "UpdateCustomerDemog",
+    "description": "Update customer demographic data.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCustomerDemog/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCustomerDemog\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCustomerDemog/V2\":{\"post\":{\"summary\":\"Update customer demographic data.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateCustomerDemogV2.yaml\"}}"
+  },
+  {
+    "name": "UpdateCustomerCategory",
+    "description": "Change the customer category or classification.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCustomerCategory/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCustomerCategory\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCustomerCategory/V2\":{\"post\":{\"summary\":\"Change the customer category or classification.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateCustomerCategoryV2.yaml\"}}"
+  },
+  {
+    "name": "UpdateCustomerName",
+    "description": "Update the name of an existing customer.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCustomerName/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCustomerName\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCustomerName/V2\":{\"post\":{\"summary\":\"Update the name of an existing customer.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateCustomerNameV2.yaml\"}}"
+  },
+  {
+    "name": "UpdateCustomerEmail",
+    "description": "Set or update the customer email address.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCustomerEmail/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCustomerEmail\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCustomerEmail/V2\":{\"post\":{\"summary\":\"Set or update the customer email address.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateCustomerEmailV2POST.yaml\"}}"
+  },
+  {
+    "name": "UpdateCustomerPhoneNumber",
+    "description": "Update the telephone number of an existing customer.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCustomerPhoneNumber/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCustomerPhoneNumber\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCustomerPhoneNumber/V2\":{\"post\":{\"summary\":\"Update the telephone number of an existing customer.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateCustomerPhoneNumberV2.yaml\"}}"
+  },
+  {
+    "name": "UpdateCustomerStatus",
+    "description": "Update the status of a customer in the system.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCustomerStatus/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCustomerStatus\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCustomerStatus/V2\":{\"post\":{\"summary\":\"Update the status of a customer in the system.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateCustomerStatus.yaml\"}}"
+  },
+  {
+    "name": "UpdateAddress",
+    "description": "Update the address of an existing customer or card.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateAddress/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateAddress\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateAddress/V2\":{\"post\":{\"summary\":\"Update the address of an existing customer or card.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateAddressV2POST.yaml\"}}"
+  },
+  {
+    "name": "GetEventNotificationList",
+    "description": "Retrieve notification events, channels, activation status and preferences.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetEventNotificationList/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetEventNotificationList\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetEventNotificationList/V2\":{\"post\":{\"summary\":\"Retrieve notification events, channels, activation status and preferences.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/GetEventNotificationListV2.yaml\"}}"
+  },
+  {
+    "name": "UpdateEventNotification",
+    "description": "Activate or deactivate notification events or channels and set channel preferences.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateEventNotification/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateEventNotification\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateEventNotification/V2\":{\"post\":{\"summary\":\"Activate or deactivate notification events or channels and set channel preferences.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateEventNotificationV2.yaml\"}}"
+  },
+  {
+    "name": "UpdateAlertService",
+    "description": "Disable an alert service or update its minimum threshold.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateAlertService/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateAlertService\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateAlertService/V2\":{\"post\":{\"summary\":\"Disable an alert service or update its minimum threshold.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateAlertServiceV2.yaml\"}}"
+  },
+  {
+    "name": "ImportCollaborators",
+    "description": "Import a list of employees for a corporate entity.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/ImportCollaborators/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"ImportCollaborators\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/ImportCollaborators/V2\":{\"post\":{\"summary\":\"Import a list of employees for a corporate entity.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/ImportCollaboratorsV2.yaml\"}}"
+  },
+  {
+    "name": "SearchCollaborators",
+    "description": "Retrieve non-client employees for a corporate entity.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/SearchCollaborators/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"SearchCollaborators\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/SearchCollaborators/V2\":{\"post\":{\"summary\":\"Retrieve non-client employees for a corporate entity.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/SearchCollaboratorsV2.yaml\"}}"
+  },
+  {
+    "name": "InitiateCollaboratorSubscription",
+    "description": "Initiate a collaborator subscription.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/InitiateCollaboratorSubscription/V3",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"InitiateCollaboratorSubscription\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/InitiateCollaboratorSubscription/V3\":{\"post\":{\"summary\":\"Initiate a collaborator subscription.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/InitiateCollaboratorSubscription.yaml\"}}"
+  },
+  {
+    "name": "GetCollaboratorInitiatedSubscription",
+    "description": "Retrieve subscription requests initiated for a collaborator, including their status and details.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/GetCollaboratorInitiatedSubscription/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"GetCollaboratorInitiatedSubscription\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/GetCollaboratorInitiatedSubscription/V2\":{\"post\":{\"summary\":\"Retrieve subscription requests initiated for a collaborator, including their status and details.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/GetCollaboratorInitiatedSubscriptionV2.yaml\"}}"
+  },
+  {
+    "name": "UpdateCollaboratorSubscriptionStatus",
+    "description": "Update the status of collaborator subscriptions.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/UpdateCollaboratorSubscriptionStatus/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"UpdateCollaboratorSubscriptionStatus\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/UpdateCollaboratorSubscriptionStatus/V2\":{\"post\":{\"summary\":\"Update the status of collaborator subscriptions.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateCollaboratorSubscriptionStatusV2.yaml\"}}"
+  },
+  {
+    "name": "DeleteCollaboratorSubscription",
+    "description": "Delete one or all eligible non-finalized collaborator subscriptions.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/DeleteCollaboratorSubscription/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"DeleteCollaboratorSubscription\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/DeleteCollaboratorSubscription/V2\":{\"post\":{\"summary\":\"Delete one or all eligible non-finalized collaborator subscriptions.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/DeleteCollaboratorSubscriptionV2.yaml\"}}"
+  },
+  {
+    "name": "CheckDeduplicationControl",
+    "description": "Check for matching client records before submitting a new application.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/CheckDeduplicationControl/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"CheckDeduplicationControl\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/CheckDeduplicationControl/V2\":{\"post\":{\"summary\":\"Check for matching client records before submitting a new application.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/CheckDeduplicationControl.yaml\"}}"
+  },
+  {
+    "name": "updateCustomerDetails",
+    "description": "Update existing customer details.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/updateCustomerDetails/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"updateCustomerDetails\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/updateCustomerDetails/V2\":{\"post\":{\"summary\":\"Update existing customer details.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/UpdateCustomerDetails.yaml\"}}"
+  },
+  {
+    "name": "SetObjectMemo",
+    "description": "Capture a memo for an entity ID and entity code.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/SetObjectMemo/V2",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"SetObjectMemo\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/SetObjectMemo/V2\":{\"post\":{\"summary\":\"Capture a memo for an entity ID and entity code.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/SetObjectMemo.yaml\"}}"
+  },
+  {
+    "name": "SearchObjectMemo",
+    "description": "Retrieve memos linked to an entity ID and entity code.",
+    "version": "v3.5",
+    "upstreamUrl": "https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest/SearchObjectMemo/V3",
+    "openapiDocument": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"SearchObjectMemo\",\"version\":\"3.5.5\"},\"servers\":[{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/PowerCardConnectApi/rest\"}],\"paths\":{\"/SearchObjectMemo/V3\":{\"post\":{\"summary\":\"Retrieve memos linked to an entity ID and entity code.\",\"responses\":{\"200\":{\"description\":\"Documented successful response; see source documentation for schemas.\"}},\"tags\":[\"Issuer\",\"Customer Management\"]}}},\"x-powercard-version-family\":\"v3.5\",\"externalDocs\":{\"url\":\"https://sandbox.connectapi.hps-worldwide.com/hps/3.5.5/issuer/customer_management/api/schemas/SearchObjectMemo.yaml\"}}"
+  }
+]

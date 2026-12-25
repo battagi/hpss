@@ -1,0 +1,29 @@
+$kind: http-request
+description: The independent client has no rate policy. Its success while the main key is exhausted shows that quotas are scoped to one key and API version.
+url: "{{baseUrl}}/gateway/{{versionId}}/ping"
+method: GET
+headers:
+  X-API-Key: "{{independentKey}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      (() => {
+        ['versionId','keyId','clientKey'].forEach(name => {
+          if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');
+        });
+      })();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      (() => {
+        pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));
+        if (pm.response.code === 200) {
+          const demoBody = pm.response.json();
+          pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));
+          pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));
+        }
+      })();
+    language: text/javascript
+order: 8000

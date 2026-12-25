@@ -1,0 +1,9 @@
+# Build with -Poracle. This selects Oracle instead of H2, not an additional database.
+spring:
+  datasource:
+    url: ${APIM_DB_URL}
+    username: ${APIM_DB_USERNAME}
+    password: ${APIM_DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+apim:
+  cookie-secure: true

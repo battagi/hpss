@@ -1,0 +1,3 @@
+$kind: collection
+description: "One token capacity with refill after five seconds: accept, reject, recover. A 5/20s token bucket would refill one token every four seconds and is not equivalent to a sliding window."
+order: 5000

@@ -1,0 +1,1932 @@
+{
+  "info": {
+    "_postman_id": "a24d792e-6385-4b54-bb60-d9672ebde021",
+    "name": "PowerConnect APIM - Rate Limiting Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Local, repeatable rate limiting demonstration through the actual PowerConnect gateway. Import the matching environment, select it, and run the collection once with one iteration and zero request delay. Setup creates fictional API/version/key records and never sends email. Main presentation: folder 02, using Sliding Window 5 requests/20 seconds. Other folders demonstrate all four implemented algorithms with policy settings documented in each request. No passwords, client keys or tokens are embedded in this collection. Current 429 responses intentionally have an empty body; use Status, Headers and Test Results, plus Gateway events in the website. See docs/POSTMAN_RATE_LIMITING.md."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "(() => {",
+          "  if (!pm.environment.get('baseUrl')) throw new Error('Import and select the PowerConnect local environment first.');",
+          "})();"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Setup",
+      "description": "Run first, in order. Creates a fresh fictional demo API/version and two client keys. Credentials are read from the selected local environment.",
+      "item": [
+        {
+          "name": "01 - Sign in as Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "description": "Uses the credentials in the selected local environment. Generated credentials and tokens stay in that environment and are never printed by scripts.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{loginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  const demoNeeded = ['baseUrl', 'upstreamUrl', 'adminEmail', 'adminPassword'];",
+                  "  demoNeeded.forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Select the local environment and set ' + name + ' before running Setup.');",
+                  "  });",
+                  "  ['accessToken','ownerId','apiId','versionId','keyId','clientKey','independentKeyId','independentKey','retryAtMs','retryAfterSeconds'].forEach(name => pm.environment.set(name, ''));",
+                  "  pm.environment.set('demoSuffix', Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7));",
+                  "  pm.environment.set('keyExpiresAt', new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString());",
+                  "  pm.variables.set('loginBody', JSON.stringify({email: pm.environment.get('adminEmail'), password: pm.environment.get('adminPassword')}));",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Admin login succeeds', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code < 200 || pm.response.code >= 300) { pm.execution.setNextRequest(null); throw new Error('Setup request failed. Check application startup and local environment values.'); }",
+                  "  const demoBody = pm.response.json();",
+                  "  const demoValid = typeof demoBody.accessToken === 'string' && demoBody.accessToken.length > 0 && demoBody.user && typeof demoBody.user.id === 'string';",
+                  "  pm.test('Login supplies an access token and account ID', () => pm.expect(Boolean(demoValid)).to.eql(true));",
+                  "  if (!demoValid) { pm.execution.setNextRequest(null); throw new Error('Login response does not contain the expected fields.'); }",
+                  "  pm.environment.set('accessToken', demoBody.accessToken);",
+                  "  pm.environment.set('ownerId', demoBody.user.id);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Create fictional demo API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/catalog",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Rate Demo {{demoSuffix}}\",\n  \"description\": \"Fictional local upstream for the manager's rate limiting demonstration.\",\n  \"enabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Fictional API is created', () => pm.expect([200,201]).to.include(pm.response.code));",
+                  "  if (pm.response.code < 200 || pm.response.code >= 300) { pm.execution.setNextRequest(null); throw new Error('Setup request failed. Check application startup and local environment values.'); }",
+                  "  const demoBody = pm.response.json();",
+                  "  pm.test('API ID is available', () => pm.expect(typeof demoBody.id === 'string' && demoBody.id.length > 0).to.eql(true));",
+                  "  pm.environment.set('apiId', demoBody.id);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Add demo API version",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/catalog/{{apiId}}/versions",
+            "description": "upstreamUrl is an address reachable by the backend. Native default: http://localhost:9099/echo. Docker: http://upstream:9099/echo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"v1\",\n  \"upstreamUrl\": \"{{upstreamUrl}}\",\n  \"enabled\": true,\n  \"timeoutMs\": 3000,\n  \"openapiDocument\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Demo version is created', () => pm.expect([200,201]).to.include(pm.response.code));",
+                  "  if (pm.response.code < 200 || pm.response.code >= 300) { pm.execution.setNextRequest(null); throw new Error('Setup request failed. Check application startup and local environment values.'); }",
+                  "  const demoBody = pm.response.json();",
+                  "  pm.test('Version ID is available', () => pm.expect(typeof demoBody.id === 'string' && demoBody.id.length > 0).to.eql(true));",
+                  "  pm.environment.set('versionId', demoBody.id);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Issue main demo client key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/keys",
+            "description": "The key is permitted for this fictional version and expires after 24 hours. The raw secret is saved only to the selected environment.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Main Postman {{demoSuffix}}\",\n  \"applicationName\": \"Main presentation client\",\n  \"ownerId\": \"{{ownerId}}\",\n  \"expiresAt\": \"{{keyExpiresAt}}\",\n  \"versionIds\": [\n    \"{{versionId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Demo client key is issued', () => pm.expect([200,201]).to.include(pm.response.code));",
+                  "  if (pm.response.code < 200 || pm.response.code >= 300) { pm.execution.setNextRequest(null); throw new Error('Setup request failed. Check application startup and local environment values.'); }",
+                  "  const demoBody = pm.response.json();",
+                  "  const demoValid = demoBody.key && typeof demoBody.key.id === 'string' && typeof demoBody.secret === 'string' && demoBody.secret.length > 0;",
+                  "  pm.test('Key metadata and one-time secret are available', () => pm.expect(Boolean(demoValid)).to.eql(true));",
+                  "  if (!demoValid) { pm.execution.setNextRequest(null); throw new Error('Key issuance response does not contain the expected fields.'); }",
+                  "  pm.environment.set('keyId', demoBody.key.id);",
+                  "  pm.environment.set('clientKey', demoBody.secret);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Issue independent client key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/keys",
+            "description": "The key is permitted for this fictional version and expires after 24 hours. The raw secret is saved only to the selected environment.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Independent Postman {{demoSuffix}}\",\n  \"applicationName\": \"Independent presentation client\",\n  \"ownerId\": \"{{ownerId}}\",\n  \"expiresAt\": \"{{keyExpiresAt}}\",\n  \"versionIds\": [\n    \"{{versionId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Demo client key is issued', () => pm.expect([200,201]).to.include(pm.response.code));",
+                  "  if (pm.response.code < 200 || pm.response.code >= 300) { pm.execution.setNextRequest(null); throw new Error('Setup request failed. Check application startup and local environment values.'); }",
+                  "  const demoBody = pm.response.json();",
+                  "  const demoValid = demoBody.key && typeof demoBody.key.id === 'string' && typeof demoBody.secret === 'string' && demoBody.secret.length > 0;",
+                  "  pm.test('Key metadata and one-time secret are available', () => pm.expect(Boolean(demoValid)).to.eql(true));",
+                  "  if (!demoValid) { pm.execution.setNextRequest(null); throw new Error('Key issuance response does not contain the expected fields.'); }",
+                  "  pm.environment.set('independentKeyId', demoBody.key.id);",
+                  "  pm.environment.set('independentKey', demoBody.secret);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01 - Before rate limiting",
+      "description": "Six gateway calls succeed with no policy configured. This is a functional baseline, not a throughput benchmark.",
+      "item": [
+        {
+          "name": "01 - Remove main client's rate policy",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/rate-policies/{{keyId}}/{{versionId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('No rate policy is configured for the main demo client', () => pm.expect([200,204]).to.include(pm.response.code));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Without limit - request 1 is accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Without limit - request 2 is accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Without limit - request 3 is accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Without limit - request 4 is accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 - Without limit - request 5 is accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 - Without limit - request 6 is accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Manager demo - Sliding Window (5 in 20 seconds)",
+      "description": "Run this folder with one iteration and zero request delay. Proves five admissions, a sixth rejection, another client's independence, recovery and recorded events. Saving the policy resets the counter; do not re-save it between calls.",
+      "item": [
+        {
+          "name": "01 - Set Sliding Window to 5 requests per 20 seconds",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rate-policies/{{keyId}}/{{versionId}}",
+            "description": "Apply once before sending the numbered requests. Saving the policy clears this key/version budget. Do not send this request between gateway calls.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"algorithm\": \"SLIDING_WINDOW_LOG\",\n  \"quota\": 5,\n  \"seconds\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  pm.environment.set('retryAtMs', '');",
+                  "  pm.environment.set('retryAfterSeconds', '');",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Policy saved and its admission state reset', () => pm.expect([200,204]).to.include(pm.response.code));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Allowed request 1 of 5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Allowed request 2 of 5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Allowed request 3 of 5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Allowed request 4 of 5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 - Allowed request 5 of 5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 - Sixth request is blocked - 429",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "This is the screenshot to show the manager: HTTP 429, a positive Retry-After header, and passing Test Results. Run the numbered calls quickly so all five previous admissions are still within the last 20 seconds.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Excess request is blocked (429 Too Many Requests)', () => pm.response.to.have.status(429));",
+                  "  const demoRetrySeconds = Number(pm.response.headers.get('Retry-After'));",
+                  "  pm.test('Retry-After provides a positive whole number of seconds', () => pm.expect(Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20).to.eql(true));",
+                  "  pm.test('Blocked response is not cacheable', () => pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'));",
+                  "  pm.test('Current gateway returns an empty rejection body', () => pm.expect(pm.response.text()).to.eql(''));",
+                  "  if (pm.response.code === 429 && Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20) {",
+                  "    pm.environment.set('retryAfterSeconds', String(demoRetrySeconds));",
+                  "    pm.environment.set('retryAtMs', String(Date.now() + demoRetrySeconds * 1000 + 200));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 - Another client still succeeds",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{independentKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "The independent client has no rate policy. Its success while the main key is exhausted shows that quotas are scoped to one key and API version.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 - Wait for Retry-After, then recover - 200",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "The pre-request script waits until the preceding Retry-After duration has passed, then sends this request. This works in the Runner and when sent individually. It takes at most about 20 seconds.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  const demoRetryAt = Number(pm.environment.get('retryAtMs'));",
+                  "  if (!Number.isFinite(demoRetryAt) || demoRetryAt <= 0) throw new Error('Run the preceding rejection request first.');",
+                  "  const demoWaitMs = Math.max(0, demoRetryAt - Date.now());",
+                  "  if (demoWaitMs > 25000) throw new Error('Retry time exceeds this demo range; run the preceding rejection request again.');",
+                  "  setTimeout(() => {}, demoWaitMs);",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 - Show recorded rate limit events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/events",
+            "description": "The main client/version has at least one HTTP 429 with rejectionReason RATE_LIMIT_EXCEEDED. The same event appears in the website's Gateway events screen after Refresh."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Gateway events are available', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoEvents = pm.response.json();",
+                  "    const demoHasRejection = Array.isArray(demoEvents) && demoEvents.some(event => event.callerId === pm.environment.get('keyId') && event.apiVersionId === pm.environment.get('versionId') && event.httpStatus === 429 && event.rejectionReason === 'RATE_LIMIT_EXCEEDED');",
+                  "    pm.test('This demo has a recorded RATE_LIMIT_EXCEEDED event', () => pm.expect(demoHasRejection).to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Fixed Window (5 in 20 seconds)",
+      "description": "A separate policy reset and burst. The first request waits at most five seconds to avoid starting near a fixed-window boundary. Run this folder with zero request delay.",
+      "item": [
+        {
+          "name": "01 - Set Fixed Window to 5 requests per 20 seconds",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rate-policies/{{keyId}}/{{versionId}}",
+            "description": "Apply once before sending the numbered requests. Saving the policy clears this key/version budget. Do not send this request between gateway calls.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"algorithm\": \"FIXED_WINDOW\",\n  \"quota\": 5,\n  \"seconds\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  pm.environment.set('retryAtMs', '');",
+                  "  pm.environment.set('retryAfterSeconds', '');",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Policy saved and its admission state reset', () => pm.expect([200,204]).to.include(pm.response.code));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Fixed Window - allowed request 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  // Start the burst away from an aligned fixed-window boundary.",
+                  "  const demoSecondsUntilBoundary = 20000 - Date.now() % 20000;",
+                  "  if (demoSecondsUntilBoundary < 5000) setTimeout(() => {}, demoSecondsUntilBoundary + 150);",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Fixed Window - allowed request 2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Fixed Window - allowed request 3",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 - Fixed Window - allowed request 4",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 - Fixed Window - allowed request 5",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 - Fixed Window - sixth request is blocked",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Run this folder with zero Runner delay. Fixed windows align to wall-clock boundaries; the first allowed request waits up to five seconds to avoid starting near a boundary.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Excess request is blocked (429 Too Many Requests)', () => pm.response.to.have.status(429));",
+                  "  const demoRetrySeconds = Number(pm.response.headers.get('Retry-After'));",
+                  "  pm.test('Retry-After provides a positive whole number of seconds', () => pm.expect(Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20).to.eql(true));",
+                  "  pm.test('Blocked response is not cacheable', () => pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'));",
+                  "  pm.test('Current gateway returns an empty rejection body', () => pm.expect(pm.response.text()).to.eql(''));",
+                  "  if (pm.response.code === 429 && Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20) {",
+                  "    pm.environment.set('retryAfterSeconds', String(demoRetrySeconds));",
+                  "    pm.environment.set('retryAtMs', String(Date.now() + demoRetrySeconds * 1000 + 200));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 - Fixed Window - wait and recover",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Waits for the rejection's Retry-After header, then proves the budget can admit a new request.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  const demoRetryAt = Number(pm.environment.get('retryAtMs'));",
+                  "  if (!Number.isFinite(demoRetryAt) || demoRetryAt <= 0) throw new Error('Run the preceding rejection request first.');",
+                  "  const demoWaitMs = Math.max(0, demoRetryAt - Date.now());",
+                  "  if (demoWaitMs > 25000) throw new Error('Retry time exceeds this demo range; run the preceding rejection request again.');",
+                  "  setTimeout(() => {}, demoWaitMs);",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Token Bucket (1 in 5 seconds)",
+      "description": "One token capacity with refill after five seconds: accept, reject, recover. A 5/20s token bucket would refill one token every four seconds and is not equivalent to a sliding window.",
+      "item": [
+        {
+          "name": "01 - Set Token Bucket to 1 request per 5 seconds",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rate-policies/{{keyId}}/{{versionId}}",
+            "description": "Apply once before sending the numbered requests. Saving the policy clears this key/version budget. Do not send this request between gateway calls.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"algorithm\": \"TOKEN_BUCKET\",\n  \"quota\": 1,\n  \"seconds\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  pm.environment.set('retryAtMs', '');",
+                  "  pm.environment.set('retryAfterSeconds', '');",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Policy saved and its admission state reset', () => pm.expect([200,204]).to.include(pm.response.code));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Token Bucket - first request is accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Token Bucket - immediate second request is blocked",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Capacity is one. Send immediately after the first request. This intentionally uses a different policy from the 5/20s sliding-window demo.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Excess request is blocked (429 Too Many Requests)', () => pm.response.to.have.status(429));",
+                  "  const demoRetrySeconds = Number(pm.response.headers.get('Retry-After'));",
+                  "  pm.test('Retry-After provides a positive whole number of seconds', () => pm.expect(Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20).to.eql(true));",
+                  "  pm.test('Blocked response is not cacheable', () => pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'));",
+                  "  pm.test('Current gateway returns an empty rejection body', () => pm.expect(pm.response.text()).to.eql(''));",
+                  "  if (pm.response.code === 429 && Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20) {",
+                  "    pm.environment.set('retryAfterSeconds', String(demoRetrySeconds));",
+                  "    pm.environment.set('retryAtMs', String(Date.now() + demoRetrySeconds * 1000 + 200));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Token Bucket - wait and recover",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Waits for the rejection's Retry-After header, then proves the budget can admit a new request.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  const demoRetryAt = Number(pm.environment.get('retryAtMs'));",
+                  "  if (!Number.isFinite(demoRetryAt) || demoRetryAt <= 0) throw new Error('Run the preceding rejection request first.');",
+                  "  const demoWaitMs = Math.max(0, demoRetryAt - Date.now());",
+                  "  if (demoWaitMs > 25000) throw new Error('Retry time exceeds this demo range; run the preceding rejection request again.');",
+                  "  setTimeout(() => {}, demoWaitMs);",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Leaky Bucket (1 in 5 seconds)",
+      "description": "Capacity-one admission demonstration: accept, reject, recover. The current implementation bounds queued delay to two seconds; this folder does not claim that five requests can be queued under a 5/20s policy.",
+      "item": [
+        {
+          "name": "01 - Set Leaky Bucket to 1 request per 5 seconds",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rate-policies/{{keyId}}/{{versionId}}",
+            "description": "Apply once before sending the numbered requests. Saving the policy clears this key/version budget. Do not send this request between gateway calls.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"algorithm\": \"LEAKY_BUCKET\",\n  \"quota\": 1,\n  \"seconds\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  pm.environment.set('retryAtMs', '');",
+                  "  pm.environment.set('retryAfterSeconds', '');",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Policy saved and its admission state reset', () => pm.expect([200,204]).to.include(pm.response.code));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 - Leaky Bucket - first request is accepted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Send through the real local gateway. The client API-key secret authenticates this call; the backend supplies any separate upstream token.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Leaky Bucket - immediate second request is blocked",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Capacity is one. Send immediately after the first request. This intentionally uses a different policy from the 5/20s sliding-window demo.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Excess request is blocked (429 Too Many Requests)', () => pm.response.to.have.status(429));",
+                  "  const demoRetrySeconds = Number(pm.response.headers.get('Retry-After'));",
+                  "  pm.test('Retry-After provides a positive whole number of seconds', () => pm.expect(Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20).to.eql(true));",
+                  "  pm.test('Blocked response is not cacheable', () => pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'));",
+                  "  pm.test('Current gateway returns an empty rejection body', () => pm.expect(pm.response.text()).to.eql(''));",
+                  "  if (pm.response.code === 429 && Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20) {",
+                  "    pm.environment.set('retryAfterSeconds', String(demoRetrySeconds));",
+                  "    pm.environment.set('retryAtMs', String(Date.now() + demoRetrySeconds * 1000 + 200));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 - Leaky Bucket - wait and recover",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{clientKey}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/gateway/{{versionId}}/ping",
+            "description": "Waits for the rejection's Retry-After header, then proves the budget can admit a new request.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  ['versionId','keyId','clientKey'].forEach(name => {",
+                  "    if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');",
+                  "  });",
+                  "  const demoRetryAt = Number(pm.environment.get('retryAtMs'));",
+                  "  if (!Number.isFinite(demoRetryAt) || demoRetryAt <= 0) throw new Error('Run the preceding rejection request first.');",
+                  "  const demoWaitMs = Math.max(0, demoRetryAt - Date.now());",
+                  "  if (demoWaitMs > 25000) throw new Error('Retry time exceeds this demo range; run the preceding rejection request again.');",
+                  "  setTimeout(() => {}, demoWaitMs);",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));",
+                  "  if (pm.response.code === 200) {",
+                  "    const demoBody = pm.response.json();",
+                  "    pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));",
+                  "    pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

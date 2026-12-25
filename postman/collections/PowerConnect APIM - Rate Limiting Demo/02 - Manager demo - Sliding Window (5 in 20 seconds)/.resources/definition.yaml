@@ -1,0 +1,3 @@
+$kind: collection
+description: Run this folder with one iteration and zero request delay. Proves five admissions, a sixth rejection, another client's independence, recovery and recorded events. Saving the policy resets the counter; do not re-save it between calls.
+order: 3000

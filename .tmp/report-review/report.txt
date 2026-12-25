@@ -1,0 +1,2375 @@
+=== PDF PAGE 1 ===
+ 
+ 
+Université Cadi Ayyad 
+Ecole Nationale des Sciences Appliquées de Safi
+ 
+Département Informatique, Réseaux et Télécommunications (IRT) 
+ 
+MEMOIRE DE PROJET DE FIN D’ETUDES 
+Pour l’obtention du diplôme  
+ INGENIEUR D’ETAT 
+Filière : Génie Informatique et Intelligence Artificiel (GIIA)  
+ Option : Génie Informatique (GINF) 
+ 
+ 
+ 
+ 
+     
+Réalisé Par  
+BENMOUSSA Salma 
+Effectué à  
+ 
+ 
+Encadré à l’ENSAS par :  Encadré à HPS par : 
+ 
+               M. ZABIR Adil 
+  M. BACHKIRA Abdeladim 
+ 
+Soutenu le 02/07/2025 devant le jury composé de : 
+  
+ M. MADIAFI Mohammed Professeur à l’ENSA de Safi 
+ M. EZZAHAR Jamal Professeur à l’ENSA de Safi 
+ M. HARZALLA Driss Professeur à l’ENSA de Safi 
+ Mme. KHOUIA Asmaa Professeur à l’ENSA de Safi 
+Année Universitaire: 2024/2025 
+ 
+ 
+Conception et Implémentation de PowerCard API 
+Manager de gestion et de gouvernance des API 
+ 
+ 
+ 
+M. MADIAFI Mohammed   
+
+
+=== PDF PAGE 2 ===
+
+
+=== PDF PAGE 3 ===
+Dédicace
+À mon père, aujourd’hui parti…
+Ton absence est une présence silencieuse à chaque étape de ma vie. Tu vis dans chacun de mes efforts, dans
+chaque réussite. Ce succès est aussi le tien. Que la paix t’enveloppe, là où tu es.
+À ma très chère maman,
+La plus belle âme de ce monde. Merci pour tes sacrifices, ton amour infini, ta force silencieuse. Ce que je
+suis aujourd’hui, je te le dois. Merci de m’avoir appris à me relever, à croire en moi, à aimer sans
+condition. Ton soutien est le fondement de ma force. Tu as été ma lumière dans les moments sombres. Il
+n’y a pas de mots assez grands pour exprimer ma reconnaissance. Je t’aime du plus profond de mon cœur.
+À ma sœur Chaimaa,
+À chaque étape de ma vie, tu as été là, sans jamais hésiter ni compter. Tu m’as offert bien plus que du
+soutien : ton amour, ta patience et ta sagesse. Merci d’être toujours là, me rappelant que je ne suis jamais
+seule. Les sacrifices que tu as faits pour moi, quand tu as mis de côté tes propres besoins pour les miens. je
+ne pourrais jamais assez te remercier. Je suis tellement chanceuse de t’avoir, je t’aime profondément.
+À mon cousin Mohamed et sa femme Zoulikha,
+Votre générosité a dépassé les murs de votre maison. Vous m’avez offert plus qu’un toit : un soutien, une
+chaleur, une famille dans les moments où j’en avais le plus besoin. Merci du fond du cœur pour votre
+présence bienveillante et votre aide précieuse tout au long de ce parcours.
+À mes amies Meriame et Asmaa,
+Mes piliers, mes confidentes, mes éclats de rire dans les nuits les plus sombres. Merci d’avoir partagé bien
+plus qu’un parcours : une vie. Merci pour vos mots, vos silences, vos bras tendus chaque fois que j’en avais
+besoin. Vous êtes des trésors que la vie m’a donnés.
+À ma famille et tous ceux et celles
+Qui m’ont soutenue de près ou de loin, qui ont cru en moi, m’ont tendu la main, soufflé un mot
+d’encouragement ou simplement été là… Merci. Ce chemin a été moins rude grâce à vous. Que cette réussite
+soit aussi un hommage à votre présence dans ma vie.
+i
+
+=== PDF PAGE 4 ===
+Remerciements
+À l’issue de mon stage de fin d’études, je tiens avant tout à exprimer ma profonde gratitude à Dieu Tout-
+Puissant, Le Très Miséricordieux, pour m’avoir accordé la force, la patience et les bénédictions nécessaires
+pour mener à bien ce projet dans les meilleures conditions.
+Je remercie sincèrement toutes les personnes qui ont contribué, de près ou de loin, à la réalisation de ce
+travail.
+Je souhaite exprimer ma reconnaissance à la Direction Générale, à la Direction des Ressources Humaines
+ainsi qu’à la Direction Software Factory de HPS pour m’avoir offert l’opportunité d’effectuer ce stage dans
+un cadre aussi professionnel qu’enrichissant.
+J’adresse mes vifs remerciements à mes encadrants de stage, M.ZABIR Adil et M. BACHKIRA Abdela-
+dim, pour leur accueil chaleureux, leur encadrement de qualité, leur disponibilité constante et la richesse de
+leurs conseils. Leur confiance et leur accompagnement m’ont été d’un grand soutien tout au long de cette
+expérience.
+Je remercie également mon encadrant pédagogique, M. MADIAFI Mohammed , pour son implication, ses
+orientations précieuses et sa disponibilité tout au long de ce travail.
+Ma reconnaissance va également à toute l’équipe avec laquelle j’ai eu le plaisir de collaborer : LIMAN
+EL HANSALI Mohammed, ELALAOUI Bouchra, EL MADANI Sanae, FALL Awa et RHOUAT Mohamed,
+pour leur accompagnement, leurs conseils et leur bienveillance.
+Un grand merci aussi à mes collègues de stage BOURKI Achraf, RIFAA Oumnia, HORANI Aya, ME-
+TROUF Zineb et TIZGHA Nihal, avec qui j’ai partagé cette belle aventure. Leur présence et leur entraide
+ont rendu cette période encore plus motivante.
+Je tiens également à exprimer ma sincère gratitude aux membres du jury pour avoir accepté de consacrer
+généreusement leur temps, leur attention et leur expertise précieuse à l’évaluation approfondie de ce travail.
+Enfin, après cinq années riches en apprentissages à l’École Nationale des Sciences Appliquées de Safi
+(ENSA), je souhaite exprimer ma profonde reconnaissance à l’ensemble des enseignants et du corps professoral.
+Leur dévouement, la qualité de leur enseignement et leur passion pour la transmission du savoir ont été
+essentiels dans mon parcours. Ils ont contribué à forger les compétences et les valeurs qui me guideront dans
+ma carrière professionnelle.
+ii
+
+=== PDF PAGE 5 ===
+Résumé
+Ce projet consiste en la création d’une plateforme de gestion d’API appelée PowerConnect’APIM (API
+Manager), offrant des fonctionnalités avancées de contrôle d’accès et de gestion du trafic. L’objectif central
+est de garantir une sécurité optimale et une expérience utilisateur fluide dans la gestion des API, en mettant
+l’accent sur la flexibilité des contrôles d’accès et la performance.
+Tout d’abord, une attention particulière est portée à l’interface utilisateur, conçue de manière conviviale
+et intuitive, aussi bien pour les utilisateurs techniques que non techniques. Les éléments visuels tels que les
+boutons, menus et filtres sont organisés de manière stratégique afin de faciliter la navigation et la configura-
+tion. L’ensemble est optimisé pour offrir des pages légères et réactives, garantissant une expérience utilisateur
+fluide.
+Un autre aspect essentiel concerne la simplification de la gestion des API. Les utilisateurs bénéficient
+d’un accompagnement clair à chaque étape, depuis la création jusqu’à la configuration des règles d’accès. Des
+fonctionnalités comme la visualisation des statistiques d’utilisation, la personnalisation des règles d’accès et
+un système centralisé de configuration permettent une gestion simplifiée. Il est possible de définir rapidement
+des règles spécifiques par version, utilisateur, adresse IP ou profil, rendant la gestion des autorisations à la
+fois flexible et intuitive.
+En ce qui concerne la sécurité, des mesures robustes sont mises en place pour protéger les données sen-
+sibles et l’intégrité des API, notamment grâce à des mécanismes d’authentification avancés et des journaux
+d’activité détaillés, assurant ainsi un environnement d’exploitation sécurisé pour l’ensemble des API expo-
+sées.
+Ce projet a été réalisé en utilisant de manière experte les technologies Java 17 et Spring Cloud pour le
+backend, Angular 14 pour l’interface utilisateur, et Docker pour l’intégration des bases de données MySQL et
+Redis. L’outil Mockoon a été employé pour la génération de mock API, facilitant ainsi le développement et les
+tests. Une méthodologie UML rigoureuse a été adoptée pour structurer eﬀicacement les différents composants
+de la plateforme et assurer sa cohérence architecturale.
+En conclusion, cette approche méthodologique a permis de créer une plateforme robuste, performante et
+hautement sécurisée, offrant aux administrateurs et développeurs une solution complète pour la gestion, la
+sécurisation et l’optimisation de leurs API. Des pistes d’amélioration continue sont envisagées pour renforcer
+encore davantage l’eﬀicacité et l’adaptabilité de la plateforme aux besoins évolutifs en matière de gestion
+d’API.
+Mots clés : Gestion d’API, Contrôle d’accès, Rate Limiting, Sécurité, Java, Spring Cloud, Angular, Docker,
+UML
+iii
+
+=== PDF PAGE 6 ===
+Abstract
+This project involves the creation of an API management platform called PowerConnect’APIM (API
+Manager), offering advanced access control and traﬀic management features. The main objective is to ensure
+optimal security and a seamless user experience in API management, with a strong focus on flexible access
+controls and performance.
+First, special attention is given to the user interface, designed to be user-friendly and intuitive for both
+technical and non-technical users. Visual elements such as buttons, menus, and filters are strategically organi-
+zed to facilitate navigation and configuration. The interface is optimized to deliver lightweight and responsive
+pages, ensuring a smooth user experience.
+Another key aspect is the simplification of API management. Users are guided through each step, from
+creation to access rule configuration, in a clear and structured manner. Features such as usage statistics visua-
+lization, customizable access rules, and a centralized configuration system simplify the management process.
+It is possible to quickly define specific rules by version, user, IP address, or profile, making authorization
+management both flexible and intuitive.
+Regarding security, robust measures are implemented to protect sensitive data and ensure the integrity
+of APIs. These include advanced authentication mechanisms and detailed activity logs, providing a secure
+operating environment for all exposed APIs.
+This project was expertly carried out using Java 17 and Spring Cloud for the backend, Angular 14 for
+the user interface, and Docker for the integration of MySQL and Redis databases. The Mockoon tool was
+used for generating mock APIs, thus facilitating development and testing. A rigorous UML methodology was
+applied to effectively structure the various components of the platform and ensure architectural coherence.
+In conclusion, this methodological approach resulted in a robust, high-performing, and highly secure
+platform, providing administrators and developers with a complete solution for managing, securing, and
+optimizing their APIs. Continuous improvement paths are considered to further enhance the platform’s eﬀi-
+ciency and adaptability to evolving API management needs.
+Keywords : API Management, Access Control, Rate Limiting, Security, Java, Spring Cloud, Angular, Do-
+cker, UML
+iv
+
+=== PDF PAGE 7 ===
+ڪٌۘिऻﺍ
+ሒᇭ ુળ༲؇ﻝﺍܳٺ ෠੼ ሒᇭ ۰ﺍﺕ݁ٺگڎ݁ ଩ଃ،ّިڣّݠ݁ PowerConnect’APIM ሌᇼ۰ﺍܳٺޚٴ٭گ؇ﺕࣁُࣖ ෠੼ﺩﺍﺭﺓﻭﺍۏ۳؇ﺕߓߵ ৕৑ ۰ޚިߌߵ݁ٷݱ ਐಸ ﻭﻉ๤དྷৎ৊۱ڍﺍﺍ ੯੩أਐಱ
+ሒᇭ ુળ༲ﻭَ۰ﺁܳ٭؇ﺕﺍܳٺ ਵਦ আॻ༟ ଩ଃ܋ଫଐﻝﺍܳ ఈః༠ ڎﻡݿܹފ۰،݆݁ ༱ݠً۰݁ފٺ ෠ູ ݁؇ﻥ݁ؕ ৙৑݁ފٺިل؇ﺕﺍ আॻ༟؇ﻥﺃ ᆙᆕ ۱ި ๴ཏ྘ཬීෂڎﻑﺍ ୖ୒ݠﻭﺭ.ﺍ ৎ৊ﺍ ᄎცරඞ ﺩﺍﺭﺓᎂﺍܳިݬިﻝﻭ 
+ٷݱ۰.ৎ৊ۋ٭؇ﺕﻭﺃﺩﺍﺀﺍ ఈఃﺍܳݱ
+๤ཛྷޙࡗࡲﺍܳأٷ؇ ਍ಾ ቕቆ .ඔ൹٭ّگٷ ଫଃ༚ ﺃﻭ ඔ൹٭َިﺍّگٷ Ⴄ၍ ݿިﺍﺀً ඔ൹ڎ݁༱ފٺৎ৊ܳٺٷ؇ݿصﺍ มᘟኗܭﻭࢻࣖ ዝང ႟ၽ૰૖ ّݱ݄٭݄۳؇ ቕቆ ڎﺍﻡ،ۋ٭ت ༱ݿٺ৖৑ܳިﺍۏ۳۰ﺍ ଫଃﺍ۱ٺ݄؇ﻡ܋ٴ ሒᇿﺃ֡ﻭ
+َ۰ਵਦ ڎﺍﻡ༱ݠً۰ﺍݿٺ ෠ູ ؇ﺕܳݯ݄؇ﻥ ༲؇ً۰ﺍܳݱڰ ༶ﺍݿٺ ඔ൹ފොູ ቕቆ პაႰ .ڎﺍﺩ༟৕৑٭ܭﺍܳٺٷگܭﻭﺍ ዝཏྥﻭﻭݿ؇فܭﺍܳٺݱڰ٭۰ًޚݠلگ۰݁ڎﺭﻭݿ۰ܳ ቕሶﺯﺭﺍﺭﻭﺍܳگިﺍ ৙৑۰݁ټܭﺍ ਃಮݠৎ৊ﺍ
+لأ۰. ๤ངﻭ
+ુળ༲ڎﺍܳٺ ༟ݪٴޔڢިﺍ ሌᇿ؇ﺀﺍܳިﺍۏ۳۰ﺇ ૰૙ۊޚިﺓ،݆݁ﺇ ႟၍ ሒᇭ ඔ൹ڎ݁༱ފٺৎ৊۰ﺍܳٺޚٴ٭گ؇ﺕ.ﺇﺫلࡤࡲّިۏ٭۬ﺍ ෠੼ފ٭ޔﺇﺩﺍﺭﺓﻭﺍۏ۳؇ﺕߓߵ ྟོ ܾ۱ި ዛᔻ රඝﺁ ೞ಻؇༥
+ﻱ஼ணਵਦ ڎﺍﺩ༟ۋ٭؇ﺕ،ﻭَޙ؇ﻡﺇ ఈఃڎﺍܳݱ ༟ݱ٭ݧڢިﺍ ෛູ ڎﺍﻡ،༱ݿٺ৖৑؇ﺕﺍ ਃಮﺽﺇۋݱ؇ ਵٷݱ۰ﻭޖ؇فژ݁ټܭ؜ ৎ৊݄ܭﺍ ૰૜۰ﻭ݁ٷޙ݄۰.ﻭ ොෘﺍܳިݬިﻝ،ًޚݠلگ۰ﻭﺍ ሒᇭ
+.ᄭᄥዝངَ۰ﻭ ਵਦ ﺩﺍﺭﺓ৕৑أܭﺍ ෠ຬ ؇ᆙᆘ ܹژﺍܳٺأݠلࠕࠫ، ৎ৊ﺃﻭﺍ IP ڎﻡﺃﻭ؜ٷިﺍﻥ ༱ފٺৎ৊ݬڎﺍﺭﺃﻭﺍ ৕৑۰ۋފصﺍ ༟๤๎ื ڎ༟ڎࢴࣖﺍܳگިﺍ ොູ ܝ݆ஓ୷ პაႰ .ﺩﺍﺭﺓ৕৑ّܭﺍ ዝ๎ะ
+،ᄭᄥ ؇ﻁ݁ڰݱّ ૰૙ ﺕఈః෠஖ﻝﺁܳ٭؇ﺕ݁ݱ؇ﺩڢ۰݁ٺگڎ݁۰ﻭ ఈః༠ ݁۰ﺍܳިﺍۏ۳؇ﺕ،݆݁ ఈః؇ﻥݿ ᆙᆕ؇ل۰ﺍܳٴ٭؇َ؇ﺕﻭ ৵৥ৠ ۰ڢިل ଫଃﺍ؜ٺ݄؇ﺩࣁࣖﺍً ቕቆ ݁؇ﻥ،ڣگڎ ৙৑ﺃ݁؇݆݁ۋ٭تﺍ 
+أݠﻭݪ۰.ৎ৊٭ؕﺍܳިﺍۏ۳؇ﺕﺍ ৵৩ৠ ۰؞٭ܭﺁ݁ٷ ૰૜ ۰٪྘ྲྀ ؇لިڣݠ ᆙᆘ
+ڎﻡ،༱ފٺৎ৊ܳިﺍۏ۳۰ﺍ Angular 14ܹࠕࠫ،ﻭ ੅ﺍࠍ ೞ಻؇੊ܳٺޚިߌߵﺍࠍ Spring Cloudﻭ Java 17 ۰،݁ټܭ ਒ಱڎ༡ ڎﺍﻡّگٷ٭؇ﺕ ༱ﻭﻉً؇ݿٺ ๤དྷৎ৊؇ﺯ۱ڍﺍﺍ ෠ຶﺇ ቕቆ
+ܹ٭۰ﺍܳٺޚިߌߵ ᆇᅦ ٭ܭዝཏྥ٭۰ܳ ᆇᆅ؇ﺀﻭﺍۏ۳؇ﺕﻭ ૰૙৕৑ Mockoon ڎﺍﻡﺃﺩﺍﺓ ༱ﺍݿٺ ቕቆ პაႰ .Redisﻭ MySQL ؇َ؇ﺕਃಸ ڎ༟ڢިﺍ ༇ံᄴᄟ Docker ሌᇿݪ؇ڣ۰ﺇ ৕৑ً؇
+؇.ዛኤ؇ݿ۹݁ܝިَ؇ ஓ஄ ؇ﻥᆙᆕٷݱ۰ﻭ ৎ৊٭۰ﺍ ྡྷྲྀ ܳٺݱ݄ࡗࡲ UML ۰٭۠ዛዊ݁ আॻ༟ ؜ٺ݄؇ﺩ৖৑ﺍ ቕቆۊٺٴ؇ﺭ.ﻭ ৖৑ﻭﺍ
+ඔ൹ފොູﻭ ඔ൹ܭﺇﺩﺍﺭﺓﻭّ؊݁ ༥݆݁ﺃ દઊޚިﺭৎ৊ﻭﺍ ඔ൹ފޝﻭܳగጻዧ ً ఈః݁Ⴄၽً݁ٺ ఈః༡ ﺩﺍﺀ،ُّިڣّݠ ৙৑؇ܳ٭۰ﺍ ༟؇ﺀ݁ٷݱ۰ڢިل۰ﻭﺁ݁ٷ۰ﻭ ਍ಸ ۠٭۰݆݁ ዛዊৎ৊ٺ؇ﻡ،݁ܝّٷب۱ڍﻩﺍ ੅ﺍࠍ ሒᇭ
+.۰٭ފٺگٴܹৎ৊ٺޚܹٴ؇ﺕﺍ ৎ৊ﺍܳٺܝ٭ژ݁ؕﺍ আॻ༟ ؇ዛኤٷݱ۰ﻭڢڎﺭ ৎ৊ﺁܳ٭؇ﺕّޚިߌߵ݁ފٺ݄ݠﺓܳٺأݞߌ߳܋ڰ؇ﺀﺓﺍ ሒᇭ ଫଃﺍܳٺڰܝ ቕቆ პაႰ .۰ﺍܳٺޚٴ٭گ؇ﺕ ෠੼ﻭﺍۏ۳؇ﺕߓߵ 
+،Angular ،Spring Cloud ،Java ݆݁،৙৑ﺕﺍܳޚܹص،ﺍ ৖৑ڎࢴࣖ݁أڎ ොູ ﺍܳިݬިﻝ، ሒᇭ ુળ༲۰ﺍܳٺޚٴ٭گ؇ﺕ،ﺍܳٺ ෠੼ﺇﺩﺍﺭﺓﻭﺍۏ۳؇ﺕߓߵ ؼמ١: ոء׫िऻﺕﺍ ոஈ࿦࿮ﺍڤ
+UML ،Docker
+v
+
+=== PDF PAGE 8 ===
+Table des matières
+Dédicace i
+Remerciements ii
+Résumé iii
+Abstract iv
+ڪٌۘिऻﺍ v
+Table des matières vii
+Table des figures ix
+Liste des tableaux x
+Liste des acronymes xi
+Introduction générale 1
+1 Présentation du cadre de stage 2
+1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2 Présentation de l’entreprise . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2.1 Historique de HPS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2.2 Activités de la société . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2.3 Organigramme de HPS Group . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3 Présentation du contexte global du stage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.3.1 Présentation du produit phare de HPS : PowerCARD . . . . . . . . . . . . . . . . . . 5
+1.4 Clients de HPS : . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+1.5 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2 Présentation du contexte du projet 8
+2.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2.2 Problématique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2.3 Objectifs du projets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2.4 Le contexte du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2.5 Schéma globale du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+2.6 Étude de l’existant . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+2.7 Gestion du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.7.1 Méthodologie de travail : Agile SCRUM . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.8 Les réunions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.9 Identification des sprints . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2.10 Gestion des délais - Planification des sprints . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+2.11 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+vi
+
+=== PDF PAGE 9 ===
+TABLE DES MATIÈRES
+3 Analyse et conception 17
+3.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+3.2 Analyse des besoins . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+3.2.1 Besoins fonctionnels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+3.2.2 Besoins non fonctionnels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+3.2.3 Acteurs de la plateforme PowerConnect’APIM . . . . . . . . . . . . . . . . . . . . . . 19
+3.3 Diagrammes UML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+3.3.1 Diagramme de cas d’utilisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+3.3.2 Diagramme de séquence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+3.3.3 Diagramme de classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+3.4 Architecture du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.4.1 Architecture technique du système . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.4.2 Architecture fonctionnelle du système . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.4.3 Architecture des filtres limitation de débit - Diagramme de Haut Niveau . . . . . . . . 25
+3.5 Filtre du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.5.1 Type de filtre : Pré Filtre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.5.2 Type de route : The Path Route Predicate Factory . . . . . . . . . . . . . . . . . . . . 26
+3.5.3 Filtre du projet : Spring Cloud Gateway Filter Factories . . . . . . . . . . . . . . . . . 27
+3.6 Diagrammes d’action pour les filtres du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+3.6.1 Filtre da le Liste d’Autorisation - Allow List . . . . . . . . . . . . . . . . . . . . . . . 28
+3.6.2 Filtre da le Liste Noire - Black List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+3.6.3 Filtres du Limitation de débit - Rate Limiting . . . . . . . . . . . . . . . . . . . . . . 30
+3.7 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+4 Mise en œuvre 35
+4.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.2 Outils et Technologies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.2.1 Environnement de travail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.2.2 Stack technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.2.3 Tests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+4.2.4 Gestion de version avec Git et GitHub . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+4.2.5 Outils de gestion du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+4.3 Mise en oeuvre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+4.3.1 Authentification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+4.3.2 Liste d’Autorisation – Allow List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+4.3.3 Liste Noire - Black List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+4.3.4 Limitation de débit - Rate Limiting . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+4.4 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+Conclusion générale et perspectives 70
+Webographie 71
+vii
+
+=== PDF PAGE 10 ===
+Table des figures
+1.1 Fiche signalétique de HPS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2 Vue d’ensemble des principales activités de HPS . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3 Répartition des révenus par activités . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.4 Organigramme de HPS Group . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.5 Processus de paiement chez un marchand . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.6 Répartition des revenus d’HPS par continent . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2.1 Shéma globale du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+2.2 Méthode Agile SCRUM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.3 Diagramme de Gantt du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+3.1 Unified Modeling Language . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+3.2 Diagramme de cas d’utilisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+3.3 Diagramme de séquence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+3.4 Diagramme de classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+3.5 Architecture technique du système . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.6 Architecture fonctionnelle du système . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+3.7 Diagramme de Haut Niveau - Rate Limiting . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+3.8 Architecture des filtres du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.9 Type de route - The Path Route Predicate Factory . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.10 Filtre du Projet - Spring Cloud Gateway Filter Factories . . . . . . . . . . . . . . . . . . . . . 27
+3.11 Flux du filtre Allow List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+3.12 Flux du filtre Black List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+3.13 Flux du filtre Fixed Window - Rate Limiting . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+3.14 Flux du filtre Sliding Window - Rate Limiting . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+3.15 Flux du filtre Leaky Bucket - Rate Limiting . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+3.16 Flux du filtre Token Bucket - Rate Limiting . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+4.1 IntelliJ IDEA . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.2 Visual Studio Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+4.3 Java 17 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+4.4 Spring Cloud . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+4.5 MySQL dans Docker . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+4.6 Redis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+4.7 Angular 14 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+4.8 Angular Material . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+4.9 Tailwind CSS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+4.10 Mockoon . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+4.11 Postman . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+4.12 Git . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+4.13 GitHub . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+4.14 Trello . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+4.15 Microsoft Teams . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+viii
+
+=== PDF PAGE 11 ===
+TABLE DES FIGURES
+4.16 SharePoint . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+4.17 Page d’inscription . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+4.18 Page d’email de verification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+4.19 Page de confirmation d’email . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+4.20 Page de connexion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+4.21 Page de réinitialisation de mot de passe . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+4.22 Email de réinitialisation de mot de passe . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+4.23 Page de réinitialisation de mot de passe . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+4.24 Gestion Allow List - Par Role . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+4.25 Gestion Allow List - Par Identifiant . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+4.26 Gestion Allow List - Par Adresse IP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+4.27 Liste de toutes les allocations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+4.28 Modifier dans Allow List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+4.29 Test d’une Api Version Valide . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+4.30 Test d’une Api Version Invalide . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+4.31 Test avec Adresse IP Invalide . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+4.32 Test par utilisateur inexistant . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+4.33 Liste de toutes les utilisateurs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+4.34 Gestion de la Black List - Par utilisateur et adresse IP . . . . . . . . . . . . . . . . . . . . . . 51
+4.35 Liste de toutes les exclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+4.36 Test par utilisateur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+4.37 Test avec Adresse IP Invalide . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+4.38 Liste des Plans de limitation de débit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+4.39 Ajouter un Plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+4.40 Configuration du limitation de débit - Utilisateur et WebService . . . . . . . . . . . . . . . . 54
+4.41 Configuration du limitation de débit - Plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+4.42 Configuration du limitation de débit - Récapitulatif global . . . . . . . . . . . . . . . . . . . 55
+4.43 Configuration du limitation de débit - Résume . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+4.44 List du limitation de débit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+4.45 List du limitation de débit - Suppression . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+4.46 Acceptation de la requête par le filtre Fixed Window - Réponse . . . . . . . . . . . . . . . . . 58
+4.47 Acceptation de la requête par le filtre Fixed Window - En-têtes (Headers) . . . . . . . . . . . 58
+4.48 Rejet de la requête par le filtre Fixed Window - Réponse . . . . . . . . . . . . . . . . . . . . . 59
+4.49 Rejet de la requête par le filtre Fixed Window - En-têtes (Headers) . . . . . . . . . . . . . . . 59
+4.50 Acceptation de la requête par le filtre Fixed Window - Réponse avec en-têtes vides . . . . . . 60
+4.51 Acceptation de la requête par le filtre Sliding Window - Réponse . . . . . . . . . . . . . . . . 61
+4.52 Acceptation de la requête par le filtre Sliding Window - En-têtes (Headers) . . . . . . . . . . 61
+4.53 Rejet de la requête par le filtre Sliding Window - Réponse . . . . . . . . . . . . . . . . . . . . 62
+4.54 Rejet de la requête par le filtre Sliding Window - En-têtes (Headers) . . . . . . . . . . . . . . 62
+4.55 Acceptation de la requête par le filtre Sliding Window - Réponse avec en-têtes vides . . . . . 63
+4.56 Acceptation de la requête par le filtre Leaky Bucket - Réponse . . . . . . . . . . . . . . . . . 64
+4.57 Acceptation de la requête par le filtre Leaky Bucket - En-têtes (Headers) . . . . . . . . . . . . 64
+4.58 Rejet de la requête par le filtre Leaky Bucket - Réponse . . . . . . . . . . . . . . . . . . . . . 65
+4.59 Rejet de la requête par le filtre Leaky Bucket - En-têtes (Headers) . . . . . . . . . . . . . . . 65
+4.60 Acceptation de la requête par le filtre Leaky Bucket - Réponse avec en-têtes vides . . . . . . . 66
+4.61 Acceptation de la requête par le filtre Token Bucket - Réponse . . . . . . . . . . . . . . . . . 67
+4.62 Acceptation de la requête par le filtre Token Bucket - En-têtes (Headers) . . . . . . . . . . . . 67
+4.63 Rejet de la requête par le filtre Token Bucket - Réponse . . . . . . . . . . . . . . . . . . . . . 68
+4.64 Rejet de la requête par le filtre Token Bucket - En-têtes (Headers) . . . . . . . . . . . . . . . 68
+4.65 Acceptation de la requête par le filtre Token Bucket - Réponse avec en-têtes vides . . . . . . . 69
+ix
+
+=== PDF PAGE 12 ===
+Liste des tableaux
+2.1 Comparaison des solutions existantes de gestion d’API . . . . . . . . . . . . . . . . . . . . . 11
+2.2 Planification détaillée des sprints du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+2.3 Tableau des durées et dates de début et de fin des différentes étapes du projet . . . . . . . . . 15
+3.1 Tableau comparatif des algorithmes - filtres Rate Limiting . . . . . . . . . . . . . . . . . . . . 34
+x
+
+=== PDF PAGE 13 ===
+Liste des acronymes
+AMEX American Express
+API Application Programming Interface
+APIM Application Programming Interface Manager
+ATM Automated Teller Machine
+CSS Cascading Style Sheets
+DCC Dynamic Currency Conversion
+DOS Disk Operating System
+ePOS Electronic Point of Sale
+FIFO First In, First Out
+GIT Global Information Tracker
+HLD High-Level Design
+HTML HyperText Markup Language
+HTTP HyperText Transfer Protocol
+HPS Hightech Payment Systems
+ID Identifier
+IDE Integrated Development Environment
+IP Internet Protocol
+JCB Japan Credit Bureau
+JWT JSON Web Token
+KPI Key Performance Indicator
+LDAP Lightweight Directory Access Protocol
+LIS Location Information Server
+MID Merchant Identification Number
+MySQL My Structured Query Language
+NGINX Engine X
+OAuth Open Authorization
+xi
+
+=== PDF PAGE 14 ===
+LIST DES ACRONYMES
+PA-DSS Payment Application Data Security Standard
+POS Point of Sale
+REST Representational State Transfer
+SAAS Software as a Service
+SID Security Identifier
+SI Système d’Information
+SOAP Simple Object Access Protocol
+SOA Service-Oriented Architecture
+UI User Interface
+UML Unified Modeling Language
+URI Uniform Resource Identifier
+URL Uniform Resource Locator
+VISA Visa International Service Association
+VPN Virtual Private Network
+xii
+
+=== PDF PAGE 15 ===
+Introduction générale
+Dans un contexte où les transactions finacières électroniques sont devenues essentielles, l’informatique
+monétique joue un rôle crucial en garantissant la sécurité, la rapidité,et la conformité aux réglemntations en
+vigueur. La gestion de la gouvernance des API sont au cœur de ces enjeux, assurant une intégration fluide,
+la protection des échanges et le respect des normes.
+Hightech Payment Systems (HPS) évolue dans un environnement où la fiabilité et la disponibilité
+des systèmes sont primordiales. Ainsi, la mise en place d’un système de surveillance en temps réel des API
+PowerCARD est essentielle pour améliorer la performance el la sécurité des transactions.
+La problématique centrale de ce projet réside dans l’absence d’un dispositif centralisé et sécurisé permet-
+tant de gérer eﬀicacement les accès aux API des versions 3.5 et 4 de PowerCard, dans un contexte où la
+maîtrise du cycle de vie des API constitue un enjeu stratégique majeur. Cette lacune engendre des diﬀicultés
+en matière de traçabilité, de contrôle des usages et de conformité aux exigences de sécurité. Afin d’y remédier,
+le projet porte sur la conception et la mise en œuvre de PowerConnect’APIM, une solution d’API Mana-
+gement visant à encadrer, superviser et réguler l’exposition des services, tout en garantissant leur fiabilité,
+leur sécurité et leur évolutivité.
+L’objectif principal est de fournir un outil performant permettant de maîtriser les accès aux API selon
+plusieurs critères : ID utilisateur, adresse IP, rôle ou profil, et version de l’API. PowerConnect’APIM intègre
+également des mécanismes de liste blanche et noire, ainsi qu’un système de rate limiting basé sur quatre
+algorithmes (Token Bucket, Leaky Bucket, Fixed Window, Sliding Window), afin d’assurer un contrôle précis
+et dynamique du trafic.
+Ce projet vise à renforcer la sécurité interne des services exposés, à optimiser leur disponibilité, et à
+garantir une gouvernance fine des interfaces, tout en s’adaptant aux besoins spécifiques de HPS. En outre,
+il répond aux enjeux stratégiques liés à la montée en charge des usages numériques et à la nécessité d’une
+infrastructure API résiliente et évolutive.
+Dans le cadre de ce rapport, le travail est structuré en quatre chapitres distincts, chacun se concentrant
+sur une phase essentielle du projet. Le premier chapitre est consacré à la présentation de l’entreprise HPS,
+afin de situer le contexte professionnel et les enjeux du projet. Le deuxième chapitre fournit une présentation
+détaillée du projet, ses objectifs spécifiques, ainsi que les besoins auxquels il répond. Le troisième chapitre
+porte sur l’analyse approfondie et la conception technique du projet, en veillant à sa cohérence et à sa viabilité.
+Enfin, le quatrième chapitre est entièrement dédié à la mise en œuvre et à la réalisation concrète du projet,
+avec un focus sur le développement de la solution et l’évaluation de ses performances.
+1
+
+=== PDF PAGE 16 ===
+Chapitre 1
+Présentation du cadre de stage
+2
+
+=== PDF PAGE 17 ===
+CHAPITRE 1. PRÉSENTATION DU CADRE DE STAGE
+1.1 Introduction
+Ce chapitre a pour objectif de fournir une vue d’ensemble approfondie du projet en cours, en abordant
+plusieurs aspects essentiels. Il débute par une présentation détaillée de l’entreprise HPS, en mettant en avant
+ses principales activités, son rôle dans l’industrie, ainsi que le cadre dans lequel le projet a été développé.
+De plus, une attention particulière sera portée à la description de ses clients, illustrant ainsi l’envergure de
+l’entreprise et son impact sur le marché.
+1.2 Présentation de l’entreprise
+1.2.1 Historique de HPS
+Fig. 1.1: Fiche signalétique de HPS
+Hightech Payment Systems (HPS) est une entreprise marocaine fondée en 1995, reconnue mondialement
+pour ses solutions de paiement électronique sécurisées et évolutives (cf. figure 1.2.1). Elle s’est imposée comme
+un acteur innovant et fiable dans le domaine des technologies financières. HPS propose une large gamme de
+services, incluant les paiements par carte, mobiles et en ligne, visant à répondre aux besoins variés des
+institutions financières, détaillants et consommateurs à l’échelle internationale.
+Présente dans plus de 90 pays, HPS accompagne plus de 400 institutions financières, dont des banques
+et des détaillants de renom. Grâce à des technologies avancées et une infrastructure robuste, elle assure un
+traitement des transactions fiable et sécurisé. L’entreprise mise fortement sur la recherche et le développement
+pour rester à la pointe de l’innovation. Ses principales offres incluent le traitement des paiements par carte,
+les paiements mobiles, les services bancaires en ligne et les solutions anti-fraude, alliant sécurité, eﬀicacité et
+confort d’utilisation.
+1.2.2 Activités de la société
+Le groupe HPS offre des solutions et des services à haute valeur ajoutée dans le domaine du paiement
+électronique, enrichissant constamment leur suite de solutions PowerCARD, déployée auprès de clients à
+travers le monde. HPS a structuré ses offres autour de trois Unités Business complémentaires (cf. figure 1.2)
+qui travaillent en synergie pour offrir des solutions complètes et intégrées, répondant aux besoins variés des
+clients en matière de paiement électronique (cf. figure 1.3) :
+• Paiement : Solutions PowerCARD en mode Licence & SAAS Processing Paiement.
+• Switching : Gestion de la plateforme marocaine des transactions interopérables.
+• Testing : Qualification SI & Digitalisation.
+3
+
+=== PDF PAGE 18 ===
+CHAPITRE 1. PRÉSENTATION DU CADRE DE STAGE
+Fig. 1.2: Vue d’ensemble des principales activités de HPS
+Fig. 1.3: Répartition des révenus par activités
+1.2.3 Organigramme de HPS Group
+Sous la présidence de Monsieur Mohamed Horani, HPS s’engage activement dans la mise en œuvre d’ini-
+tiatives stratégiques visant à renforcer sa position sur le marché et à soutenir une croissance durable.
+L’organigramme présenté (cf. figure 1.4) illustre clairement la structure hiérarchique de l’entreprise, ainsi que
+la répartition des responsabilités entre les différentes entités opérationnelles et fonctionnelles.
+Cette organisation témoigne de la volonté de HPS d’optimiser en permanence ses processus internes,
+de favoriser la coordination entre ses pôles d’expertise, et de s’adapter eﬀicacement à un environnement
+technologique en constante évolution. Elle reflète également une approche structurée de la gouvernance,
+essentielle pour répondre de manière agile et eﬀicace aux attentes de ses clients et partenaires à l’échelle
+mondiale.
+4
+
+=== PDF PAGE 19 ===
+CHAPITRE 1. PRÉSENTATION DU CADRE DE STAGE
+Fig. 1.4: Organigramme de HPS Group
+• Entité Software Factory
+Mon projet de fin d’études s’est déroulé au sein de l’équipe ConnectAPI Software Factory, qui est
+l’entité en charge de la définition de la Roadmap de la suite des produits PowerCARD, du développement des
+différentes versions standards majeures et mineures, de la maintenance desdits produits prenant en compte
+les évolutions technologiques et règlementaires de l’industrie, et notamment l’évolution des protocoles et des
+standards des différents réseaux internationaux (AMEX, Discover, JCB, Mastercard, UnionPay. VISA, etc.).
+1.3 Présentation du contexte global du stage
+1.3.1 Présentation du produit phare de HPS : PowerCARD
+PowerCARD est la solution phare de HPS, une plateforme complète et modulable dédiée à la gestion
+des paiements électroniques (cf. figure 1.5). Développée pour répondre aux besoins variés des institutions
+financières, des détaillants et des consommateurs, PowerCARD se distingue par sa robustesse, sa flexibilité
+et son innovation continue. Voici un aperçu de ses principales caractéristiques et modules :
+• PowerCARD-Issuer : Gère l’émission et la gestion de tous les types de paiement dans tous les for-
+mats (crédit, débit, prépayé, etc.). Il a été développé pour soutenir tous les types d’émetteurs, des petites aux
+grandes institutions financières mondiales, des banques, des sociétés de crédit, des détaillants et des sociétés
+privées de traitement de cartes.
+• PowerCARD-Acquirer : Permet aux acquéreurs de gérer les paramètres liés aux transactions com-
+merciales, tels que les règles de tarification et de sécurité, les commissions, les frais de traitement. Ils peuvent
+également personnaliser les rapports pour suivre les performances des commerçants et prendre ensuite des
+décisions stratégiques.
+• PowerCARD-Switch : Offre une disponibilité de 100% et prend en charge tous les services de réseaux
+de paiement. Il permet l’autorisation multicanal et la commutation des transactions, offrant des services à va-
+leur ajoutée tels que la conversion dynamique de devises (DCC), la recharge mobile et le paiement de factures.
+• PowerCARD-ATM : Fournit une solution complète de traitement des transactions ATM pour les
+institutions financières et les fournisseurs. Il permet de gérer, sécuriser et optimiser les guichets automatiques,
+en offrant des outils sophistiqués pour la surveillance et l’envoi d’alertes en cas de dysfonctionnement ou de
+pénurie de liquidités.
+• PowerCARD-ACH : Se concentre sur la gestion des autorisations et de la compensation entre dif-
+férentes chambres via SID et LIS, facilitant et sécurisant les transactions financières entre les différentes
+banques.
+• PowerCARD-Wallet : Offre des solutions de portefeuille électronique, permettant aux utilisateurs
+de stocker des informations de paiement de manière sécurisée et de réaliser des transactions sans contact.
+5
+
+=== PDF PAGE 20 ===
+CHAPITRE 1. PRÉSENTATION DU CADRE DE STAGE
+• PowerCARD-xPOS : Pilote les périphériques, commute les autorisations et capture les données de
+transaction. Il permet des services à valeur ajoutée tels que DCC, le paiement de factures, la recharge mobile,
+et le cash-back. PowerCARD-xPOS prend en charge tout type de dispositifs de paiement : POS autonome,
+ePOS et Mobile POS.
+• PowerCARD-Fraud : Solution de surveillance de la fraude en temps réel ou quasi réel des autori-
+sations provenant de n’importe quel système. Basée sur des règles, elle génère automatiquement des alertes
+et/ou des actions et peut même re jeter une autorisation suspecte.
+• PowerCARD-WebPublisher : Solution de portail web pour les émetteurs et acquéreurs, simplifiant
+la construction, l’exploitation et la maintenance de portai ls Web dédiés aux consommateurs, aux entreprises
+et aux commerçants. Elle est nativement interfacée avec toutes les autres solutions PowerCARD.
+• PowerCARD-eSecure : Contribue à accroître la confiance dans les paiements en ligne en réduisant
+la fraude grâce à un système de vérification de mot de passe ou d’autres formes d’authentification. Certifié
+PA-DSS, verifié par Visa et MasterCard SecureCode.
+• PowerCARD-BI : Regroupe un ensemble de tableaux de bord qui permettant de visualiser rapide-
+ment les tendances et les statistiques importantes, conçus pour fournir aux utilisateurs des indicateurs clés
+de performance (KPI) pertinents.
+• PowerCARD-Tokenization : Fournit des services de tokenisation et de détokenisation via des inter-
+faces dédiées d’autorisation, effacement, rétrofacturation, des services Web et des interfaces batch. Les profils
+et limites de jeton sont contrôlés lors de la détokenisation.
+• Retailer Open Payment Platform : Plateforme offrant un parcours client sans faille et sécurisé,
+acceptant les transactions de tout canal de paiement.
+Fig. 1.5: Processus de paiement chez un marchand
+6
+
+=== PDF PAGE 21 ===
+CHAPITRE 1. PRÉSENTATION DU CADRE DE STAGE
+1.4 Clients de HPS :
+HPS a des clients dans différents secteurs et partout dans le monde (cf. figure 1.6), il est aussi bien évident
+que les clients principaux d’HPS soient des banques (Attijariwafa Banque, CFG Bank, Banque Populaire,
+Bank of Africa, Societe General, Al Barid Bank ...) auxquelles la société propose des solutions qui peuvent
+servir les différentes étapes du processus de paiement.
+Parmi les autres secteurs de ses clients on trouve les opérateurs télécoms (Maroc télécom et Orange font
+partie de la liste des clients de la société), la grande distribution, les wallet providers, les switches nationaux
+et régionaux, les distributeurs de carburant et les agrégateurs de paiement. Nous pouvons aussi dire que toute
+entreprise ayant le paiement comme étape de son activité pourrait éventuellement être un client d’HPS. Wallet
+providers : Une entité qui fournit un wallet de monnaie virtuelle. Un portefeuille contient les clés privées de
+l’utilisateur, qui permettent à l’utilisateur de dépenser de la monnaie virtuelle allouée à l’adresse de monnaie
+virtuelle dans la chaîne de blocs. L’agrégation de paiements : L’agrégation de marchands, également connue
+sous le nom d’agrégation de paiements, est un modèle commercial dans lequel un fournisseur de paiement
+tiers inscrit les marchands directement sous son propre numéro d’identification du commerçant (MID) pour
+traiter les transactions via un compte principal unique. Les marchands qui traitent des transactions sous
+un agrégateur sont appelés sous-commerçants. Le document ci-dessous montre la répartition des revenus de
+l’entreprise dans les différentes régions de résidences de ses clients, ce qui nous montre une autre fois que les
+solutions d’HPS sont utilisées à l’échelle international
+Fig. 1.6: Répartition des revenus d’HPS par continent
+1.5 Conclusion
+Ce chapitre a permis de contextualiser le projet en présentant l’organisme d’accueil, HPS, et en analysant
+ses principales caractéristiques. Cette compréhension facilite l’adéquation des solutions proposées avec les
+besoins de l’entreprise. Le prochain chapitre présentera le projet, ses objectifs, ses enjeux et les solutions
+envisagées.
+7
+
+=== PDF PAGE 22 ===
+Chapitre 2
+Présentation du contexte du projet
+8
+
+=== PDF PAGE 23 ===
+CHAPITRE 2. PRÉSENTATION DU CONTEXTE DU PROJET
+2.1 Introduction
+Il est fréquent d’entendre dire que rien ne se produit sans raison, et cette notion s’applique tout parti-
+culièrement aux projets. Chaque projet possède un objectif clairement défini et repose sur une planification
+rigoureuse, quel que soit le contexte dans lequel il s’inscrit. La planification joue en effet un rôle déterminant
+dans la réussite d’un projet et dans l’accomplissement des objectifs fixés.
+Ce chapitre présente le contexte global du projet, en mettant en évidence les éléments qui l’entourent
+et qui influencent sa réalisation. L’objectif du projet sera ensuite exposé de manière concise et précise. Cet
+objectif représente la base essentielle de la démarche et incarne la vision globale à concrétiser.
+Enfin, la planification du projet sera établie à l’aide d’un diagramme de Gantt et de la méthodologie agile.
+Cet outil permet de visualiser de façon structurée les différentes étapes du projet, leur chronologie ainsi que
+leurs interdépendances, facilitant ainsi la compréhension de l’ensemble du processus.
+2.2 Problématique
+Dans un contexte où les échanges numériques sont en constante croissance, les API jouent un rôle central
+dans l’intégration et la communication entre les systèmes d’information. Toutefois, l’absence d’un système
+centralisé de gestion des accès aux API de PowerCard v3.5 et v4 pose un véritable défi en termes de sécurité,
+de traçabilité et de gouvernance. Les appels API non régulés peuvent entraîner des risques élevés tels que les
+accès non autorisés, la surcharge des services ou encore la non-conformité aux standards de sécurité.
+Face à ces enjeux, il devient impératif de mettre en place une solution permettant de contrôler, surveiller et
+limiter l’utilisation des API selon des critères bien définis, tout en assurant une évolutivité et une adaptation
+aux besoins spécifiques de HPS. La problématique réside donc dans la conception et le déploiement d’un
+système robuste, capable de gérer le cycle de vie complet des API, de sécuriser les échanges et de garantir la
+fiabilité des services exposés, tout en fournissant une interface d’administration claire, centralisée et intuitive
+pour les équipes techniques.
+2.3 Objectifs du projets
+L’objectif principal de ce projet résidait dans la mise en place d’une solution de gestion centralisée et
+sécurisée des API, adaptée aux besoins spécifiques de la plateforme PowerCard. Il s’agissait de concevoir un
+outil performant et intuitif, permettant un contrôle précis des accès aux API en fonction de plusieurs critères
+tels que l’identifiant utilisateur, l’adresse IP, le rôle, le profil ou encore la version de l’API sollicitée. L’objectif
+était d’offrir une plateforme simple d’utilisation, assurant une gouvernance fine et dynamique des échanges,
+tout en intégrant des mécanismes avancés de filtrage, de limitation de débit et de protection contre les accès
+non autorisés. Cette approche visait à renforcer la sécurité des services exposés, à optimiser leur disponibilité
+et à améliorer l’expérience globale de gestion des interfaces pour les équipes techniques
+2.4 Le contexte du projet
+Dans le cadre de ce projet, l’objectif est de répondre aux exigences croissantes des entreprises opérant
+dans le secteur des transactions électroniques, en particulier celles liées à la sécurisation, la supervision et
+la gestion du cycle de vie des API. Dans un environnement technologique en constante évolution, où les
+échanges de données sensibles sont omniprésents, il devient essentiel de garantir une gouvernance rigoureuse
+et une protection eﬀicace des interfaces exposées.
+L’approche adoptée repose sur la mise en œuvre d’une solution spécialisée, conçue pour offrir une gestion
+centralisée et sécurisée des accès aux API, avec une attention particulière portée à la performance, à la
+flexibilité et à la conformité aux standards de sécurité. Face à la montée en charge des usages numériques
+et à la complexité croissante des systèmes d’information, ce projet s’inscrit dans une logique de fiabilité, de
+transparence et de maîtrise des flux d’informations.
+Dans ce contexte, PowerConnect’APIM se positionne comme une réponse innovante, intégrant des mécani-
+smes de contrôle d’accès, de filtrage intelligent, de limitation de débit et de surveillance en temps réel.
+L’objectif est de proposer une plateforme intuitive et performante, capable de s’adapter aux besoins spécifiques
+9
+
+=== PDF PAGE 24 ===
+CHAPITRE 2. PRÉSENTATION DU CONTEXTE DU PROJET
+de HPS, tout en assurant la fluidité des opérations et la résilience des infrastructures. Le projet se distingue
+par son orientation stratégique, son engagement envers la sécurité et son alignement avec les enjeux modernes
+de l’API economy.
+2.5 Schéma globale du projet
+Fig. 2.1: Shéma globale du projet
+PowerConnectAPI’M est une solution complète de gestion et de sécurisation d’API qui offre trois compo-
+sants principaux pour contrôler l’accès et gérer le flux des requêtes. La plateforme permet aux administrateurs
+de définir précisément qui peut accéder à leurs API grâce au système d’Allow List (par version, utilisateur,
+rôle, ou adresse IP) et de bloquer eﬀicacement les accès indésirables via la Black List. Pour optimiser les per-
+formances et protéger l’infrastructure, PowerConnectAPI’M intègre quatre algorithmes sophistiqués de Rate
+Limiting (Fixed Window, Sliding Window, Leaky Bucket et Token Bucket), chacun adapté à des cas d’usage
+spécifiques. Cette architecture flexible offre un équilibre parfait entre sécurité, contrôle et performance pour
+toutes vos API. (cf. figure 2.1)
+2.6 Étude de l’existant
+L’étude de l’existant constitue une étape fondamentale qui marque le premier contact du concepteur avec
+un domaine encore méconnu. Elle permet de s’imprégner de l’environnement, d’identifier les contraintes, les
+opportunités, ainsi que les attentes fonctionnelles et techniques. L’objectif principal est de construire une
+vision claire et structurée des besoins, en comprenant à la fois les finalités recherchées et le contexte dans
+lequel elles doivent s’inscrire.
+Dans le cadre de notre projet, cette étude vise à explorer les solutions actuelles de gestion des APIs, essen-
+tielles pour assurer la communication entre les différents modules d’un système distribué, notamment dans
+les architectures orientées services ou microservices. Le tableau ci-dessous (cf. table 2.1) présente une compa-
+raison de quelques solutions pertinentes pour la gestion des APIs, en mettant en avant leurs fonctionnalités
+principales, les aspects de sécurité qu’elles proposent, ainsi que leurs performances globales.
+10
+
+=== PDF PAGE 25 ===
+CHAPITRE 2. PRÉSENTATION DU CONTEXTE DU PROJET
+Solution Fonctionnalités de base Sécurité Performance
+WSO2 Solution open-source complète de ges-
+tion d’API avec des composants clés tels
+que l’API Publisher, l’API Developer
+Portal, l’API Gateway, le Key Mana-
+ger, le Traﬀic Manager et l’API Analy-
+tics. Prend en charge différentes archi-
+tectures comme SOA, micro-services,
+sans serveur, événementielle, hybride et
+multi-cloud.
+WSO2 assure la confiden-
+tialité et l’intégrité des
+données entre deux ap-
+plications informatiques
+communicantes.
+Reconnue pour son évolu-
+tivité et ses capacités de
+haute performance.
+TYK Solution open-source avec Tyk Gate-
+way, Tyk Pump, Tyk Identity Broker
+et Dashboard. Compatible avec les ar-
+chitectures Docker et sans serveur. Ne
+prend pas en charge directement l’ar-
+chitecture SOA.
+Sa passerelle fournit de
+nombreuses fonctionnali-
+tés de sécurisation des
+API et de la plateforme.
+Assure une haute perfor-
+mance.
+Kong Plateforme d’API Gateway extensible,
+open-source, basée sur NGINX. Sup-
+porte les plugins personnalisés, micro-
+services, Kubernetes et service mesh.
+Intègre des mécanismes
+robustes comme l’authen-
+tification, le contrôle d’ac-
+cès, la limitation de débit,
+etc.
+Offre de très bonnes per-
+formances grâce à NGINX
+et une faible latence.
+Gravitee Solution open-source avec API Gate-
+way, gestion du cycle de vie, por-
+tail développeur et analytics. Supporte
+les APIs REST, SOAP, WebSocket, et
+Asynchronous APIs.
+Prise en charge de la
+gestion fine des droits
+d’accès, authentification
+OAuth2, JWT, LDAP,
+etc.
+Performante dans les en-
+vironnements hybrides et
+multi-cloud avec mise en
+cache avancée.
+Tab. 2.1: Comparaison des solutions existantes de gestion d’API
+2.7 Gestion du projet
+La gestion de projet est le processus qui consiste à planifier, organiser et gérer les taches et les ressources,
+ainsi que le développement et délivrance de plusieurs projets informatiques, généralement en respectant des
+limites de temps, de ressources ou de coûts en vue d’atteindre des objectifs organisationnels préci.
+2.7.1 Méthodologie de travail : Agile SCRUM
+Dans le cadre du choix de la méthodologie de gestion de projet, la méthode Scrum a été retenue en
+raison de sa capacité à s’adapter aux évolutions des besoins métiers et à favoriser une approche itérative et
+incrémentale, en contraste avec les approches plus rigides des méthodologies traditionnelles.
+Cette méthode est particulièrement adaptée au projet PowerCARD Connect’API Management,
+car elle permet de répondre rapidement aux besoins des clients tout en s’adaptant aux changements et en
+garantissant la qualité des livrables.
+Le processus Agile Scrum (cf. figure 2.2) implique une forte collaboration entre les membres de l’équipe
+et les parties prenantes tout au long du projet.Il met l’accent sur la communication régulière et transparente
+et sur la flexibilité pour s’adapter aux changements de priorités et aux nouvelles exigences. La figure montre
+une itération selon la méthode AGILE SCRUM. Elle illustre le déroulement typique d’un sprint SCRUM,
+depuis la sélection des tâches jusqu’à la livraison du produit. Voici les différentes étapes représentées et aussi
+les personnes selon des rôles :
+11
+
+=== PDF PAGE 26 ===
+CHAPITRE 2. PRÉSENTATION DU CONTEXTE DU PROJET
+• BackLog-Complet du projet : L’ensemble des besoins exprimés pour le produit, classés par priorité.
+• BackLog-du sprint : Une sous-liste extraite du backlog produit, composée des tâches choisies pour
+être réalisées pendant le sprint, en fonction de leur priorité.
+• Sprint : Il s’agit d’un cycle de développement itératif durant lequelles éléments du backlog du sprint
+sont développés. Chaque jour, une réunion Stand Up est tenue pour faire le point sur l’avancement.
+• Produit en fin d’itération : À la fin du sprint, un produit livrable, potentiellement prêt à être mis
+en production, est généré.
+• Product Owner (Le propriétaire du produit) : Généralement c’est une personne experte en métier
+qui gère les fonctionnalités développées.
+• Scrum Master (Le directeur du Scrum) : C’est une personne qui supervise le déroulement des
+sprints et qui facilite la cmmunication de l’équipe.
+• Scrum Team : C’est l’ensemble de développeurs, testeurs, analystes et d’autre qui seront occupés de
+l’implémentation des tâches.
+Fig. 2.2: Méthode Agile SCRUM
+2.8 Les réunions
+En Scrum généralement, il y a cinq types de réunions organisées à intervalles réguliers. On parle de la
+mêlé quotidienne ou Daily Stand Up, Planification du sprint, rétrospective du sprint et le raﬀinement du
+Product BackLog. Dans notre cas, nous sommes limités à quatres réunions que nous pensions nécessaires.
+• Planification de Sprint : Dans notre projet, la durée de chaque sprint est de deux semaines. Avant
+le début de chaque sprint nous organisons une réunion de planification de sprint, appelée Sprint
+Planning. Dans cette réunion, toute l’équipe Scrum de la Connect’API se réunit pour discuter des
+objectifs à atteindre lors du sprint en cours et planifier les tâches à effectuer pour y parvenir.
+• Daily Stand-Up : Il s’agit d’un ensemble de réunions où l’équipe se réunit pour discuter des progrès
+réalisés, des obstacles rencontrés et des tâches à accomplir dans la journée. Cette réunion permet
+à l’équipe de rester synchronisée et de discuter des progrès réalisés et des ajustements éventuels à
+apporter.
+12
+
+=== PDF PAGE 27 ===
+CHAPITRE 2. PRÉSENTATION DU CONTEXTE DU PROJET
+• Revue de Sprint : À la fin du sprint, nous effectuons une revie de sprint, où nous présentons les
+fonctionnalités réalisées au Product Owner et aux parties prenantes. Cette revue permet de recueillir
+des feedbacks, de valider l’atteinte des objectifs du sprint et de discuter des ajustements ou des nouvelles
+priorités pour les prochains sprints.
+• Sprint Retrospective : Après livraison du sprint et suite au problème rencontrés, l’équipe évalue ce
+qui s’est bien passé, ce qui peut être amélioré et propose des axes amélioration pour les sprints suivants.
+2.9 Identification des sprints
+Le découpage des sprints peut être adapté en fonction des exigences spécifiques du projet ainsi que des
+fonctionnalités à développer. Cependant, une planification des sprints (cf. table 2.2) a été établie, avec chaque
+sprint ayant une durée de deux semaines, permettant ainsi une gestion optimale des différentes phases de
+développement et une flexibilité dans l’ajustement des priorités selon l’avancement du projet.
+Tab. 2.2: Planification détaillée des sprints du projet
+N° Sprints Tâche Sous-tâche Description
+1 Recherche et
+Analyse des
+besoins
+Analyse et pré-
+sentation des so-
+lutions
+Comparaison entre les so-
+lutions existantes et la so-
+lution proposée
+Analyse des solutions exis-
+tantes, présentation détaillée
+de la solution proposée, com-
+paraison entre les deux, sui-
+vie d’un test de l’une des so-
+lutions existantes.
+2 Conception de
+l’architecture
+Modélisation des
+processus et des
+données
+Définition des modèles de
+données, schémas d’archi-
+tecture et processus mé-
+tier
+Définir l’architecture, les
+fonctionnalités, et la struc-
+ture des données du système,
+en créant des prototypes et
+des diagrammes en utilisant
+l’UML.
+3 Configuration
+des environ-
+nements de
+travail
+Installation des
+outils et frame-
+works nécessaires
+Installation de Java
+17 Spring, Angular 14,
+Node.js, VSCode, Redis
+et configuration de Git
+Configuration des environ-
+nements de travail pour
+le back-end (Java Spring),
+le front-end (Angular,
+Node.js), VSCode, Redis
+pour la gestion du cache,
+ainsi que la gestion du code
+source via GIT.
+4 Création de la
+base de données
+et architecture
+Mise en place de
+l’infrastructure
+applicative
+Mise en place d’une ar-
+chitecture en couches avec
+Docker pour MySQL.
+Structurer le projet avec
+entités, services, contrôleurs
+et intégration de Docker
+pour une gestion isolée de
+MySQL.
+Conception et déploie-
+ment de la base de
+données
+Créer la base de données
+ConnectAPI avec un sché-
+ma relationnel (tables : al-
+lowList, blackList, etc.).
+13
+
+=== PDF PAGE 28 ===
+CHAPITRE 2. PRÉSENTATION DU CONTEXTE DU PROJET
+N° Sprints Tâche Sous-tâche Description
+5 Sécurisation
+des API
+Allow List Création de filtre Allow-
+List
+Créer un filtre utilisant
+Spring Cloud pour filtrer les
+adresses IP, utilisateurs et
+APIs autorisés.
+Autorisation par Version
+(Par rôle, par utilisateur
+et par adresse IP)
+Mettre en place un contrôle
+d’accès spécifique aux ver-
+sions du système.
+Création des services Al-
+lowList et Api
+Développer des services per-
+mettant d’ajouter et gérer les
+entrées dans l’AllowList.
+Black List Création du filtre Block-
+List
+Créer un filtre pour blo-
+quer définitivement l’accès
+des utilisateurs au système.
+Black lister par Addresse
+IP (Détection des VPNs)
+Réstreindre l’accès aux APIs
+en identifiant et bloquant
+les adresses IP associées aux
+VPN.
+Création des services Blo-
+ckList et Plan
+Développer des services pour
+gérer les entrées bloquées et
+les plans.
+6 Protection
+contre sur-
+charge
+Rate Limiting Token Bucket Algorithm Algorithme de régulation par
+jetons.
+Fixed Window Counting Limite de requêtes sur pé-
+riode fixe.
+Sliding Window Log Limitation dynamique selon
+historique.
+Leaky Bucket Algorithm Traitement à débit constant,
+rejets d’excédent.
+Services RateLimiting Services de limitation fron-
+tend/backend.
+7 Gestion des au-
+torisations
+Rôle et Fonction-
+nalités
+Services Role et Fonction-
+nalités
+Gestion des rôles et permis-
+sions.
+Interfaces UI et restriction
+des routes
+Adaptation de l’UI selon les
+rôles/fonctionnalités.
+8 Alertes et Noti-
+fications
+Alertes Authentification des utili-
+sateurs
+Kafka pour alertes, aﬀichage
+notifications.
+9 Authentification
+et Autorisation
+Authentification Authentification des utili-
+sateurs
+Connexion, inscription, ré-
+initialisation.
+Autorisation des utilisa-
+teurs
+Gérer l’accès selon les droits.
+10 Tests des fonc-
+tionnalités
+Tests unitaires et
+intégration
+Postman, tests unitaires Tests avec Postman, valida-
+tion finale avant prod.
+14
+
+=== PDF PAGE 29 ===
+CHAPITRE 2. PRÉSENTATION DU CONTEXTE DU PROJET
+N° Sprints Tâche Sous-tâche Description
+11 Documentation Technique et
+fonctionnelle
+Spécifications et processus Documentation complète in-
+cluant sécurisation, accés, li-
+vrables.
+2.10 Gestion des délais - Planification des sprints
+La gestion des délais est essentielle à la réussite d’un projet. Elle repose sur une planification rigoureuse
+des tâches, avec des dates de début et de fin précises, et un suivi constant du calendrier. Cette organisation
+permet d’optimiser les ressources, de clarifier les responsabilités et de limiter les retards.
+Pour garantir le respect des délais, il est important de planifier soigneusement chaque phase du projet en
+définissant des objectifs clairs et des jalons précis. Ces jalons jouent un rôle clé dans le suivi de l’avancement,
+car ils permettent de comparer le déroulement réel avec le planning prévu, d’identifier rapidement les écarts
+éventuels et de réagir en conséquence. Ils facilitent également la gestion des priorités et assurent que chaque
+étape du projet est accomplie dans les délais impartis.
+Un calendrier détaillé (cf. table 2.3) est essentiel pour visualiser les dates des tâches, identifier les étapes
+clés et anticiper les retards. Il aide à hiérarchiser les priorités selon l’importance, l’urgence et les dépendances,
+tout en facilitant la détection rapide des écarts et l’ajustement du plan d’action en temps réel.
+Sprint Durée Début Fin
+1 2 semaines 11/02/2025 23/02/2025
+2 1 semaines 24/02/2025 02/03/2025
+3 et 4 1 semaines 03/03/2025 09/03/2025
+5 4 semaines 10/03/2025 06/04/2025
+6 9 semaines 07/04/2025 08/06/2025
+7 2 semaines 09/06/2025 22/06/2025
+8 1 semaines 23/06/2025 29/06/2025
+9 3 semaines 30/06/2025 23/07/2025
+10 1 semaines 24/07/2025 03/08/2025
+11 1 semaines 04/08/2025 10/08/2025
+Tab. 2.3: Tableau des durées et dates de début et de fin des différentes étapes du projet
+• Diagramme de Gantt :
+La phase de planification constitue une étape fondamentale dans la gestion de tout projet ou processus
+organisationnel. Elle englobe notamment l’analyse approfondie des besoins, qui permet d’identifier précisé-
+ment les attentes, contraintes et ressources nécessaires pour mener à bien les différentes tâches.
+Cette phase inclut également la définition claire et précise des objectifs, lesquels orientent l’ensemble des
+actions à entreprendre et fixent les critères de réussite du projet. Une planification rigoureuse garantit ainsi
+une organisation cohérente du travail, facilite la répartition eﬀicace des ressources, et minimise les risques
+d’imprévus.
+15
+
+=== PDF PAGE 30 ===
+CHAPITRE 2. PRÉSENTATION DU CONTEXTE DU PROJET
+Pour accompagner cette démarche, le diagramme de Gantt (cf. figure 2.3) se révèle être un outil de
+pilotage incontournable. Ce type de diagramme offre une représentation visuelle claire des différentes tâches
+composant le projet, ainsi que de leur enchaînement dans le temps. Il permet non seulement de planifier les
+activités de manière chronologique, mais aussi de suivre en temps réel l’avancement de chacune d’elles. Grâce
+à cette visibilité, les gestionnaires peuvent rapidement détecter les retards éventuels ou les chevauchements
+problématiques, ce qui facilite la prise de décisions correctives et l’ajustement des plannings. En somme, le
+diagramme de Gantt améliore la communication au sein des équipes et contribue à optimiser la gestion du
+temps, garantissant ainsi le respect des délais et la qualité des livrables.
+Fig. 2.3: Diagramme de Gantt du projet
+2.11 Conclusion
+Après avoir présenté le contexte général ainsi que les objectifs principaux du projet, le chapitre suivant
+se focalisera sur une analyse détaillée de ses composantes essentielles. Il s’agira d’examiner précisément les
+différentes fonctionnalités attendues, afin de bien cerner les besoins auxquels le projet doit répondre. Ce
+chapitre définira également les exigences techniques et fonctionnelles nécessaires, en veillant à ce qu’elles
+soient claires et adaptées au bon déroulement du projet. Par ailleurs, les principes de conception seront
+présentés pour poser un cadre structurant et guider la réalisation. Cette étape est essentielle pour établir des
+bases solides et bien définies, indispensables à une mise en œuvre eﬀicace et cohérente. Elle permettra d’assurer
+que toutes les parties du projet sont alignées et préparées pour avancer dans les meilleures conditions.
+16
+
+=== PDF PAGE 31 ===
+Chapitre 3
+Analyse et conception
+17
+
+=== PDF PAGE 32 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.1 Introduction
+Au cours de ce travail, une analyse approfondie a été réalisée afin de comprendre les différentes interactions
+des utilisateurs avec l’application. L’objectif principal était de répondre aux exigences et besoins spécifiques
+du projet. Dans cette optique, la méthode UML, un langage de modélisation unifié largement reconnu, a été
+adoptée pour définir une conception des données solide. Ce chapitre se concentrera sur cette étape cruciale,
+en examinant en détail l’approche adoptée pour concevoir les données du système.
+3.2 Analyse des besoins
+3.2.1 Besoins fonctionnels
+Dans le cadre du développement de la solution PowerConnect’APIM, plusieurs besoins fonctionnels
+ont été identifiés afin de garantir une gestion eﬀicace, sécurisée et centralisée des accès aux API. Ces besoins
+sont regroupés en deux catégories, comme suit :
+a) Gestion des accès aux API
+La solution PowerConnect’APIM permet de gérer finement les accès aux API selon différents critères.
+Ci-dessous sont présentés quatre cas représentatifs :
+• Accès par identifiant utilisateur (User ID) : Chaque utilisateur dispose d’un identifiant unique.
+Avant tout appel à une API, ce dernier est vérifié afin d’assurer une traçabilité des actions et une
+gestion individualisée des droits d’accès. De plus, le système permet d’intégrer une logique de mise en
+liste noire (blacklist) pour restreindre l’accès d’utilisateurs malveillants.
+• Accès selon le rôle ou le profil : Les utilisateurs sont associés à des rôles. Les appels aux API sont
+autorisés ou restreints en fonction du rôle attribué, ce qui permet d’appliquer une politique de sécurité
+basée sur les responsabilités.
+• Accès basé sur l’adresse IP : Le système vérifie l’adresse IP de chaque appel entrant. Seules les
+adresses figurant dans une liste blanche sont autorisées à interagir avec les API, renforçant ainsi la
+sécurité du réseau. Par ailleurs, une liste noire peut être utilisée pour bloquer explicitement les adresses
+IP suspectes.
+• Accès selon la version de l’API : Pour garantir la compatibilité et la stabilité des services, l’accès
+peut être limité à certaines versions spécifiques des API. Cela permet une transition progressive lors de
+la mise à jour des interfaces, tout en maintenant la cohérence du système.
+b) Sécurisation et contrôle des appels API
+• Mise en place de mécanismes de listes blanches et listes noires : Ces mécanismes permettent
+de définir les sources autorisées à accéder aux API (liste blanche) et celles qui doivent être bloquées
+(liste noire). Ils contribuent à renforcer la sécurité du système en filtrant les requêtes selon leur origine.
+• Application de stratégies de limitation du débit (rate limiting) : Le système implémente
+différentes méthodes pour contrôler la fréquence des appels aux API. Cela permet de prévenir les
+abus, de protéger les ressources critiques et d’assurer une distribution équitable de la charge entre les
+utilisateurs.
+3.2.2 Besoins non fonctionnels
+Dans le cadre de la mise en œuvre de la solution PowerConnect’APIM, plusieurs besoins non fonctionnels
+ont été identifiés afin de garantir la qualité, la fiabilité et la pérennité du système développé. Ces besoins
+concernent principalement les aspects techniques, opérationnels et de sécurité :
+18
+
+=== PDF PAGE 33 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+• Performance : Le système doit assurer un temps de réponse rapide et une gestion eﬀicace d’un grand
+nombre de requêtes simultanées, notamment lors des pics de trafic.
+• Sécurité : Les données échangées doivent être protégées contre toute tentative d’accès non autorisé,
+via des mécanismes de chiffrement, d’authentification et d’autorisation robustes.
+• Scalabilité : La solution doit pouvoir s’adapter à une augmentation progressive de la charge, en
+supportant un nombre croissant d’utilisateurs et d’appels API.
+• Disponibilité : Le système doit être accessible en continu, avec un taux de disponibilité élevé (objectif
+99.9 %), pour éviter les interruptions de service.
+• Maintenabilité : Le code et l’architecture doivent être conçus de manière modulaire, documentée et
+évolutive, afin de faciliter la maintenance et les futures améliorations.
+• Interopérabilité : Le système doit être compatible avec des plateformes, des langages et des services
+variés, facilitant son intégration dans différents environnements.
+3.2.3 Acteurs de la plateforme PowerConnect’APIM
+Dans le cadre du développement et du déploiement de la solution PowerConnect’APIM, il est essentiel
+d’identifier les différents acteurs interagissant avec la plateforme. Chaque acteur joue un rôle bien défini dans
+le cycle de vie des API, que ce soit en termes d’accès, de gestion, de supervision ou de consommation des
+services exposés. Cette section a pour objectif de présenter ces acteurs ainsi que leurs interactions avec la
+solution, afin de mieux comprendre les responsabilités et les flux d’information au sein du système.
+• Client HPS : Entreprise ou développeur partenaire utilisant les API exposées par PowerConnect dans
+le cadre d’intégration de services ou d’applications métiers.
+• Administrateur de la plateforme : Gère les droits d’accès, configure les règles de sécurité (listes
+blanches/noires, limitations de débit), supervise les logs et assure la conformité des accès.
+3.3 Diagrammes UML
+L’Unified Modeling Language (UML) est un langage graphique de modélisation standardisé utilisé dans
+le développement logiciel et la conception orientée objet. Il permet de visualiser les concepts et les relations
+du système sans être un langage de programmation. L’UML (cf. figure 3.1) est essentiel pour l’analyse et la
+conception orientées objet
+Fig. 3.1: Unified Modeling Language
+19
+
+=== PDF PAGE 34 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.3.1 Diagramme de cas d’utilisation
+En langage UML, les diagrammes de cas d’utilisation représentent le point de vue de l’utilisateur et
+permettent de modéliser le comportement d’un système tout en capturant ses exigences
+Fig. 3.2: Diagramme de cas d’utilisation
+20
+
+=== PDF PAGE 35 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+Ce diagramme (cf. figure 3.2) représente l’architecture d’un système de gestion de comptes utilisateur
+avec contrôle d’accès sophistiqué. Le système s’articule autour d’un acteur principal Admin qui peut créer
+des comptes et gérer deux types de listes de contrôle : les listes blanches et les listes noires. Chaque liste
+offre des fonctionnalités complètes de gestion (ajout/suppression d’utilisateurs/IP, consultation, édition et
+test). Le système intègre également un mécanisme de limitation de taux (Rate Limiting) avec définition de
+quotas et test des requêtes, un système d’alertes consultable, ainsi qu’un module de gestion des paramètres
+du compte permettant la modification d’informations et la suppression de compte. L’ensemble converge vers
+un processus d’authentification centralisé, illustrant une approche modulaire et sécurisée de la gestion des
+accès et des permissions utilisateur.
+3.3.2 Diagramme de séquence
+Fig. 3.3: Diagramme de séquence
+21
+
+=== PDF PAGE 36 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+Ce diagramme de séquence (cf. figure 3.3) présente une architecture complète de sécurité pour une ap-
+plication web, orchestrant l’interaction entre dix composants distincts dans un flux d’authentification et de
+contrôle d’accès sophistiqué.
+- Processus d’authentification et d’inscription
+Le flux d’authentification débute par l’accès initial de l’utilisateur à l’application, suivi de la vérification
+de son statut et de la soumission d’un formulaire d’inscription.
+Le système procède ensuite à l’enregistrement de l’utilisateur et génère automatiquement un email de vé-
+rification contenant un lien sécurisé. Cette étape cruciale garantit la validité de l’adresse email et la légitimité
+de l’inscription.
+La gestion des mots de passe s’effectue à travers un mécanisme de réinitialisation sécurisé. Lorsqu’un uti-
+lisateur oublie son mot de passe, le système génère une demande de réinitialisation, envoie un lien temporaire
+par email, puis traite la définition du nouveau mot de passe.
+Cette séquence se conclut par une authentification réussie et une redirection vers le tableau de bord prin-
+cipal.Les quatre piliers de sécurité :
+- Premier pilier - Gestion des listes autorisées
+Le système implémente un mécanisme de liste blanche permettant d’autoriser spécifiquement certains
+utilisateurs ou adresses IP. Ce pilier inclut l’ajout d’utilisateurs à la liste autorisée, la consultation des uti-
+lisateurs actuellement autorisés, l’obtention de listes filtrées par service web, la recherche et suppression
+d’accès, ainsi que la modification des droits d’accès utilisateur. Cette approche garantit qu’seuls les utilisa-
+teurs explicitement autorisés peuvent accéder aux ressources sensibles.
+- Deuxième pilier - Gestion des listes noires
+Le mécanisme de liste noire constitue une protection complémentaire permettant de bloquer proactive-
+ment les utilisateurs ou adresses IP malveillants. Ce système inclut le blocage par identifiant utilisateur ou
+adresse IP, la consultation et recherche dans la liste noire, la suppression d’éléments de la liste, ainsi que la
+vérification continue du statut des utilisateurs. Cette double protection par listes blanche et noire offre une
+sécurité multicouche robuste.
+- Troisième pilier - Limitation de taux
+Le contrôle du taux de requêtes protège le système contre les attaques par déni de service et l’usage abusif
+des ressources. Ce pilier configure des limites spécifiques par utilisateur, définit des plans coordonnés selon le
+profil utilisateur, et surveille en permanence les patterns d’usage. Cette régulation intelligente maintient les
+performances du système tout en permettant un usage légitime optimal.
+- Quatrième pilier - Système d’alertes
+Le système d’alertes utilise Kafka pour un monitoring en temps réel des activités suspectes ou anormales.
+Il réceptionne les alertes d’usage, les traite via le consommateur Kafka, et déclenche les actions appropriées
+selon la criticité des événements détectés. Cette surveillance continue permet une réaction rapide aux menaces
+potentielles et une analyse comportementale approfondie.
+- Fonctionnalités de gestion des comptes
+Le système offre des fonctionnalités complètes de gestion des profils utilisateur, incluant la consultation
+et modification des informations personnelles, la configuration des paramètres de sécurité, et la gestion des
+sessions actives. Les utilisateurs peuvent terminer leur session de manière sécurisée, et le système maintient
+un historique des connexions pour des fins d’audit et de sécurité.
+Cette architecture constitue une approche de sécurité contemporaine et modulaire, spécialement conçue
+pour répondre aux défis actuels de protection des données et de contrôle d’accès dans les environnements web
+sensibles. Elle s’adapte aux évolutions technologiques et réglementaires tout en offrant la flexibilité nécessaire
+pour intégrer de nouveaux mécanismes de sécurité selon les besoins spécifiques de chaque organisation.
+22
+
+=== PDF PAGE 37 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.3.3 Diagramme de classes
+Fig. 3.4: Diagramme de classes
+23
+
+=== PDF PAGE 38 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+Ce diagramme de classes (cf. figure 3.4) modélise un système de gestion d’API et de contrôle d’accès où la
+classe centrale ”api” détaille les caractéristiques des services web (nom, URI, fonctionnalités) et s’intercon-
+necte avec plusieurs composantes : les listes ”allowList” et ”blackList” pour le filtrage d’adresses IP, le module
+”rateLimiting” gérant les quotas de requêtes via l’association ”userApiRoleRate”, la classe ”plan” définissant
+les forfaits d’utilisation, et un système complet de gestion des utilisateurs et permissions structuré autour
+des classes ”user”, ”role”, ”userRole”, ”functionality” et ”roleFunctionality”. Les cardinalités diverses (1..1,
+0.., 1.., etc.) précisent les relations entre ces entités, formant ainsi une architecture cohérente pour sécuriser
+et administrer l’accès aux API.
+3.4 Architecture du projet
+3.4.1 Architecture technique du système
+Fig. 3.5: Architecture technique du système
+L’architecture de notre application (cf. figure 3.5) repose sur Angular pour le front-end et Spring Boot
+pour le back-end, assurant une structure robuste et maintenable. Côté front-end, Angular gère l’interface
+utilisateur à travers un système de composants modulaires, un routeur pour la navigation entre pages, et
+des services utilisant HTTPClient pour interagir avec le back-end. Du côté serveur, Spring Boot organise la
+logique en plusieurs couches : un filtre de passerelle (Gateway Filter) intercepte les requêtes pour appliquer des
+règles (authentification, logs), puis les transmet aux contrôleurs. Ces derniers font appel à la couche service,
+qui implémente la logique métier et communique avec la couche de données (Repository) pour accéder à la
+base de données. Redis est également intégré pour la mise en cache et la gestion des sessions, améliorant
+les performances globales de l’application. Cette architecture favorise la séparation des responsabilités et la
+réutilisabilité du code.
+3.4.2 Architecture fonctionnelle du système
+Fig. 3.6: Architecture fonctionnelle du système
+24
+
+=== PDF PAGE 39 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+L’architecture (cf. figure 3.6) montre un système côté serveur développé avec Spring Cloud et Java 17,
+où un client (Angular) interagit avec un service d’authentification central. Ce service d’authentification gère
+plusieurs fonctionnalités de sécurité critiques : un service de liste blanche (AllowList), un service de liste
+noire (BlackList), un mécanisme de limitation de débit (Rate Limiting), et un service de monitoring(Kafka
+Consumer). Ces services sont connectés à une base de données MySQL et interagissent avec Redis pour la
+détection d’anomalies. L’ensemble de l’architecture est conçu pour offrir plusieurs couches de protection,
+contrôlant et filtrant les accès, surveillant les activités suspectes et régulant le trafic vers l’application. Les
+verrous sur chaque service soulignent l’accent mis sur la sécurité, tandis que l’utilisation de Spring Cloud
+suggère une approche modulaire et évolutive de la gestion de la sécurité applicative.
+3.4.3 Architecture des filtres limitation de débit - Diagramme de Haut Niveau
+Le High Level Diagram (HLD) offre une vue d’ensemble abstraite de l’architecture du système (cf. figure
+3.7), mettant en lumière les principaux composants et leurs interactions, sans entrer dans les détails tech-
+niques. Dans ce projet, le HLD illustre le rôle du Rate Limiter dans une architecture à base de webservices :
+les requêtes clients sont d’abord interceptées et vérifiées via Redis. Si la limite est atteinte, une erreur 429
+est renvoyée. Sinon, la requête est transmise à l’API Gateway, puis au service concerné. Ce dispositif assure
+le contrôle du trafic et la stabilité du système.
+Fig. 3.7: Diagramme de Haut Niveau - Rate Limiting
+• Pourquoi choisir Redis ?
+L’utilisation de Redis s’impose comme une solution idéale pour la mise en œuvre d’un système de
+rate limiting à grande échelle. Contrairement à une simple hashmap en mémoire locale, Redis permet
+de stocker et de gérer les compteurs de requêtes de manière distribuée, tout en garantissant des per-
+formances élevées grâce à sa rapidité d’accès en mémoire. Cette approche évite la surcharge du serveur
+principal, surtout dans un contexte où des millions d’utilisateurs peuvent générer un volume important
+de requêtes. De plus, Redis offre des mécanismes de persistance, d’expiration automatique des clés, et
+une excellente compatibilité avec les environnements cloud, ce qui en fait un choix robuste et scalable
+pour assurer un contrôle eﬀicace du trafic.
+25
+
+=== PDF PAGE 40 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.5 Filtre du projet
+3.5.1 Type de filtre : Pré Filtre
+Fig. 3.8: Architecture des filtres du projet
+Un Gateway Handler intègre des filtres séquentiels (cf. figure 3.8) pour contrôler et sécuriser les requêtes
+entrantes avant qu’elles n’atteignent le service cible. Les pre-filters (Black List Filter, Rate Limiting Filter
+et Allow List Filter) sont positionnés avec des ordres de priorité distincts (-1, 0, n), permettant un filtrage
+hiérarchisé et systématique. Le choix d’utiliser des pre-filters se justifie par la capacité de traiter et potentiel-
+lement rejeter les requêtes au plus tôt dans le cycle de traitement, avant qu’elles n’atteignent les ressources
+de calcul principales. Cette stratégie offre une protection proactive, réduit la charge sur le backend, améliore
+la sécurité en filtrant les requêtes suspectes et optimise les performances globales du système en éliminant
+rapidement les requêtes indésirables.
+3.5.2 Type de route : The Path Route Predicate Factory
+Fig. 3.9: Type de route - The Path Route Predicate Factory
+La Path Route Predicate Factory (cf. figure 3.9) est un type de route dans Spring Cloud Gateway qui
+permet de définir une condition de correspondance basée sur le chemin de l’URL dans une requête HTTP.
+Cette route est utilisée pour diriger les requêtes vers des filtres ou des services spécifiques en fonction du
+chemin de l’URL, c’est-à-dire, en fonction de la structure de l’URL demandée.
+26
+
+=== PDF PAGE 41 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+• Pourquoi choisir le Path Route Predicate Factory ?
+Le Path Route Predicate Factory est un choix judicieux lorsqu’on cherche à effectuer un routage
+dynamique basé sur le chemin de l’URL. En utilisant cette fonctionnalité, on peut facilement diriger
+les requêtes HTTP vers des services ou des filtres spécifiques en fonction du chemin de la requête. Cela
+permet de mettre en place des règles de routage claires et flexibles, essentielles dans les applications où
+les différentes versions d’une API ou les fonctionnalités distinctes sont définies par des chemins d’URL
+spécifiques. En choisissant ce type de route, on peut facilement gérer des scénarios où les requêtes
+doivent être séparées par version d’API ou par domaine fonctionnel, ce qui permet de maintenir une
+architecture propre et organisée. Ce mécanisme est simple à configurer et permet de garantir un routage
+eﬀicace et performant des requêtes vers les services appropriés.
+3.5.3 Filtre du projet : Spring Cloud Gateway Filter Factories
+Fig. 3.10: Filtre du Projet - Spring Cloud Gateway Filter Factories
+Spring Cloud Gateway s’appuie sur des Filter Factories (cf. figure 3.10) pour intercepter les requêtes
+entrantes et en extraire trois informations clés : l’adresse IP du client, le chemin complet de l’API (avec sa
+version), et l’identifiant de l’utilisateur connecté. Ces éléments sont essentiels pour la sécurité, la traçabilité
+et la gestion des droits. Ces filtres permettent de bloquer des requêtes non autorisées, de restreindre l’ac-
+cès à certaines versions d’API, ou de valider les privilèges de l’utilisateur. Les informations collectées sont
+ensuite traitées par la fonction CheckAccess, qui applique un contrôle multi-niveau : vérification de l’IP, de
+l’authentification et de la version d’API.
+Cette architecture apporte une sécurité adaptative, améliore l’observabilité des accès et limite les usages
+abusifs des services exposés.
+• Pourquoi utiliser les Spring Cloud Gateway Filter Factories ?
+– Modularité : Les filtres définis dans des ”filter factories” sont réutilisables à travers plusieurs
+routes, rendant l’architecture plus souple et maintenable.
+– Gestion centralisée : Les filtres permettent de gérer de manière globale les aspects transversaux
+comme l’authentification, les sessions ou la sécurité, assurant une configuration cohérente et évitant
+les redondances.
+– Extensibilité : Spring Cloud Gateway autorise la création de filtres personnalisés, permettant
+d’ajouter des comportements spécifiques sans perturber le système existant.
+– Transformation des requêtes/réponses : Les filtres permettent de modifier les requêtes et
+les réponses (ajout d’en-têtes, adaptation de formats), offrant un contrôle précis sur le flux des
+données.
+27
+
+=== PDF PAGE 42 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.6 Diagrammes d’action pour les filtres du projet
+3.6.1 Filtre da le Liste d’Autorisation - Allow List
+Fig. 3.11: Flux du filtre Allow List
+Ce schéma illustre (cf. figure 3.11) de manière claire et structurée le fonctionnement d’un filtre de sécurité
+reposant sur une liste d’autorisation (allow list), un mécanisme couramment utilisé pour restreindre l’accès
+aux ressources sensibles d’une application web. Lorsqu’une requête HTTP est reçue, le système de filtrage
+démarre par l’extraction des en-têtes HTTP. Ces en-têtes contiennent des informations cruciales telles que
+l’adresse IP du client (via les champs X-Forwarded-For), le chemin complet de la requête, et l’identifiant de
+l’utilisateur (User-ID) transmis par le client.
+Une première couche de validation est ensuite appliquée : le filtre vérifie que le User-ID est présent et
+conforme. Si cet identifiant est malformé ou absent, une erreur 400 Bad Request est immédiatement ren-
+voyée. Si l’ID est bien formé mais ne correspond à aucun utilisateur enregistré dans le système, une erreur
+403 Forbidden est générée avec le message ”Utilisateur inexistant”. Si l’utilisateur est bien identifié, le système
+contrôle s’il figure dans la liste des utilisateurs autorisés. Ce mécanisme garantit que seuls les utilisateurs
+explicitement approuvés peuvent passer à l’étape suivante.
+En cas d’autorisation, la fonction checkAccess est appelée. Cette fonction constitue le cœur du système
+de validation d’accès, en effectuant plusieurs vérifications essentielles : elle s’assure que la version de l’API
+utilisée par la requête est valide, que l’adresse IP du client est bien autorisée à accéder au service, et que
+l’URL demandée est conforme aux permissions définies pour cet utilisateur. Chaque échec dans ces contrôles
+conduit à une réponse 403 Forbidden, accompagnée d’un message d’erreur précis (par exemple, ”Adresse IP
+invalide”, ”Version d’API invalide” ou ”Accès interdit”).
+Lorsque toutes les conditions sont remplies, la requête est considérée comme sûre. Elle est alors transmise
+au filtre suivant dans la chaîne de traitement, permettant au système de répondre à la requête ou d’appliquer
+d’autres règles métier. Ce processus rigoureux permet de renforcer la sécurité de l’application, en s’assurant
+que les ressources sensibles ne sont accessibles qu’aux utilisateurs autorisés, avec des paramètres d’accès bien
+définis. Ce modèle est particulièrement adapté aux environnements critiques ou réglementés, où les accès
+doivent être strictement contrôlés et traçables.
+28
+
+=== PDF PAGE 43 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.6.2 Filtre da le Liste Noire - Black List
+Fig. 3.12: Flux du filtre Black List
+Le diagramme illustre (cf. figure 3.12) le fonctionnement d’un système de sécurité réseau basé sur un filtre
+de liste noire, appelé BlackListFilter. Ce filtre agit en tant que mécanisme de défense préventif, interceptant
+les requêtes entrantes dès leur réception afin de bloquer celles qui émanent de sources potentiellement mal-
+veillantes ou non autorisées. L’objectif est de garantir que seules les requêtes fiables et conformes puissent
+atteindre les couches suivantes de traitement du système.
+Dès qu’un client émet une requête, le BlackListFilter entre en action en procédant à l’extraction de son
+adresse IP. Cette adresse est alors soumise à une vérification via un service spécialisé tel que ProxyCheck.io,
+qui permet d’identifier si l’adresse IP est associée à un VPN, un proxy, ou à une activité suspecte. Si une
+telle association est détectée, cela signifie que l’utilisateur pourrait tenter de masquer son identité ou sa
+localisation. Dans ce cas, la requête est immédiatement rejetée avec un code 403 Forbidden, empêchant tout
+accès ultérieur.
+Dans le cas où l’adresse IP est valide ou si le service tiers ne retourne pas d’alerte, le système poursuit
+avec une deuxième couche de sécurité : la vérification de l’identifiant utilisateur (User-Id). Cette étape vise
+à confirmer l’authenticité de l’utilisateur à travers son identifiant. Si cet identifiant est manquant, incorrect
+ou inexploitable, la requête est bloquée avec une réponse 400 Bad Request, signifiant que la requête est mal
+formulée ou incomplète.
+Si l’identifiant utilisateur est valide, le système effectue une dernière vérification cruciale : il contrôle si
+l’utilisateur est présent sur une liste noire interne. Cette liste regroupe les utilisateurs considérés comme
+nuisibles ou ayant eu un comportement abusif. Si l’utilisateur y figure, la requête est également rejetée avec
+un code 403 Forbidden, renforçant ainsi la politique de sécurité de l’application.
+En revanche, si l’adresse IP est jugée sûre, que l’identifiant utilisateur est valide et que ce dernier n’est pas
+blacklisté, alors la requête est considérée comme légitime. Elle est transmise au filtre suivant pour traitement,
+ouvrant ainsi la voie à une interaction fluide et sécurisée avec le système.
+29
+
+=== PDF PAGE 44 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.6.3 Filtres du Limitation de débit - Rate Limiting
+3.6.3.1 Filtre Fenêtre Fixe - Fixed Window
+Fig. 3.13: Flux du filtre Fixed Window - Rate Limiting
+Ce diagramme (cf. figure 3.13) illustre le fonctionnement de l’algorithme Fixed Window. Lorsqu’un client
+envoie une requête, le système extrait l’identifiant de l’utilisateur et le chemin de l’API, puis vérifie si une règle
+de limitation existe. Si c’est le cas, une clé Redis est construite pour suivre les requêtes dans une fenêtre de
+temps fixe. Si le compteur est inférieur à la limite, la requête est acceptée (200 OK), sinon elle est rejetée avec
+une erreur 429 Too Many Requests. Ce mécanisme utilise Redis pour gérer eﬀicacement le suivi des requêtes.
+À titre d’exemple, le fonctionnement de l’algorithme Fixed Window est illustré à l’aide d’une règle de
+limitation définie à 5 requêtes par tranche de 20 secondes. Cet exemple est analysé à travers différents
+scénarios d’utilisation afin de mettre en évidence le comportement du système dans divers cas, notamment
+la gestion des pics de requêtes, la réinitialisation du compteur à chaque début de fenêtre, ainsi que le rejet
+des requêtes excédentaires en cas de dépassement du seuil autorisé.
+30
+
+=== PDF PAGE 45 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.6.3.2 Filtre Fenêtre Glissante - Sliding Window
+Fig. 3.14: Flux du filtre Sliding Window - Rate Limiting
+Ce diagramme (cf. figure 3.14) présente le fonctionnement d’un système de limitation de débit basé sur
+l’algorithme de la fenêtre glissante (Sliding Window), une technique couramment utilisée pour contrôler le
+nombre de requêtes effectuées par un utilisateur dans un laps de temps défini. Cette approche est cruciale
+pour protéger les API contre les abus, les attaques de type déni de service, ou encore pour maintenir la
+stabilité des performances des services backend.
+Tout commence par la réception d’une requête HTTP. Le système tente alors d’extraire deux informations
+essentielles : le userId et l’apiId. Si l’un de ces deux identifiants est manquant, la requête est jugée invalide
+et une erreur 400 Bad Request est renvoyée, indiquant que la structure de la requête est incorrecte.
+Dans le cas où les deux identifiants sont présents, le système poursuit en consultant le service SlidingWin-
+dowLogService pour récupérer le plan de limitation associé à cette combinaison d’utilisateur et d’API. Ce
+plan définit les règles spécifiques de contrôle du trafic. Si aucun plan n’est trouvé, cela signifie que l’utilisateur
+ou l’API n’est pas reconnu dans le contexte de limitation, et le système retourne une erreur 404 Not Found.
+Si un plan valide est trouvé, le système génère une clé Redis unique représentant l’utilisateur et l’API.
+Redis, utilisé ici comme un magasin de données en mémoire ultra-rapide, est interrogé pour vérifier l’état de
+la fenêtre glissante associée à cette clé. Le but est de déterminer combien de requêtes ont déjà été effectuées
+durant la période courante.
+Si la limite autorisée a été dépassée, le système ajoute les en-têtes RateLimit à la réponse pour informer
+le client des règles en vigueur, puis renvoie une erreur 429 Too Many Requests. Cette réponse invite le client
+à ralentir la cadence de ses appels. En revanche, si la limite n’est pas atteinte, les mêmes en-têtes RateLimit
+sont ajoutés, mais la requête est autorisée à poursuivre son chemin vers le service downstream (c’est-à-dire
+le service final destiné à traiter la requête). Une fois traitée, la réponse générée par ce service est retournée
+au client.
+31
+
+=== PDF PAGE 46 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.6.3.3 Filtre Seau Percé - Leaky Bucket
+Fig. 3.15: Flux du filtre Leaky Bucket - Rate Limiting
+Ce diagramme (cf. figure 3.15) illustre le fonctionnement de l’algorithme Leaky Bucket pour la gestion des
+limites de débit. Lorsqu’un client envoie une requête, le système commence par extraire l’identifiant utilisateur
+et le chemin. Il vérifie ensuite si une règle de limitation de débit existe pour cet utilisateur. En l’absence de
+limite, la requête reçoit immédiatement un code 200 OK. Si une limite existe, le système vérifie que l’API
+demandée existe, retournant 404 NOT FOUND dans le cas contraire. Pour les API existantes avec limite de
+débit, le système récupère les paramètres de configuration (capacité et intervalle) puis vérifie l’état actuel
+du seau percé en calculant la quantité de requêtes présentes et le taux de fuite. Si la requête est autorisée
+selon ces calculs, elle est ajoutée au seau, les en-têtes de limitation sont définis, et la requête continue son
+traitement avec un code 200 OK. Dans le cas où le seau est plein, la requête est rejetée avec un code 429
+TOO MANY REQUESTS accompagné d’informations sur quand réessayer.
+32
+
+=== PDF PAGE 47 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+3.6.3.4 Filtre Seau à Jetons - Token Bucket
+Fig. 3.16: Flux du filtre Token Bucket - Rate Limiting
+Ce diagramme (cf. figure 3.16) illustre le déroulement logique de la méthode apply de la classe TokenBu-
+cketFilter, utilisée pour contrôler le débit des requêtes dans une API Gateway.
+Le processus commence par l’extraction de l’identifiant de l’utilisateur et du chemin de la requête. Ensuite,
+le système tente d’identifier l’API correspondante à partir du chemin. Si une API est trouvée, le filtre récupère
+le plan d’abonnement de l’utilisateur, construit une clé de contrôle dans Redis, et vérifie le nombre de jetons
+disponibles. Il essaie alors de consommer un jeton : si l’opération réussit, la requête est transmise à la suite
+du traitement, sinon, une réponse HTTP 429 (Too Many Requests) est retournée.
+Si aucune API correspondante n’est trouvée, la requête passe librement sans contrôle de débit. Ce dia-
+gramme met en évidence les conditions et les décisions clés pour l’application d’un filtrage basé sur le Token
+Bucket.
+3.6.3.5 Analyse comparative pour le choix du filtre de Rate Limiting
+Le tableau présenté (cf. figure 3.1) compare quatre algorithmes de filtrage Rate Limiting : Fixed Win-
+dow, Sliding Window, Leaky Bucket et Token Bucket. Il met en évidence leurs principales caractéristiques,
+notamment leur mécanisme de fonctionnement, leur capacité à gérer les rafales, leur impact sur le lissage du
+trafic, leur complexité d’implémentation, leur consommation mémoire ainsi que leur précision en matière de
+régulation du débit. Chaque algorithme présente des avantages spécifiques et des limitations selon le contexte
+d’utilisation.
+33
+
+=== PDF PAGE 48 ===
+CHAPITRE 3. ANALYSE ET CONCEPTION
+Tab. 3.1: Tableau comparatif des algorithmes - filtres Rate Limiting
+Caractéristique Fenêtre Fixe Fenêtre Glis-
+sante
+Seau Percé Seau à Jetons
+Mécanisme Principal Compteur par in-
+tervalle fixe.
+Journal horodaté
+dans une fenêtre
+glissante.
+File d’attente
+(FIFO), sortie à
+taux fixe.
+Jetons générés à
+taux fixe, consom-
+més par requête.
+Gestion des Rafales Mauvaise Très bonne. Rafales lissées ou
+rejetées.
+Permet des rafales
+contrôlées (taille
+du seau).
+Lissage du Trafic Faible. Élevé. Très élevé. Modéré/Élevé.
+Complexité Implémentation Très simple. Modérée à éle-
+vée.
+Simple. Modérée.
+Utilisation Mémoire Très faible. Élevée (stockage
+des timestamps).
+Faible à modérée
+(taille file).
+Faible (compteur
+jetons).
+Précision du Débit Faible (à cause
+des bords).
+Très élevée. Contrôle le débit
+de sortie.
+Contrôle le débit
+moyen.
+Avantage Clé Simplicité. Précision. Débit de sortie
+constant.
+Flexibilité, gestion
+des rafales.
+Inconvénient Clé Rafales aux
+bords.
+Coût mé-
+moire/CPU.
+Perte des rafales,
+latence.
+Légèrement plus
+complexe que
+Leaky/Fixed.
+Il est essentiel de souligner que toute amélioration significative des performances ou du niveau de sécu-
+rité s’accompagne généralement d’une augmentation des coûts, notamment en termes d’infrastructure, de
+consommation de ressources et de complexité de mise en œuvre. Consciente de cette réalité, l’entreprise a
+fait le choix d’adopter une architecture modulaire, conçue pour offrir une grande flexibilité et une capacité
+d’adaptation aux besoins variés de ses clients.
+Dans cette optique, le projet intègre les quatre principaux algorithmes de régulation du trafic — Fenêtre
+Fixe, Fenêtre Glissante, Leaky Bucket et Token Bucket — chacun répondant à des cas d’usage spécifiques en
+matière de gestion de la charge, de sécurité et d’optimisation des performances. Ce choix stratégique permet
+aux clients de sélectionner, selon leur contexte opérationnel, l’algorithme le plus adapté à leurs exigences
+techniques et budgétaires, tout en assurant un haut niveau de maîtrise du trafic au sein de leurs systèmes.
+3.7 Conclusion
+Ce chapitre a permis de présenter une analyse approfondie du projet, en mettant en lumière la démarche
+méthodologique suivie tout au long du processus de conception. Il a détaillé l’architecture globale de l’appli-
+cation, les choix techniques effectués, ainsi que les filtres de régulation du trafic mis en place pour garantir la
+performance et la sécurité du système. Cette phase d’analyse constitue une base solide pour comprendre les
+fondements du projet, tant sur le plan conceptuel que fonctionnel.Le chapitre suivant se concentrera sur les
+aspects pratiques liés à la mise en œuvre. Il présentera les technologies et les outils adoptés pour le dévelop-
+pement de l’application, illustrera leur intégration au sein de l’architecture modulaire proposée, et expliquera
+les différentes étapes techniques qui ont permis de concrétiser les fonctionnalités prévues. Ce passage de la
+théorie à la pratique permettra de mieux appréhender les choix de développement et les solutions techniques
+déployées pour atteindre les objectifs du projet.
+34
+
+=== PDF PAGE 49 ===
+Chapitre 4
+Mise en œuvre
+35
+
+=== PDF PAGE 50 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.1 Introduction
+Ce chapitre présente la concrétisation du projet à travers la conception et le développement de la pla-
+teforme web. Les outils de développement ont été sélectionnés avec rigueur, en fonction de leur adéquation
+avec les exigences spécifiques du projet, et utilisés de manière cohérente tout au long du processus. La pre-
+mière partie du chapitre est consacrée à une présentation détaillée de ces outils, en mettant en avant leurs
+fonctionnalités et les raisons justifiant leur choix. La deuxième partie s’attarde sur la description du filtre
+employé, tandis que la troisième partie présente les interfaces principales conçues pour la plateforme. Ces
+interfaces ont été pensées avec une attention particulière portée à l’ergonomie et à l’esthétique, afin de ga-
+rantir une expérience utilisateur fluide et intuitive. La disposition, le design ainsi que les fonctionnalités de
+chaque interface seront exposés avec précision, en soulignant leur pertinence par rapport aux objectifs de la
+plateforme.
+4.2 Outils et Technologies
+4.2.1 Environnement de travail
+Fig. 4.1: IntelliJ IDEA
+ Fig. 4.2: Visual Studio Code
+4.2.1.1 IntelliJ IDEA
+IntelliJ IDEA est un environnement de développement intégré (IDE) conçu pour le développement en
+Java et d’autres langages. Il propose des fonctionnalités avancées telles que l’analyse du code, la complétion
+intelligente et des outils d’intégration continue, permettant une meilleure productivité et une expérience de
+développement fluide. (cf. figure 4.1)
+4.2.1.2 Visual Studio Code
+Visual Studio Code (VS Code) est un éditeur de code léger et extensible, prenant en charge plusieurs
+langages de programmation. Grâce à son large éventail d’extensions, il offre des fonctionnalités avancées
+telles que le débogage, l’intégration GIT et la personnalisation de l’interface pour s’adapter aux besoins des
+développeurs. (cf. figure 4.2)
+4.2.2 Stack technique
+Le choix des technologies utilisées pour ce projet repose sur une stack moderne et performante, adaptée
+aux exigences actuelles du développement web. Ces technologies ont été sélectionnées non seulement pour
+leur eﬀicacité, mais aussi pour leur fiabilité et leur capacité à évoluer. Elles ont été rigoureusement testées,
+notamment sur le plan de la sécurité, afin de prévenir d’éventuelles vulnérabilités et de garantir la robustesse
+des applications.
+36
+
+=== PDF PAGE 51 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.2.2.1 Backend
+Fig. 4.3: Java 17
+ Fig. 4.4: Spring Cloud
+- Java 17 Une version stable et performante du langage Java, conçue pour offrir des fonctionnalités mo-
+dernes, une gestion optimisée de la mémoire et une compatibilité étendue. Elle permet de développer des
+applications robustes, sécurisées et évolutives, adaptées aux environnements complexes et aux besoins des
+entreprises à grande échelle. (cf. figure 4.3)
+- Spring Cloud Un framework puissant basé sur Java, conçu pour faciliter le développement et le dé-
+ploiement de microservices. Il intègre des fonctionnalités essentielles telles que la gestion centralisée des
+configurations, le service discovery, la tolérance aux pannes (résilience) et la communication entre services,
+offrant ainsi une architecture flexible, modulaire et hautement scalable. (cf. figure 4.4)
+4.2.2.2 Base de données
+Fig. 4.5: MySQL dans Docker
+ Fig. 4.6: Redis
+- MySQL dans Docker Système de gestion de base de données relationnelle déployé dans un conteneur
+Docker, garantissant la portabilité, la facilité de gestion et la scalabilité des bases de données. Ce choix permet
+une intégration rapide dans des environnements de développement et de production, avec une configuration
+simplifiée. (cf. figure 4.5)
+- Redis dans Docker Base de données en mémoire, orientée clé-valeur, utilisée principalement pour le
+caching, la gestion de sessions, et l’optimisation des performances. Son intégration permet de réduire la charge
+sur MySQL en stockant temporairement des données fréquemment sollicitées, assurant ainsi une meilleure
+réactivité de la plateforme. (cf. figure 4.6)
+37
+
+=== PDF PAGE 52 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.2.2.3 Frontend
+Fig. 4.7: Angular 14
+ Fig. 4.8: Angular Material
+ Fig. 4.9: Tailwind CSS
+- Angular 14 Framework front-end basé sur TypeScript, permettant de développer des applications web
+dynamiques, réactives et modulaires. Il offre des outils puissants pour la gestion des composants, la navigation,
+les services, ainsi qu’une structure solide pour les projets de grande envergure. (cf. figure 4.7)
+- Angular Material Bibliothèque de composants UI pour Angular, respectant les directives Material
+Design de Google. Elle fournit un ensemble riche de composants prêts à l’emploi (boutons, cartes, dialogues,
+etc.), facilitant la création d’interfaces cohérentes, modernes et accessibles. (cf. figure 4.8)
+- Tailwind CSS Framework CSS utilitaire qui permet de créer des interfaces rapidement et avec précision,
+en appliquant directement les classes aux éléments HTML. Il favorise une personnalisation fine du design
+tout en garantissant un style responsive et minimaliste. (cf. figure 4.9)
+4.2.3 Tests
+Les tests ont joué un rôle crucial dans la validation de l’application, en s’assurant que chaque composant
+fonctionne comme prévu tout en garantissant une couverture de sécurité. Les outils suivants ont été utilisés
+pour les tests :
+Fig. 4.10: Mockoon
+ Fig. 4.11: Postman
+4.2.3.1 Mockoon
+Un outil de simulation d’API qui permet de créer des environnements de tests API sans dépendre de
+serveurs externes. Il permet de simuler des réponses d’API pour tester les intégrations de manière locale et
+rapide. (cf. figure 4.10)
+4.2.3.2 Postman
+Un outil de test d’API largement utilisé pour envoyer des requêtes HTTP et vérifier les réponses. Il facilite
+l’automatisation des tests d’API, la création de collections de tests et la gestion des environnements pour des
+tests d’intégration et de performance. (cf. figure 4.11)
+38
+
+=== PDF PAGE 53 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.2.4 Gestion de version avec Git et GitHub
+Pour le développement collaboratif et la gestion des versions, Git et GitHub ont été utilisés de manière
+complémentaire. Ces outils permettent de suivre eﬀicacement les modifications du code, de travailler simul-
+tanément en équipe sur différentes parties du projet, et d’assurer une gestion claire et structurée des versions
+tout au long du cycle de développement. Grâce à ces outils, il est possible de gérer l’historique des modifi-
+cations, de synchroniser les contributions des différents membres de l’équipe et de garantir la cohérence du
+code source dans un environnement de travail collaboratif.
+Fig. 4.12: Git
+ Fig. 4.13: GitHub
+4.2.4.1 Git
+Un système de contrôle de version distribué, permettant de gérer les versions d’un projet de manière
+locale et de collaborer avec d’autres développeurs. Git permet de suivre l’historique des changements et de
+fusionner les modifications de manière sécurisée. (cf. figure 4.12)
+4.2.4.2 GitHub
+Une plateforme en ligne qui permet de gérer des projets Git, offrant des outils pour le partage de code,
+la collaboration et l’intégration continue. GitHub facilite également la révision de code, la gestion des issues
+et la documentation des projets. (cf. figure 4.13)
+4.2.5 Outils de gestion du projet
+Pour garantir une gestion fluide et une organisation optimale du travail au sein de l’équipe, plusieurs
+outils de gestion de projet ont été utilisés tout au long du développement. Ces outils ont permis de planifier
+de manière détaillée les différentes étapes du projet, de suivre en temps réel l’avancement des tâches, de
+faciliter la collaboration entre les membres de l’équipe, et de centraliser toutes les ressources nécessaires à la
+bonne marche du projet. Ils ont ainsi assuré une coordination eﬀicace et une gestion transparente de toutes
+les phases du développement.
+Fig. 4.14: Trello
+ Fig. 4.15: Microsoft Teams
+ Fig. 4.16: SharePoint
+39
+
+=== PDF PAGE 54 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.2.5.1 Trello
+Outil de gestion de projet visuel basé sur le système de cartes et de tableaux Kanban. Il permet de
+planifier, attribuer et suivre les tâches de manière simple et intuitive, favorisant une bonne visibilité sur
+l’avancement global du projet. (cf. figure 4.14)
+4.2.5.2 Microsoft Teams
+Plateforme de communication et de collaboration intégrée qui centralise les échanges de l’équipe. Elle
+permet les appels, réunions, partages de fichiers et intègre facilement d’autres outils Microsoft pour une
+collaboration fluide. (cf. figure 4.15)
+4.2.5.3 SharePoint
+Système de gestion de contenu d’entreprise utilisé pour stocker, organiser, partager et accéder à l’infor-
+mation à partir de tout appareil. Il facilite la centralisation documentaire et la gestion des droits d’accès au
+sein de l’équipe projet. (cf. figure 4.16)
+4.3 Mise en oeuvre
+4.3.1 Authentification
+4.3.1.1 Inscription - Register
+Fig. 4.17: Page d’inscription
+Lors du processus d’inscription, l’utilisateur est invité à remplir un formulaire (cf. figure 4.17) comprenant
+plusieurs informations essentielles telles que son nom complet, son adresse email, son numéro de téléphone,
+son code bancaire, son code utilisateur, ainsi que son mot de passe et sa confirmation. Une fois le formulaire
+dûment complété et soumis, un courrier électronique de vérification (cf. figure 4.18) est automatiquement
+envoyé à l’adresse fournie. Ce message contient un lien sécurisé sur lequel l’utilisateur devra cliquer afin
+de confirmer son adresse email et ainsi activer définitivement son compte. Cette étape permet de garantir
+l’authenticité de l’inscription et de sécuriser l’accès à la plateforme.
+40
+
+=== PDF PAGE 55 ===
+CHAPITRE 4. MISE EN ŒUVRE
+Fig. 4.18: Page d’email de verification
+Fig. 4.19: Page de confirmation d’email
+Une fois que l’utilisateur clique sur le lien de vérification envoyé à son adresse email (cf. figure 4.18) , il
+est automatiquement redirigé vers une page de confirmation (cf. figure 4.19). Cette page lui notifie que la
+vérification de son adresse email a été effectuée avec succès, et que son compte est désormais activé. Ce message
+de confirmation a pour but de rassurer l’utilisateur quant à la finalisation de la procédure d’inscription. À
+partir de ce moment, l’utilisateur dispose d’un accès complet à son espace personnel, où il peut consulter et
+gérer son compte, ainsi qu’exploiter l’ensemble des services et fonctionnalités proposés par la plateforme.
+41
+
+=== PDF PAGE 56 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.1.2 Connexion - Login
+Fig. 4.20: Page de connexion
+Une fois son adresse email vérifiée et son compte activé avec succès, l’utilisateur peut accéder à son espace
+personnel en se connectant à la plateforme. Pour cela, il lui suﬀit de renseigner ses identifiants généralement
+son adresse email ou son nom d’utilisateur, ainsi que son mot de passe dans le formulaire de connexion dédié.
+(cf. figure 4.20)
+4.3.1.3 Réinitialisation de mot de passe - Forgot Password
+Fig. 4.21: Page de réinitialisation de mot de passe
+42
+
+=== PDF PAGE 57 ===
+CHAPITRE 4. MISE EN ŒUVRE
+Lorsqu’un utilisateur clique sur le lien ’Mot de passe oublié’, il est automatiquement redirigé vers une
+interface dédiée à la récupération de compte (cf. figure 4.21). Sur cette page, il lui est demandé de rensei-
+gner son adresse e-mail associée à son compte. Cette étape permet d’initier le processus de réinitialisation
+du mot de passe en générant un lien sécurisé, qui lui sera envoyé par courrier électronique. Ce lien, à du-
+rée de validité limitée, permettra à l’utilisateur de poursuivre la procédure de réinitialisation en toute sécurité.
+Fig. 4.22: Email de réinitialisation de mot de passe
+Fig. 4.23: Page de réinitialisation de mot de passe
+Une fois qu’il a soumis son adresse e-mail via le formulaire prévu à cet effet, l’utilisateur reçoit un
+message contenant un lien de réinitialisation de mot de passe (cf. figure 4.22). Ce lien, à usage unique et
+limité dans le temps, permet d’accéder à une page sécurisée sur laquelle il peut définir un nouveau mot
+de passe conforme aux exigences de sécurité (cf. figure 4.23). Une fois le mot de passe modifié avec succès,
+l’utilisateur est automatiquement redirigé vers la page de connexion, où il peut se connecter en utilisant ses
+nouvelles informations d’identification.
+43
+
+=== PDF PAGE 58 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.2 Liste d’Autorisation – Allow List
+Dans un environnement numérique en perpétuelle mutation, où la complexité des architectures et la
+sophistication des cybermenaces ne cessent de croître, la gestion des accès constitue un levier stratégique
+essentiel pour garantir la sécurité et la résilience des systèmes d’information.
+Les modèles traditionnels de contrôle d’accès, souvent statiques et rigides, montrent aujourd’hui leurs
+limites face aux exigences de flexibilité et de réactivité imposées par les infrastructures modernes. C’est dans
+ce contexte que s’inscrit le contrôle d’accès dynamique, fondé sur des règles contextuelles intelligentes per-
+mettant d’ajuster en temps réel les droits d’accès en fonction de paramètres variés : identité de l’utilisateur,
+géolocalisation de la requête, empreinte numérique du terminal, ou encore version de l’API sollicitée.
+Parmi les approches les plus pertinentes dans ce domaine figure la ”Liste d’Autorisation” (Allow List),
+également appelée liste blanche. Ce mécanisme repose sur un principe de sécurité proactive : seules les entités
+préalablement identifiées et considérées comme dignes de confiance sont autorisées à accéder à une ressource
+spécifique. Il peut s’agir d’adresses IP précises, d’utilisateurs authentifiés, d’applications certifiées ou encore
+de versions d’API validées. Contrairement aux modèles fondés sur le blocage (deny list), l’Allow List agit
+comme un filtre strict ne laissant passer que ce qui est explicitement approuvé.
+Dans le cadre de ce projet, l’objectif est de concevoir et de déployer une solution centralisée et sécurisée de
+gestion des Allow Lists, intégrée de manière transversale à l’ensemble des couches de la stack technologique :
+du niveau réseau jusqu’aux services applicatifs (API gateways, microservices, etc.). Une telle démarche vise à
+instaurer une politique de sécurité homogène et cohérente, tout en préservant une grande agilité dans la mise à
+jour et l’adaptation des règles d’accès selon les besoins métiers et les évolutions de l’environnement technique.
+La mise en œuvre de cette solution apportera un ensemble de bénéfices significatifs :
+• Renforcement global de la sécurité : en limitant les accès uniquement aux entités de confiance,
+on réduit drastiquement la surface d’exposition aux attaques, notamment celles provenant de sources
+inconnues ou non validées.
+• Gestion simplifiée et évolutive des règles d’autorisation : les Allow Lists pourront être mises à
+jour facilement via des interfaces d’administration dédiées, permettant d’ajuster rapidement les droits
+d’accès selon les besoins, tout en minimisant les risques d’erreurs humaines et en améliorant la réactivité
+des équipes.
+• Mise à jour aisée et sécurisée des règles d’accès : la gestion des Allow Lists sera pensée pour
+offrir une grande souplesse, permettant aux administrateurs de modifier rapidement et en toute sécurité
+les autorisations d’accès. Cette flexibilité garantit une adaptation fluide et réactive aux évolutions
+constantes des besoins métiers, des profils utilisateurs, ainsi qu’aux nouvelles exigences en matière de
+sécurité, sans compromettre la stabilité ni la disponibilité des services.
+• Traçabilité, auditabilité et conformité réglementaire : chaque tentative d’accès — qu’elle soit
+autorisée ou rejetée — pourra être enregistrée et associée à des journaux d’audit. Cela facilitera l’analyse
+des comportements suspects, le diagnostic en cas d’incident, ainsi que le respect des exigences de
+conformité (RGPD, etc.).
+• Flexibilité et évolutivité : la solution permettra de faire évoluer les règles de sécurité au rythme des
+besoins métiers, notamment en prenant en compte de nouveaux services, de nouvelles versions d’API
+ou des partenaires externes.
+En somme, l’intégration d’un mécanisme d’Allow List robuste et intelligemment orchestré représente une
+brique fondamentale pour toute architecture orientée sécurité. Elle permet non seulement de protéger les
+actifs critiques, mais aussi de garantir une gouvernance fine et maîtrisée des accès dans des environnements
+de plus en plus distribués et ouverts.
+44
+
+=== PDF PAGE 59 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.2.1 Configuration du Liste d’Autorisation
+• Par Role :
+Fig. 4.24: Gestion Allow List - Par Role
+Dans le cadre de la gestion de la liste d’autorisation par rôle, une liste des rôles définis dans la
+base de données est présentée, accompagnée d’une sélection des API disponibles. Il n’est pas possible
+de sélectionner une version d’API avant d’avoir choisi le nom du service web, car les versions sont
+personnalisées pour chaque API. À cette étape, il est possible de sélectionner une ou plusieurs versions,
+dans lesquelles tous les utilisateurs ayant ce rôle pourront être alloués. (cf. figure 4.24)
+• Par Identifiant :
+Fig. 4.25: Gestion Allow List - Par Identifiant
+Dans la gestion par identifiant utilisateur, il est possible d’entrer un code utilisateur, puis de sélec-
+tionner le service et les versions auxquelles l’accès peut être accordé à cet utilisateur. Il est important de
+noter que les versions disponibles pour chaque service sont conditionnées par le service web sélectionné.
+Seules les versions spécifiées pour ce service seront accessibles et attribuées à l’utilisateur. (cf. figure
+4.25)
+45
+
+=== PDF PAGE 60 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Par Adresse IP :
+Fig. 4.26: Gestion Allow List - Par Adresse IP
+Dans la gestion par adresse IP, il est possible d’entrer le code utilisateur, l’adresse IP et de sélec-
+tionner le service ainsi que les versions auxquelles l’accès peut être accordé. Comme pour la gestion
+par identifiant utilisateur, les versions disponibles sont conditionnées par le service web sélectionné, et
+seules les versions spécifiées pour ce service seront accessibles pour l’adresse IP donnée. (cf. figure 4.26)
+4.3.2.2 Liste de toutes les allocations
+Fig. 4.27: Liste de toutes les allocations
+46
+
+=== PDF PAGE 61 ===
+CHAPITRE 4. MISE EN ŒUVRE
+Fig. 4.28: Modifier dans Allow List
+Dans cette section, nous présentons l’intégralité des allocations présentes dans la table de la liste d’autori-
+sation (cf. figure 4.27), incluant les services web et les versions associées, avec prise en charge de la pagination.
+Il est possible d’effectuer des filtres par service web ou rechercher par code utilisateur. De plus, des fonction-
+nalités permettent de supprimer une version spécifique pour un service web pour un utilisateur donné. Enfin,
+un module d’édition (cf. figure 4.28) permet de mettre à jour une version ou un service web attribué à un
+utilisateur.
+4.3.2.3 Tester la Liste d’autorisation
+• Test par Version :
+Fig. 4.29: Test d’une Api Version Valide
+47
+
+=== PDF PAGE 62 ===
+CHAPITRE 4. MISE EN ŒUVRE
+Fig. 4.30: Test d’une Api Version Invalide
+Dans cette section, le filtre de la liste d’autorisation permet d’extraire automatiquement le chemin
+de l’API ciblée ainsi que la version correspondante. En parallèle, l’ID de l’utilisateur est récupéré à
+partir de l’en-tête de la requête (Headers), ce qui permet de vérifier les droits d’accès à une version
+spécifique de l’API.
+Lorsqu’on clique sur le bouton Try Out, une requête est envoyée au serveur, et la réponse s’aﬀiche
+avec le code HTTP associé. Si l’utilisateur est autorisé, comme c’est le cas ici pour l’utilisateur ayant
+l’ID 1 et accédant à la version 4, la requête aboutit avec succès et retourne un code 200 OK. (cf. figure
+4.29)
+En revanche, pour une version non autorisée, comme la version 4 pour l’utilisateur d’ID 2 dans cet
+exemple, le serveur répond par un code 403 Forbidden, accompagné du message explicite ”Invalid API
+Version”. Ce retour permet d’identifier rapidement l’origine du refus d’accès et d’assurer un contrôle
+précis sur les autorisations. (cf. figure 4.30)
+• Test par Adresse IP :
+Fig. 4.31: Test avec Adresse IP Invalide
+48
+
+=== PDF PAGE 63 ===
+CHAPITRE 4. MISE EN ŒUVRE
+L’utilisateur identifié par l’ID 2 dispose des autorisations requises pour accéder à la version 3 de
+l’API, conformément aux droits qui lui ont été attribués. Toutefois, lors de sa tentative de connexion, le
+système de sécurité a intercepté une requête émise depuis une adresse IP non reconnue ou non autorisée
+par la configuration en vigueur. En effet, les mécanismes de contrôle d’accès en place reposent sur une
+liste restrictive d’adresses IP approuvées, conçue pour garantir la sécurité des échanges et prévenir toute
+tentative d’intrusion ou d’usage malveillant.
+Cette requête a donc été rejetée automatiquement par le système (cf. figure 4.31), entraînant un code
+d’erreur HTTP 403 (Forbidden), signalant que l’accès au service est interdit malgré l’authentification
+correcte de l’utilisateur. Le message d’erreur retourné — ”Invalid IP address” — indique clairement
+que la source de la requête ne correspond pas aux critères d’admissibilité définis.
+Une telle situation peut découler de plusieurs causes possibles. Elle peut résulter d’un changement
+récent d’adresse IP publique non communiqué à l’administrateur du système, d’une erreur de configura-
+tion réseau du côté client, ou encore d’une tentative d’accès à partir d’un environnement non conforme
+aux règles de sécurité définies. Dans tous les cas, cela reflète une incohérence entre les paramètres réseau
+de l’utilisateur et la politique de sécurité de la plateforme.
+• Test par utilisateur inexistant :
+Fig. 4.32: Test par utilisateur inexistant
+Lorsqu’un utilisateur est saisi, le filtre extrait automatiquement les informations pertinentes de la
+requête, notamment l’ID de l’utilisateur, le chemin de l’API ciblée et la version demandée, comme cela
+a été observé dans les cas précédents.
+Ce processus permet d’assurer une vérification préalable avant toute tentative d’accès aux ressources.
+Si l’identifiant utilisateur ne correspond à aucun enregistrement dans la base de données, la requête est
+rejetée sans être transmise au service concerné. Elle échoue avec un code d’erreur HTTP 403 (Forbid-
+den) et un message explicite : User does not exist.
+Ce mécanisme de contrôle permet de s’assurer que seuls les utilisateurs valides, enregistrés et re-
+connus par le système, sont autorisés à interagir avec l’API. Il contribue ainsi à renforcer la sécurité
+globale de la plateforme en empêchant tout accès non autorisé ou malveillant. (cf. figure 4.32)
+49
+
+=== PDF PAGE 64 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.2.4 Gestion de toutes les allocations
+Fig. 4.33: Liste de toutes les utilisateurs
+Dans cette section, nous aﬀichons la liste des utilisateurs présents dans la liste d’autorisation avec un
+système de pagination. Il est possible de filtrer les utilisateurs par rôle ou de les rechercher par code utilisateur.
+Enfin, une option permet de supprimer un utilisateur de la liste d’autorisation, ce qui entraîne la révocation
+de son accès à tous les services web. (cf. figure 4.33)
+4.3.3 Liste Noire - Black List
+À l’heure où les attaques informatiques se professionnalisent et exploitent des techniques d’évasion avan-
+cées comme l’utilisation de VPN ou de proxys anonymes, les systèmes d’information doivent être capables
+de détecter et bloquer proactivement les comportements suspects.
+La Black List s’inscrit dans cette démarche en permettant d’exclure explicitement des entités identifiées
+comme menaçantes ou non autorisées. Elle constitue un outil de défense essentiel pour limiter l’exposition
+aux risques et contenir rapidement les tentatives d’intrusion.
+Les principaux bénéfices de cette solution sont :
+• Blocage ciblé des adresses IP et VPN suspects : détection et interdiction d’accès depuis des
+sources connues pour masquer l’identité réelle des attaquants.
+• Mécanisme de blocage automatique et manuel : intégration de règles automatisées couplées à
+une interface d’administration permettant une réaction manuelle en temps réel.
+• Réduction significative des risques : diminution de la surface d’attaque en empêchant toute inter-
+action avec des entités identifiées comme malveillantes.
+• Centralisation et traçabilité : chaque tentative bloquée est enregistrée, facilitant l’analyse des inci-
+dents et l’amélioration continue des règles de sécurité.
+Grâce à cette approche, l’architecture bénéficiera d’une barrière de protection dynamique et intelligente,
+capable de s’adapter rapidement à l’évolution des menaces, qu’elles soient connues ou émergentes. Elle per-
+mettra également de maintenir une gouvernance claire, centralisée et rigoureuse des accès indésirables, ga-
+rantissant ainsi un haut niveau de sécurité et de conformité dans l’ensemble du système d’information.
+50
+
+=== PDF PAGE 65 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.3.1 Configuration de la liste d’exclusion
+Fig. 4.34: Gestion de la Black List - Par utilisateur et adresse IP
+Dans cette section (cf. figure 4.34), la liste noire peut être configurée de manière fine, en ciblant soit des
+utilisateurs spécifiques, soit des adresses IP déterminées. Cette configuration permet de restreindre de manière
+absolue l’accès au système, assurant ainsi une protection renforcée contre les entités jugées non autorisées ou
+potentiellement malveillantes.
+4.3.3.2 Liste de toutes les exclusions
+Fig. 4.35: Liste de toutes les exclusions
+Cette section (cf. figure 4.35) offre la possibilité de visualiser exhaustivement l’ensemble des utilisateurs
+inscrits sur la liste noire, d’opérer des recherches ciblées, de procéder à la suppression d’un utilisateur de
+cette liste, ainsi que d’effectuer des tests d’accès en temps réel afin d’évaluer précisément ses privilèges.
+51
+
+=== PDF PAGE 66 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.3.3 Tester la liste d’exclusion
+Fig. 4.36: Test par utilisateur
+Fig. 4.37: Test avec Adresse IP Invalide
+Cette section permet de vérifier si un utilisateur figure sur la liste noire. Dans un premier cas, le test est
+effectué à partir de l’identifiant utilisateur (cf. figure 4.36) : si ce dernier est blacklisté, la réponse renvoyée
+est un échec avec un code HTTP 403 Forbidden, accompagné du message d’erreur «  Access denied : user is
+blacklisted  ».
+Dans un second cas, lorsqu’un utilisateur connecté utilise une adresse IP associée à un VPN (cf. figure
+4.37), l’accès est également bloqué, avec un code HTTP 403 Forbidden et un message d’erreur précisant
+«  Access denied : Connection with VPN not allowed  ».
+52
+
+=== PDF PAGE 67 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.4 Limitation de débit - Rate Limiting
+Dans un écosystème numérique en constante sollicitation, maîtriser le flux des requêtes est essentiel pour
+garantir la robustesse et la disponibilité des systèmes. Le Rate Limiting, ou limitation de débit, permet de
+contrôler le nombre d’appels autorisés sur une ressource dans un temps donné.
+Il s’appuie sur des règles visant à limiter la fréquence des requêtes par utilisateur ou adresse IP, afin
+d’éviter les surcharges, qu’elles soient dues à des attaques (DOS) ou à un afflux soudain de trafic. Au-delà
+de sa fonction protectrice, ce mécanisme optimise les performances et assure une répartition équitable des
+ressources, renforçant ainsi la résilience des architectures numériques.
+4.3.4.1 Liste des Plans de Limitation de Débit
+Fig. 4.38: Liste des Plans de limitation de débit
+Fig. 4.39: Ajouter un Plan
+53
+
+=== PDF PAGE 68 ===
+CHAPITRE 4. MISE EN ŒUVRE
+Cette section permet de consulter l’ensemble des plans de limitation de débit existants (cf. figure 4.38),
+chacun spécifiant un quota de requêtes autorisées sur une période de temps définie. Elle offre également
+la possibilité de créer de nouveaux plans afin d’adapter la gestion du trafic aux exigences spécifiques de
+l’application ou du système.(cf. figure 4.39)
+4.3.4.2 Configuration du Limitation de Débit
+Fig. 4.40: Configuration du limitation de débit - Utilisateur et WebService
+Fig. 4.41: Configuration du limitation de débit - Plan
+Dans cette section, il est possible de configurer un utilisateur pour un service web en définissant les règles
+de limitation de débit qui lui seront appliquées (cf. figure 4.40). Deux options s’offrent à l’administrateur : soit
+affecter un plan existant parmi ceux déjà définis, soit spécifier manuellement un nouveau plan personnalisé, en
+déterminant le nombre de requêtes autorisées ainsi que l’intervalle de temps correspondant. Cette flexibilité
+permet d’adapter finement les quotas en fonction des besoins spécifiques de chaque utilisateur ou service. (cf.
+figure 4.41)
+54
+
+=== PDF PAGE 69 ===
+CHAPITRE 4. MISE EN ŒUVRE
+Fig. 4.42: Configuration du limitation de débit - Récapitulatif global
+Fig. 4.43: Configuration du limitation de débit - Résume
+Cette section clôture le processus en présentant un résumé détaillé des différentes étapes réalisées tout
+au long de la configuration de la politique de limitation de débit (cf. figure 4.43). Elle met particulière-
+ment en évidence l’application réussie de cette limite à un utilisateur spécifique, démontrant ainsi le bon
+fonctionnement de la logique mise en place.
+La configuration de la limite de débit permet de réguler eﬀicacement le nombre de requêtes autorisées
+dans un intervalle de temps donné, assurant ainsi une utilisation maîtrisée des ressources du système, une
+meilleure répartition de la charge et une protection contre les usages abusifs ou malveillants.
+Grâce à cette étape finale de vérification et de représentation visuelle, nous confirmons que l’opération a
+été effectuée avec succès, validant à la fois la bonne intégration de la configuration et son impact effectif sur
+l’utilisateur ciblé.
+55
+
+=== PDF PAGE 70 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.4.3 List du Limitation de Débit
+Fig. 4.44: List du limitation de débit
+Cette section fournit une vue complète de tous les utilisateurs soumis à une politique de limitation de débit
+(rate limiting). Elle met à disposition plusieurs fonctionnalités permettant une gestion fine et dynamique de
+ces restrictions (cf. figure 4.44). L’utilisateur de l’interface peut, d’une part, effectuer une recherche ciblée
+à l’aide de critères spécifiques tels que l’identifiant ou l’adresse e-mail, et d’autre part, filtrer les résultats
+en fonction de l’API concernée, afin d’obtenir une visibilité claire sur les règles appliquées. Par ailleurs,
+la plateforme permet également la suppression manuelle de la limitation de débit appliquée à un utilisateur
+donné(cf. figure 4.45), offrant ainsi une flexibilité administrative en cas de besoin d’ajustement ou d’exception
+ponctuelle. Cette section joue un rôle essentiel dans le pilotage de la consommation des API, en assurant un
+équilibre entre performance, sécurité et équité d’accès aux ressources.
+Fig. 4.45: List du limitation de débit - Suppression
+56
+
+=== PDF PAGE 71 ===
+CHAPITRE 4. MISE EN ŒUVRE
+4.3.4.4 Algorithmes de mise en œuvre du limitation de débit - Rate Limiting
+La mise en œuvre d’un mécanisme de Rate Limiting eﬀicace repose sur l’adoption d’algorithmes capables
+de s’adapter aux caractéristiques du trafic, aux contraintes de performance et au niveau de précision souhaité.
+Plusieurs modèles sont couramment utilisés dans les systèmes de gestion d’accès, chacun présentant des
+avantages spécifiques en termes de flexibilité, de comportement temporel et de complexité d’implémentation :
+• Fixed Window : Le nombre de requêtes est comptabilisé dans des fenêtres de temps fixes (par exemple,
+une minute). Une fois le seuil dépassé, les requêtes supplémentaires sont bloquées jusqu’à la prochaine
+fenêtre. Ce modèle est simple à mettre en œuvre mais peut occasionner des inégalités en fin de fenêtre.
+• Sliding Window : Ce modèle aﬀine le contrôle en divisant la fenêtre temporelle en sous-intervalles
+continus, offrant un comptage plus précis des requêtes sur un intervalle glissant. Il permet une répartition
+plus homogène du trafic tout en réduisant les risques de débordement liés à l’effet de bord des fenêtres
+fixes.
+• Token Bucket : Cet algorithme génère des jetons à un rythme constant, stockés dans un seau jusqu’à
+une capacité maximale. Une requête est autorisée si un jeton est disponible, ce qui permet d’accepter
+temporairement des rafales de trafic tout en conservant un contrôle global sur le débit.
+• Leaky Bucket : Il agit comme un filtre régulateur : les requêtes entrantes sont versées dans un seau
+percé, d’où elles s’écoulent à un rythme fixe. Si le seau est plein, les requêtes excédentaires sont soit
+rejetées, soit mises en file d’attente. Ce modèle assure une sortie constante du trafic, limitant les pics
+brusques.
+Le choix de l’algorithme de Rate Limiting doit être guidé par les exigences du système : capacité à tolérer
+des rafales, latence acceptable, précision dans la limitation, et facilité d’implémentation. Dans le cadre de
+la gestion des accès aux API, ces quatre algorithmes feront l’objet d’une comparaison approfondie afin de
+sélectionner la solution la plus adaptée aux besoins en matière de performance, de sécurité et d’équité d’accès.
+4.3.4.5 Algorithme 1 : Fenêtre Fixe - Fixed Window
+L’algorithme Fixed Window (fenêtre Fixe) regroupe les requêtes effectuées par un utilisateur ou une clé
+d’accès dans des intervalles temporels déterminés et constants, tels qu’une minute, une heure, ou tout autre
+découpage prédéfini.
+À chaque requête reçue, un compteur associé à la fenêtre temporelle en cours est incrémenté. Tant que le
+nombre de requêtes reste inférieur ou égal au seuil autorisé, celles-ci sont traitées normalement.
+En revanche, si le seuil est dépassé, toutes les requêtes supplémentaires sont automatiquement rejetées
+jusqu’à l’ouverture de la prochaine fenêtre, où le compteur est réinitialisé à zéro.
+Ce mécanisme présente plusieurs avantages significatifs, notamment dans des contextes de contrôle de
+charge ou de sécurisation d’API :
+• Faible coût en ressources : cet algorithme requiert très peu de mémoire et de puissance de calcul, ce
+qui le rend particulièrement adapté aux systèmes distribués, aux environnements à fort trafic ou encore
+aux infrastructures ayant des contraintes en termes de ressources.
+• Gestion eﬀicace du trafic : le découpage en fenêtres temporelles permet de lisser les flux de requêtes
+et d’assurer une régulation périodique, ce qui convient parfaitement aux services présentant des pics
+d’utilisation réguliers ou prévisibles.
+• Réinitialisation automatique : à la fin de chaque intervalle, le compteur se remet automatiquement à
+zéro, garantissant une répartition plus équilibrée des requêtes dans le temps, sans intervention manuelle.
+• Comportement prévisible : le fonctionnement basé sur des règles constantes permet aux utilisateurs
+comme aux administrateurs de mieux anticiper les limites imposées, ce qui facilite l’intégration de ces
+règles dans les logiques client ou dans les outils de supervision.
+57
+
+=== PDF PAGE 72 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 1 : Compteur < Limite
+Fig. 4.46: Acceptation de la requête par le filtre Fixed Window - Réponse
+Fig. 4.47: Acceptation de la requête par le filtre Fixed Window - En-têtes (Headers)
+Lors de la création de la fenêtre temporelle, dès qu’un utilisateur (par exemple, l’utilisateur d’identifiant
+32) disposant d’une limite de 5 requêtes toutes les 20 secondes envoie une première requête, celle-ci est
+acceptée avec succès. Le compteur est alors initialisé et incrémenté à 1, et le système enregistre le temps
+restant avant le passage à la fenêtre suivante. (cf. figure 4.46)
+58
+
+=== PDF PAGE 73 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 2 : Compteur > Limite
+Fig. 4.48: Rejet de la requête par le filtre Fixed Window - Réponse
+Fig. 4.49: Rejet de la requête par le filtre Fixed Window - En-têtes (Headers)
+Une fois que l’utilisateur atteint la limite de requêtes autorisées, c’est-à-dire lorsque le compteur dépasse la
+valeur maximale définie, toute requête supplémentaire est rejetée. Le système renvoie alors un message d’er-
+reur avec le code HTTP 429 Too Many Requests. Les en-têtes de la réponse incluent également le compteur
+actuel ainsi que le temps restant avant l’ouverture de la prochaine fenêtre temporelle. (cf. figure 4.48)
+59
+
+=== PDF PAGE 74 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 3 : Utilisateur sans règle de limitation appliquée
+Fig. 4.50: Acceptation de la requête par le filtre Fixed Window - Réponse avec en-têtes vides
+Lorsque le filtre vérifie un utilisateur et ne trouve aucune règle de limitation appliquée pour l’API concernée
+— autrement dit, si aucun taux de requêtes maximal n’a été défini pour cet utilisateur — la requête est
+automatiquement acceptée. Cela signifie que l’utilisateur est autorisé à accéder à la ressource sans aucune
+restriction de fréquence, tant qu’aucune politique de rate limiting ne lui est attribuée. (cf. figure 4.50)
+⇒ Portée de l’approche Fixed Window dans la régulation du trafic :
+L’algorithme Fixed Window est une méthode simple et économique de régulation du trafic, qui limite le
+nombre de requêtes autorisées par tranches de temps fixes. Bien qu’elle soit facile à implémenter, elle présente
+des limites, notamment sa sensibilité aux pics de trafic et l’absence de continuité entre les fenêtres, ce qui
+peut entraîner une surcharge soudaine du système.
+Pour pallier ces défauts, la méthode Sliding Window est proposée. Elle utilise une fenêtre glissante qui
+prend en compte les requêtes récentes sur une période continue, permettant une régulation plus fine et fluide
+du trafic, mieux adaptée aux environnements dynamiques.
+4.3.4.6 Algorithme 2 : Fenêtre Glissante - Sliding Window
+L’algorithme Sliding Window (Fenêtre Glissante) permet une gestion plus fine et continue du nombre
+de requêtes sur une période dynamique. Contrairement au modèle à fenêtre fixe, il évalue en temps réel le
+nombre de requêtes effectuées sur une période glissante (par exemple, les 60 dernières secondes) à chaque
+nouvelle requête. Si le seuil est respecté, la requête est acceptée, sinon elle est rejetée. Ce mécanisme présente
+plusieurs avantages notables :
+• Régulation fluide : la fenêtre glissante évite les pics soudains de requêtes liés aux changements
+d’intervalle.
+• Expérience utilisateur améliorée : une distribution plus homogène des requêtes limite les blocages.
+• Réactivité en temps réel : l’algorithme s’adapte immédiatement aux variations de charge.
+• Équité renforcée : chaque requête est jugée selon son horodatage réel, sans effet de bord.
+60
+
+=== PDF PAGE 75 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 1 : Capacité < Limite
+Fig. 4.51: Acceptation de la requête par le filtre Sliding Window - Réponse
+Fig. 4.52: Acceptation de la requête par le filtre Sliding Window - En-têtes (Headers)
+Lorsque l’utilisateur 32 envoie une requête, celle-ci est acceptée avec succès car le nombre de requêtes
+effectuées dans la fenêtre temporelle glissante de 20 secondes reste inférieur à la limite autorisée. En effet, les
+en-têtes de réponse indiquent une limite de 5 requêtes, avec seulement 1 requête déjà utilisée et 4 restantes.
+Cela signifie que seules les requêtes envoyées dans les 20 dernières secondes sont prises en compte pour décider
+si une nouvelle requête peut être acceptée. L’en-tête SlidingWindLog-Reset informe que la requête la plus
+ancienne prise en compte sera expirée dans 20 secondes, moment à partir duquel une nouvelle requête pourra
+être soumise sans dépasser la limite. Ce mécanisme assure une gestion fine et continue du débit des requêtes,
+en analysant dynamiquement l’historique temporel des appels de l’utilisateur. (cf. figure 4.51)
+61
+
+=== PDF PAGE 76 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 2 : Capacité > Limite
+Fig. 4.53: Rejet de la requête par le filtre Sliding Window - Réponse
+Fig. 4.54: Rejet de la requête par le filtre Sliding Window - En-têtes (Headers)
+Dans cet exemple, la requête de l’utilisateur 32 est rejetée avec une réponse HTTP 429 - Too Many Re-
+quests, car la limite de requêtes autorisées dans la fenêtre glissante de 20 secondes a été atteinte. Les en-têtes
+retournés précisent que la limite (SlidingWindLog-Limit) est fixée à 5 requêtes. Or, l’utilisateur a déjà utilisé
+les 5 requêtes autorisées (SlidingWindLog-Used = 5), ce qui explique pourquoi aucune requête supplémen-
+taire ne peut être acceptée à ce moment (SlidingWindLog-Remaining = 0). L’en-tête SlidingWindLog-Reset
+indique qu’une nouvelle requête pourra être acceptée dans 8 secondes, lorsque la requête la plus ancienne
+sortira de la fenêtre temporelle. Ce mécanisme permet de lisser les requêtes dans le temps et d’empêcher un
+afflux soudain de trafic, tout en assurant une répartition équitable des ressources. (cf. figure 4.53)
+62
+
+=== PDF PAGE 77 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 3 : Utilisateur sans règle de limitation appliquée
+Fig. 4.55: Acceptation de la requête par le filtre Sliding Window - Réponse avec en-têtes vides
+Lorsque le filtre vérifie un utilisateur et ne trouve aucune règle de limitation appliquée pour l’API concer-
+née autrement dit, si aucun taux de requêtes maximal n’a été défini pour cet utilisateur la requête est
+automatiquement acceptée. Cela signifie que l’utilisateur est autorisé à accéder à la ressource sans aucune
+restriction de fréquence, tant qu’aucune politique de rate limiting ne lui est attribuée. (cf. figure 4.55)
+⇒ Portée de l’approche Sliding Window dans la régulation du trafic :
+L’algorithme Sliding Window constitue une amélioration significative par rapport à la méthode Fixed
+Window. En adoptant une fenêtre temporelle glissante, il permet de comptabiliser les requêtes sur une période
+continue, offrant ainsi une régulation plus souple et précise du trafic. Cette approche réduit considérablement
+l’effet de rafale observé en début de fenêtre dans les méthodes à tranches fixes.
+Grâce à cette granularité accrue, le Sliding Window assure une meilleure répartition des requêtes dans
+le temps, limite les risques de surcharge instantanée, et s’adapte plus eﬀicacement aux comportements dy-
+namiques des utilisateurs. Il est donc particulièrement adapté aux systèmes nécessitant un contrôle de débit
+réactif, fluide et équitable.
+4.3.4.7 Algorithme 3 : Seau Percé - Leaky Bucket
+Le Leaky Bucket (Seau Percé) est un algorithme de régulation du trafic inspiré du comportement d’un
+seau percé : les requêtes entrantes sont placées dans une file d’attente (le seau), puis s’écoulent à un rythme
+constant, indépendamment de la vitesse d’arrivée. Si le nombre de requêtes dépasse la capacité de la file,
+celles qui arrivent en excès sont immédiatement rejetées. Ce fonctionnement permet de contrôler le débit de
+manière stricte et de lisser les pics d’activité. Ce mécanisme présente plusieurs avantages notables :
+• Débit régulier : Les requêtes sont traitées à un rythme constant et maîtrisé, ce qui garantit une
+utilisation stable des ressources.
+• Absorption des pics : Il permet de gérer temporairement des rafales de requêtes sans générer une
+surcharge immédiate, tant que la capacité de la file n’est pas dépassée.
+• Prévention des débordements : En limitant la taille de la file, l’algorithme empêche l’accumulation
+excessive de requêtes, protégeant ainsi le système contre les surcharges prolongées.
+63
+
+=== PDF PAGE 78 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 1 : Capacité < Limite
+Fig. 4.56: Acceptation de la requête par le filtre Leaky Bucket - Réponse
+Fig. 4.57: Acceptation de la requête par le filtre Leaky Bucket - En-têtes (Headers)
+Lorsque l’utilisateur 32 passe une requête, celle-ci est traitée avec succès puisque le seau est encore suf-
+fisamment vide. On voit que le seau est rempli par 1 requête et qu’il reste 4 requêtes disponibles sur les 5
+autorisées. Dans cet exemple, le système permet 5 requêtes par période de 20 secondes, avec un taux de fuite
+de 0,25 req/sec, ce qui correspond à 1 requête évacuée toutes les 4 secondes. Les en-têtes révèlent également
+le temps restant pour vider le seau et d’autres paramètres essentiels pour comprendre le mécanisme de limi-
+tation appliqué à cet utilisateur. (cf. figure 4.56)
+64
+
+=== PDF PAGE 79 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 2 : Capacité > Limite
+Fig. 4.58: Rejet de la requête par le filtre Leaky Bucket - Réponse
+Fig. 4.59: Rejet de la requête par le filtre Leaky Bucket - En-têtes (Headers)
+Lorsqu’un utilisateur atteint la limite de requêtes définie par le système de gestion du débit, la requête
+suivante est rejetée avec un code HTTP 429 ”Too Many Requests”. Dans la réponse, on peut trouver des
+en-têtes fournissant des informations détaillées sur le mécanisme de limitation, telles que la capacité du seau
+(X-RateLimit-Capacity), le taux de vidage du seau (X-RateLimit-Leak-Rate) ainsi que les informations sur
+la limite actuelle de requêtes, le nombre de requêtes restantes et le temps restant avant le rétablissement de
+la capacité du seau. Ces éléments permettent à l’utilisateur de comprendre la gestion du débit et de savoir
+quand il pourra de nouveau effectuer des requêtes. (cf. figure 4.58)
+65
+
+=== PDF PAGE 80 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 3 : Utilisateur sans règle de limitation appliquée
+Fig. 4.60: Acceptation de la requête par le filtre Leaky Bucket - Réponse avec en-têtes vides
+Lorsque le filtre vérifie un utilisateur et ne trouve aucune règle de limitation appliquée pour l’API concernée
+— autrement dit, si aucun taux de requêtes maximal n’a été défini pour cet utilisateur — la requête est
+automatiquement acceptée. Cela signifie que l’utilisateur est autorisé à accéder à la ressource sans aucune
+restriction de fréquence, tant qu’aucune politique de rate limiting ne lui est attribuée. (cf. figure 4.60)
+⇒ Portée de l’approche Leaky Bucket dans la régulation du trafic :
+L’algorithme Leaky Bucket assure une gestion rigoureuse du débit en traitant les requêtes à un rythme
+constant, rejetant celles qui excèdent la capacité du seau. Bien qu’il soit eﬀicace pour éviter la surcharge du
+système, il peut manquer de flexibilité face aux pics de trafic rapides, car il ne permet pas de tolérer des
+variations brusques dans le nombre de requêtes traitées.
+En revanche, l’algorithme Token Bucket offre une plus grande flexibilité en permettant des rafales de
+requêtes lorsque des tokens sont disponibles. Cette approche s’adapte mieux aux fluctuations du trafic,
+offrant ainsi un meilleur contrôle sur les pics de demande tout en maintenant une gestion régulière du débit.
+4.3.4.8 Algorithme 4 : Seau à Jetons - Token Bucket
+Le Token Bucket (Seau à Jetons) est un algorithme de régulation du trafic qui repose sur un mécanisme de
+jetons : des jetons sont générés à intervalles réguliers et stockés dans un seau jusqu’à une capacité maximale.
+Pour qu’une requête soit traitée, elle doit consommer un jeton ; si aucun jeton n’est disponible, la requête
+est soit rejetée, soit mise en attente selon la politique définie. Ce modèle permet une certaine souplesse en
+autorisant des rafales de requêtes, tant que des jetons sont disponibles.
+Ce mécanisme présente plusieurs avantages importants :
+• Flexibilité du débit : Contrairement au Leaky Bucket, il permet des pics d’activité en autorisant
+l’envoi de plusieurs requêtes rapprochées si les jetons ont été accumulés.
+• Préservation des ressources : En limitant le nombre de jetons, il évite l’usage abusif des ressources
+sans bloquer complètement les clients occasionnels.
+• Adaptabilité : Convient bien aux systèmes à trafic variable, en offrant un bon compromis entre
+régulation stricte et tolérance aux variations.
+66
+
+=== PDF PAGE 81 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 1 : Capacité < Limite
+Fig. 4.61: Acceptation de la requête par le filtre Token Bucket - Réponse
+Fig. 4.62: Acceptation de la requête par le filtre Token Bucket - En-têtes (Headers)
+Dans cet exemple, la requête de l’utilisateur 32 est acceptée avec succès avec une réponse HTTP 200 -
+OK, car elle respecte les limites imposées par l’algorithme token bucket. Les en-têtes retournés indiquent que
+la limite est fixée à 5 jetons disponibles. L’utilisateur n’a consommé qu’un seul jeton lors de cette requête
+, laissant ainsi 4 jetons disponibles pour les prochains appels. L’en-tête TokenBucket-Reset avec une valeur
+de 4 suggère le délai de régénération des jetons selon la politique configurée. Le système applique un débit
+effectif d’environ 1 jeton par 4 secondes basé sur un plan 5/20s, permettant un contrôle précis du trafic tout
+en maintenant une expérience utilisateur fluide.(cf. figure 4.61)
+67
+
+=== PDF PAGE 82 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 2 : Capacité > Limite
+Fig. 4.63: Rejet de la requête par le filtre Token Bucket - Réponse
+Fig. 4.64: Rejet de la requête par le filtre Token Bucket - En-têtes (Headers)
+Dans cet exemple, la requête de l’utilisateur 32 est rejetée avec une réponse HTTP 429 - Too Many
+Requests, car la capacité maximale du token bucket a été épuisée. Les en-têtes retournés indiquent que la
+limite est fixée à 5 jetons disponibles. L’utilisateur a consommé la totalité des jetons autorisés, ce qui explique
+pourquoi aucun jeton n’est disponible pour traiter cette requête (TokenBucket-Remaining = 0). L’en-tête
+TokenBucket-Reset avec une valeur de 4 suggère que de nouveaux jetons seront disponibles dans 4 secondes
+selon le mécanisme de régénération configuré. Le message d’erreur JSON explicite la situation : ”Rate limit
+exceeded. Burst capacity tokens. Please try again later.”, confirmant que la capacité de rafale du système a
+été dépassée. Ce mécanisme protège eﬀicacement l’API contre les pics de trafic tout en informant précisément
+les clients sur les conditions de limitation et le moment optimal pour réessayer.(cf. figure 4.63)
+68
+
+=== PDF PAGE 83 ===
+CHAPITRE 4. MISE EN ŒUVRE
+• Cas 3 : Utilisateur sans règle de limitation appliquée
+Fig. 4.65: Acceptation de la requête par le filtre Token Bucket - Réponse avec en-têtes vides
+Lorsque le filtre examine une requête et ne détecte aucune règle de limitation de débit associée à l’uti-
+lisateur pour l’API ciblée autrement dit, si aucun plafond de requêtes n’a été configuré la requête est au-
+tomatiquement autorisée. Dans ce cas, l’utilisateur bénéficie d’un accès libre à la ressource, sans contrainte
+de fréquence. Ce comportement reflète l’absence de toute politique explicite de rate limiting appliquée à cet
+utilisateur, lui permettant ainsi de consommer l’API sans restriction tant qu’aucune configuration n’est mise
+en place. (cf. figure 4.65)
+⇒ Portée de l’approche Token Bucket dans la régulation du trafic :
+L’algorithme Token Bucket permet une régulation souple et dynamique du trafic en autorisant le trai-
+tement des requêtes dès lors que des jetons (tokens) sont disponibles. Grâce à l’accumulation progressive
+de jetons, il est capable d’absorber eﬀicacement les pics de requêtes sur de courtes périodes, tout en impo-
+sant un débit moyen soutenu à long terme. Cette capacité à gérer des rafales temporaires rend l’approche
+particulièrement adaptée aux systèmes où le trafic est irrégulier ou variable.
+Contrairement au Leaky Bucket, qui impose un flux strict et régulier, le Token Bucket favorise la flexibilité
+sans compromettre le contrôle du débit global. Il constitue ainsi une solution équilibrée pour les environne-
+ments nécessitant à la fois résilience face aux charges soudaines et maîtrise des ressources sur la durée.
+4.4 Conclusion
+Ce chapitre présente de manière structurée les étapes essentielles de la mise en œuvre du projet, en re-
+traçant l’ensemble du processus de développement de manière claire et détaillée. L’objectif principal est de
+décrire précisément les actions réalisées, les méthodes adoptées ainsi que les décisions techniques et fonc-
+tionnelles prises à chaque phase. Chaque étape du développement a été examinée avec rigueur, qu’il s’agisse
+de la configuration de l’environnement, de l’intégration des technologies choisies ou de la mise en place des
+fonctionnalités spécifiques. Une attention particulière a été portée à la cohérence de la démarche, à la perti-
+nence des outils utilisés, ainsi qu’à la gestion des contraintes rencontrées. Cette analyse approfondie permet
+de mettre en évidence la logique suivie tout au long du projet, les arbitrages techniques réalisés, ainsi que
+leur impact sur la qualité, la performance et l’évolutivité de l’application finale. Elle constitue une base solide
+pour comprendre comment les objectifs définis en amont ont été concrètement atteints sur le terrain.
+69
+
+=== PDF PAGE 84 ===
+Conclusion générale et perspectives
+En conclusion, le projet PowerConnect’APIM s’inscrit dans une dynamique stratégique visant à renforcer
+la sécurité, la gouvernance et la maîtrise des échanges entre les différents composants du système d’infor-
+mation, dans un contexte où la gestion des API devient un enjeu majeur pour les entreprises opérant dans
+le secteur des paiements électroniques. Cette solution innovante a été pensée pour répondre aux besoins de
+Hightech Payment Systems (HPS) en matière de contrôle d’accès, de régulation des flux, et de supervision
+des usages, tout en offrant un cadre cohérent et sécurisé pour l’évolution des services numériques.
+Grâce à une approche structurée, le projet a permis de mettre en place un système centralisé capable d’as-
+surer une gestion fine des droits d’accès aux API, selon des critères multiples comme l’identité de l’utilisateur,
+son adresse IP, son rôle ou la version de l’API sollicitée. La mise en œuvre de mécanismes de limitation de
+débit, associés à des règles de filtrage précises, contribue à garantir la stabilité et la disponibilité des services,
+même en cas de forte sollicitation. La solution développée représente ainsi un levier essentiel pour accompa-
+gner la montée en charge des services numériques, tout en assurant une conformité renforcée aux exigences
+de sécurité et de régulation du secteur.
+Toutefois, afin de faire évoluer la plateforme et de mieux répondre aux défis futurs, plusieurs perspectives
+d’amélioration peuvent être envisagées. L’intégration d’un système d’alerte en temps réel constituerait un
+atout majeur, en permettant de détecter instantanément des comportements suspects ou des tentatives d’accès
+non autorisées, et d’y réagir rapidement. Cela renforcerait la capacité proactive de la solution face aux menaces
+de sécurité.
+En outre, une meilleure compatibilité avec divers environnements techniques, notamment l’intégration avec
+des systèmes de gestion de bases de données tels qu’Oracle, IBM DB2 ou d’autres infrastructures largement
+utilisées dans les milieux bancaires et financiers, élargirait considérablement les possibilités de déploiement de
+la solution. Cela permettrait à PowerConnect’APIM de s’adapter plus facilement aux architectures existantes,
+réduisant ainsi les coûts d’intégration et augmentant son attractivité pour d’autres entités du groupe ou
+partenaires externes.
+Par ailleurs, l’intégration d’un module d’authentification a été prévue, notamment pour une démonstration
+auprès du client, afin de mettre en avant la fonctionnalité de gestion des rôles. Ce module temporaire servira
+uniquement à des fins de présentation. À terme, il sera remplacé par le module d’authentification HPS, une
+solution plus robuste, certifiée et conforme aux standards de sécurité en vigueur, garantissant un niveau de
+protection élevé et adapté aux exigences métiers.
+Ces perspectives illustrent clairement la volonté aﬀirmée de pérenniser et de faire évoluer la plateforme
+PowerConnect’APIM afin d’en faire une solution toujours plus robuste, flexible et parfaitement adaptée aux
+besoins évolutifs des utilisateurs. Dans un contexte où les usages numériques connaissent une croissance ra-
+pide et constante, il devient essentiel de disposer d’une infrastructure capable de s’adapter rapidement aux
+nouvelles exigences et aux transformations technologiques.
+À terme, ces évolutions permettront non seulement d’accompagner plus eﬀicacement cette montée en
+charge et la diversification des usages, mais aussi de garantir un niveau optimal de sécurité, de conformité
+réglementaire et de résilience opérationnelle. Ainsi, PowerConnect’APIM se positionnera comme un outil
+stratégique, capable de soutenir durablement les ambitions digitales des organisations tout en offrant une
+expérience utilisateur fluide, sécurisée et fiable.
+70
+
+=== PDF PAGE 85 ===
+Webographie
+• HPS.
+A propos de HPS :
+https://www.hps-worldwide.com/about-hps
+[Vu le : 12/02/25]
+• Excel.
+Google Sheets :
+https://docs.google.com
+[Vu le : 13/02/25]
+• Lucidchart.
+Diagramme de Gantt :
+https://lucid.app
+[Vu le : 14/02/25]
+• Trello.
+Gestion de tâches :
+https://trello.com
+[Vu le : 14/02/25]
+• Angular.
+Angular Documentation :
+https://angular.dev/guide
+[Vu le : 16/02/25]
+• Tailwind CSS.
+Tailwind CSS Documentation :
+https://v2.tailwindcss.com/docs
+[Vu le : 18/02/25]
+• Angular Material.
+Angular Components :
+https://material.angular.io/components
+[Vu le : 20/02/25]
+• Draw.io.
+Diagramme UML :
+https://app.diagrams.net
+[Vu le : 01/03/25]
+• Mocky.
+Mock API Designer :
+https://designer.mocky.io/design
+[Vu le : 12/03/25]
+71
+
+=== PDF PAGE 86 ===
+WEBOGRAPHIE
+• Redis.
+Redis pour la mise en cache des requêtes :
+https://redis.io/learn/howtos/solutions/microservices/caching
+[Vu le : 20/03/25]
+• Spring Cloud Gateway - Route Predicate Factory.
+Spring Documentation :
+https://docs.spring.io/spring-cloud-gateway/docs
+[Vu le : 25/03/25]
+• Spring Cloud Gateway - Custom Filters.
+Gateway filtres :
+https://www.baeldung.com/spring-cloud-custom-gateway-filters
+[Vu le : 28/03/25]
+• GeeksForGeeks.
+Rate Limiting System Design :
+https://www.geeksforgeeks.org/road-block
+[Vu le : 08/04/25]
+• Medium.
+Rate Limiting :
+https://medium.com/@devenchan/implementing-rate-limiting-in-java
+[Vu le : 15/04/25]
+72

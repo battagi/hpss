@@ -1,0 +1,538 @@
+<div class="page-heading catalog-heading">
+  <div>
+    <span class="eyebrow accent">API MANAGEMENT</span>
+    <h1>API catalogue</h1>
+    <p>
+      Explore your services, choose a version and view its API documentation.
+    </p>
+  </div>
+  @if (!selected) {
+  <button
+    class="primary"
+    type="button"
+    (click)="register()"
+    [disabled]="busy() || loading()"
+  >
+    <span aria-hidden="true">+</span> Register API
+  </button>
+  }
+</div>
+@if (error()) {
+<p class="alert alert-error" role="alert">{{ error() }}</p>
+} @if (success()) {
+<p class="alert alert-success" role="status">{{ success() }}</p>
+} @if (!selected) {
+<section class="catalog-summary" aria-label="Catalogue summary">
+  <div>
+    <span class="summary-icon" aria-hidden="true">&lt;/&gt;</span
+    ><span><strong>{{ apis().length }}</strong> Web services</span>
+  </div>
+  <div>
+    <span class="summary-dot" aria-hidden="true"></span
+    ><span><strong>{{ enabledCount() }}</strong> Enabled APIs</span>
+  </div>
+  <div>
+    <span class="summary-icon layers-icon" aria-hidden="true">&#9636;</span
+    ><span><strong>{{ catalogVersions().length }}</strong> API versions</span>
+  </div>
+</section>
+<section
+  class="catalog-browser"
+  aria-label="Browse web services"
+  [attr.aria-busy]="loading()"
+>
+  <div class="catalog-toolbar">
+    <div class="catalog-search">
+      <label for="catalog-search">Search web services</label>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 4.5 4.5" /></svg
+        ><input
+          id="catalog-search"
+          class="input"
+          type="search"
+          placeholder="Search by name or description..."
+          [ngModel]="search()"
+          (ngModelChange)="setFilter('search', $event)"
+        />
+      </div>
+    </div>
+    <div class="catalog-filter">
+      <label for="powercard-version">PowerCARD version</label
+      ><select
+        id="powercard-version"
+        class="input"
+        [ngModel]="powercardVersion()"
+        (ngModelChange)="setFilter('version', $event)"
+      >
+        <option value="all">All versions</option>
+        @for (version of versionOptions(); track version) {
+        <option [value]="version">{{ version }}</option>
+        }
+      </select>
+    </div>
+    <div class="catalog-filter">
+      <label for="catalog-status">Status</label
+      ><select
+        id="catalog-status"
+        class="input"
+        [ngModel]="status()"
+        (ngModelChange)="setFilter('status', $event)"
+      >
+        <option value="all">All statuses</option>
+        <option value="enabled">Enabled</option>
+        <option value="disabled">Disabled</option>
+      </select>
+    </div>
+    <button
+      type="button"
+      class="secondary refresh-button"
+      (click)="load()"
+      [disabled]="loading()"
+      aria-label="Refresh catalogue"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M20 7v5h-5M4 17v-5h5M5.2 8a7.5 7.5 0 0 1 12.3-3L20 8M4 16l2.5 3A7.5 7.5 0 0 0 19 16"
+        />
+      </svg>
+    </button>
+  </div>
+  <div class="results-heading">
+    <h2>Web services</h2>
+    <span class="muted" role="status" aria-live="polite"
+      >{{ filteredApis().length }} of {{ apis().length }} APIs</span
+    >
+  </div>
+  @if (loading()) {
+  <div class="catalog-empty" role="status">
+    <span class="catalog-loader" aria-hidden="true"></span>
+    <h3>Loading web services</h3>
+    <p>Getting your API catalogue...</p>
+  </div>
+  } @else {
+  <div class="service-grid" aria-label="API catalogue">
+    @for (api of pagedApis(); track api.id) {
+    <article class="service-card" [class.service-disabled]="!api.enabled">
+      <div class="service-card-top">
+        <span class="service-icon" aria-hidden="true"
+          ><svg viewBox="0 0 24 24">
+            <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" /></svg></span
+        ><span
+          class="badge"
+          [class.active]="api.enabled"
+          [class.neutral]="!api.enabled"
+          >{{ api.enabled ? 'Enabled' : 'Disabled' }}</span
+        >
+      </div>
+      <span class="service-overline">WEB SERVICE</span>
+      <h3 class="service-name">{{ api.name }}</h3>
+      <p class="service-description">
+        {{ api.description || 'No description provided for this service.' }}
+      </p>
+      <div class="version-labels">
+        @for (version of versionLabels(api); track version) {
+        <span class="version-chip">{{ version }}</span> } @empty {
+        <span class="muted">No versions yet</span> }
+      </div>
+      <button
+        class="service-open"
+        type="button"
+        (click)="select(api)"
+        [attr.aria-label]="'View versions of ' + api.name"
+      >
+        View versions <span aria-hidden="true">&rarr;</span>
+      </button>
+      <div class="service-admin">
+        <button
+          class="text-button"
+          type="button"
+          (click)="edit(api)"
+          [disabled]="busy()"
+        >
+          Edit API</button
+        ><button
+          class="text-button delete-link"
+          type="button"
+          (click)="remove(api)"
+          [disabled]="busy()"
+          [attr.aria-label]="'Delete ' + api.name"
+        >
+          Delete
+        </button>
+      </div>
+    </article>
+    } @empty {
+    <div class="catalog-empty">
+      <span class="empty-icon" aria-hidden="true">&lt;/&gt;</span>
+      <h3>
+        {{ apis().length ? 'No matching web services' : error() ? 'Catalogue
+        unavailable' : 'No APIs registered yet' }}
+      </h3>
+      <p>
+        {{ apis().length ? 'No APIs match this PowerCARD version, search or
+        status. Try adjusting your filters.' : error() ? 'We could not load your
+        web services. Try refreshing the catalogue.' : 'Register your first API
+        to start configuring its versions and documentation.' }}
+      </p>
+      @if (apis().length) {
+      <button class="secondary" type="button" (click)="resetFilters()">
+        Reset filters
+      </button>
+      } @else if (error()) {
+      <button class="secondary" type="button" (click)="load()">
+        Try again
+      </button>
+      } @else {
+      <button class="primary" type="button" (click)="register()">
+        Register API
+      </button>
+      }
+    </div>
+    }
+  </div>
+  @if (filteredApis().length) {
+  <div class="catalog-pagination">
+    <span
+      >Showing {{ pageStart() + 1 }}–{{ rangeEnd() }} of {{
+      filteredApis().length }} services</span
+    >
+    <div>
+      <button
+        class="secondary compact"
+        type="button"
+        [disabled]="currentPage() === 1"
+        (click)="page.set(currentPage() - 1)"
+        aria-label="Previous page"
+      >
+        &larr;</button
+      ><span>Page {{ currentPage() }} of {{ pageCount() }}</span
+      ><button
+        class="secondary compact"
+        type="button"
+        [disabled]="currentPage() === pageCount()"
+        (click)="page.set(currentPage() + 1)"
+        aria-label="Next page"
+      >
+        &rarr;
+      </button>
+    </div>
+  </div>
+  } }
+</section>
+} @else {
+<nav class="catalog-breadcrumb" aria-label="Catalogue navigation">
+  <button type="button" (click)="backToCatalog()">Web services</button
+  ><span aria-hidden="true">/</span>@if (documentation()) {
+  <button type="button" (click)="documentation.set(null)">
+    {{ selected.name }}</button
+  ><span aria-hidden="true">/</span><span>{{ documentation()!.label }}</span> }
+  @else { <span>{{ selected.name }}</span> }
+</nav>
+@if (documentation(); as version) {
+<div class="detail-heading">
+  <button
+    class="secondary compact"
+    type="button"
+    (click)="documentation.set(null)"
+  >
+    &larr; Back to versions</button
+  ><button
+    class="secondary compact"
+    type="button"
+    (click)="editVersion(version)"
+    [disabled]="busy()"
+  >
+    Edit version
+  </button>
+</div>
+<app-catalog-documentation [version]="version" />
+} @else {
+<section class="service-detail-header">
+  <span class="service-icon" aria-hidden="true">&lt;/&gt;</span>
+  <div>
+    <div class="service-title-line">
+      <h2>{{ selected.name }}</h2>
+      <span
+        class="badge"
+        [class.active]="selected.enabled"
+        [class.neutral]="!selected.enabled"
+        >{{ selected.enabled ? 'Enabled' : 'Disabled' }}</span
+      >
+    </div>
+    <p>{{ selected.description || 'No description provided.' }}</p>
+  </div>
+  <button
+    class="secondary compact"
+    type="button"
+    (click)="edit(selected)"
+    [disabled]="busy()"
+  >
+    Edit API
+  </button>
+</section>
+<div class="versions-heading">
+  <div>
+    <h2>
+      Available versions <span class="count-chip">{{ versions().length }}</span>
+    </h2>
+    <p class="muted">
+      Choose a version to explore endpoints and documentation.
+    </p>
+  </div>
+  <button
+    class="primary"
+    type="button"
+    (click)="addVersion()"
+    [disabled]="busy() || versionsLoading()"
+  >
+    + Add version
+  </button>
+</div>
+@if (versionsLoading()) {
+<div class="catalog-empty" role="status">
+  <span class="catalog-loader" aria-hidden="true"></span>
+  <h3>Loading versions...</h3>
+</div>
+} @else {
+<div class="service-grid" aria-label="API versions">
+  @for (version of versions(); track version.id) {
+  <article class="service-card version-card">
+    <div class="service-card-top">
+      <span class="service-icon" aria-hidden="true"
+        ><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg></span
+      ><span
+        class="badge"
+        [class.active]="version.enabled"
+        [class.neutral]="!version.enabled"
+        >{{ version.enabled ? 'Enabled' : 'Disabled' }}</span
+      >
+    </div>
+    <span class="service-overline">{{ selected.name }}</span>
+    <h3>{{ version.label }}</h3>
+    <dl>
+      <div>
+        <dt>Upstream endpoint</dt>
+        <dd class="endpoint">{{ version.upstreamUrl }}</dd>
+      </div>
+      <div>
+        <dt>Request timeout</dt>
+        <dd>{{ version.timeoutMs }} ms</dd>
+      </div>
+      <div>
+        <dt>Documentation</dt>
+        <dd>
+          {{ version.openapiDocument ? 'OpenAPI document' : 'Not configured' }}
+        </dd>
+      </div>
+    </dl>
+    <button
+      class="service-open"
+      type="button"
+      (click)="documentation.set(version)"
+    >
+      View API <span aria-hidden="true">&rarr;</span>
+    </button>
+    <div class="service-admin">
+      <button
+        class="text-button"
+        type="button"
+        (click)="editVersion(version)"
+        [disabled]="busy()"
+      >
+        Edit version</button
+      ><button
+        class="text-button delete-link"
+        type="button"
+        (click)="removeVersion(version)"
+        [disabled]="busy()"
+      >
+        Delete
+      </button>
+    </div>
+  </article>
+  } @empty {
+  <div class="catalog-empty">
+    <span class="empty-icon" aria-hidden="true">&#9636;</span>
+    <h3>
+      {{ error() ? 'Unable to load versions' : 'No versions configured' }}
+    </h3>
+    <p>
+      {{ error() ? 'Try loading the versions again.' : 'Add a version to
+      configure an endpoint and its API documentation.' }}
+    </p>
+    @if (error()) {
+    <button class="secondary" type="button" (click)="select(selected)">
+      Try again
+    </button>
+    } @else {
+    <button class="primary" type="button" (click)="addVersion()">
+      Add version
+    </button>
+    }
+  </div>
+  }
+</div>
+} } }
+
+<dialog
+  #apiDialog
+  class="catalog-dialog"
+  aria-labelledby="api-dialog-title"
+  (cancel)="busy() && $event.preventDefault()"
+>
+  <form #apiForm="ngForm" (ngSubmit)="save()">
+    <div class="dialog-heading">
+      <div>
+        <span class="eyebrow accent">SERVICE CONFIGURATION</span>
+        <h2 id="api-dialog-title">{{ apiId ? 'Edit API' : 'Register API' }}</h2>
+      </div>
+      <button
+        type="button"
+        class="dialog-close"
+        aria-label="Close API editor"
+        [disabled]="busy()"
+        (click)="apiDialog.close()"
+      >
+        &times;
+      </button>
+    </div>
+    @if (error()) {
+    <p class="alert alert-error" role="alert">{{ error() }}</p>
+    }
+    <div class="editor-grid">
+      <label class="wide"
+        >Name<input
+          class="input"
+          name="name"
+          [(ngModel)]="name"
+          required
+          maxlength="100"
+          placeholder="e.g. GetCorporateDetails" /></label
+      ><label class="wide"
+        >Description<textarea
+          class="input description-input"
+          name="description"
+          [(ngModel)]="description"
+          maxlength="500"
+          rows="3"
+          placeholder="Describe what this service does"
+        ></textarea></label
+      ><label class="check"
+        ><input
+          type="checkbox"
+          name="enabled"
+          [(ngModel)]="enabled"
+        />Enabled</label
+      >
+    </div>
+    <div class="dialog-actions">
+      <button
+        type="button"
+        class="secondary"
+        [disabled]="busy()"
+        (click)="apiDialog.close()"
+      >
+        Cancel</button
+      ><button
+        class="primary"
+        [disabled]="busy() || apiForm.invalid || !name.trim()"
+      >
+        {{ busy() ? 'Saving...' : 'Save API' }}
+      </button>
+    </div>
+  </form>
+</dialog>
+<dialog
+  #versionDialog
+  class="catalog-dialog version-dialog"
+  aria-labelledby="version-dialog-title"
+  (cancel)="busy() && $event.preventDefault()"
+>
+  <form #versionForm="ngForm" (ngSubmit)="saveVersion()">
+    <div class="dialog-heading">
+      <div>
+        <span class="eyebrow accent">{{ selected?.name }}</span>
+        <h2 id="version-dialog-title">
+          {{ versionId ? 'Edit version' : 'Add version' }}
+        </h2>
+      </div>
+      <button
+        type="button"
+        class="dialog-close"
+        aria-label="Close version editor"
+        [disabled]="busy()"
+        (click)="versionDialog.close()"
+      >
+        &times;
+      </button>
+    </div>
+    @if (error()) {
+    <p class="alert alert-error" role="alert">{{ error() }}</p>
+    }
+    <div class="editor-grid">
+      <label
+        >Version label<input
+          class="input"
+          name="label"
+          [(ngModel)]="label"
+          required
+          maxlength="40" /></label
+      ><label
+        >Timeout (ms)<input
+          class="input"
+          name="timeout"
+          [(ngModel)]="timeoutMs"
+          type="number"
+          required
+          min="100"
+          max="30000" /></label
+      ><label class="wide"
+        >Upstream base URL<input
+          class="input"
+          name="url"
+          [(ngModel)]="upstreamUrl"
+          type="url"
+          required
+          maxlength="1000" /></label
+      ><label class="wide"
+        >OpenAPI JSON<span class="field-hint"
+          >Optional · Maximum 4,000 characters</span
+        ><textarea
+          class="input code spec-input"
+          name="spec"
+          [(ngModel)]="spec"
+          rows="8"
+          maxlength="4000"
+          placeholder='{"openapi":"3.0.3",...}'
+        ></textarea></label
+      ><label class="check"
+        ><input
+          type="checkbox"
+          name="versionEnabled"
+          [(ngModel)]="versionEnabled"
+        />Enabled</label
+      >
+    </div>
+    <p class="field-hint">
+      Use the upstream service URL without credentials. Access credentials are
+      configured on the backend.
+    </p>
+    <div class="dialog-actions">
+      <button
+        type="button"
+        class="secondary"
+        [disabled]="busy()"
+        (click)="versionDialog.close()"
+      >
+        Cancel</button
+      ><button
+        class="primary"
+        [disabled]="busy() || versionForm.invalid || !label.trim() || !upstreamUrl.trim()"
+      >
+        {{ busy() ? 'Saving...' : 'Save version' }}
+      </button>
+    </div>
+  </form>
+</dialog>

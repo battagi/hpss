@@ -1,0 +1,32 @@
+$kind: http-request
+description: Apply once before sending the numbered requests. Saving the policy clears this key/version budget. Do not send this request between gateway calls.
+url: "{{baseUrl}}/api/rate-policies/{{keyId}}/{{versionId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "algorithm": "FIXED_WINDOW",
+      "quota": 5,
+      "seconds": 20
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      (() => {
+        ['versionId','keyId','clientKey'].forEach(name => {
+          if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');
+        });
+        pm.environment.set('retryAtMs', '');
+        pm.environment.set('retryAfterSeconds', '');
+      })();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      (() => {
+        pm.test('Policy saved and its admission state reset', () => pm.expect([200,204]).to.include(pm.response.code));
+      })();
+    language: text/javascript
+order: 1000

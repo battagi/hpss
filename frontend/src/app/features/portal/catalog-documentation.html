@@ -1,0 +1,195 @@
+@let docs = documentation();
+<section class="documentation-overview" aria-label="API version documentation">
+  <div class="documentation-heading">
+    <div>
+      <span class="eyebrow">API REFERENCE</span>
+      <h2>
+        {{ docs.title }} <span class="version-label">{{ docs.label }}</span>
+      </h2>
+      @if (docs.format) { <span class="format-label">{{ docs.format }}</span> }
+    </div>
+    @if (version().openapiDocument) {
+    <button type="button" class="secondary compact" (click)="download()">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5" />
+      </svg>
+      Download OpenAPI
+    </button>
+    }
+  </div>
+  @if (docs.description) {
+  <p class="description">{{ docs.description }}</p>
+  }
+  <dl class="connection-details">
+    <div>
+      <dt>Upstream URL</dt>
+      <dd><code>{{ version().upstreamUrl }}</code></dd>
+    </div>
+    <div>
+      <dt>Timeout</dt>
+      <dd>{{ version().timeoutMs }} ms</dd>
+    </div>
+    <div>
+      <dt>Version status</dt>
+      <dd>
+        <span
+          class="badge"
+          [class.active]="version().enabled"
+          [class.neutral]="!version().enabled"
+          >{{ version().enabled ? 'Enabled' : 'Disabled' }}</span
+        >
+      </dd>
+    </div>
+  </dl>
+  @if (docs.externalUrl) {
+  <a
+    class="external-link"
+    [href]="docs.externalUrl"
+    target="_blank"
+    rel="noopener noreferrer"
+    >{{ docs.externalLabel }} <span aria-hidden="true">↗</span></a
+  >
+  }
+</section>
+
+@if (docs.state === 'empty') {
+<div class="documentation-empty" role="status">
+  <span class="empty-icon" aria-hidden="true">&#123; &#125;</span>
+  <h3>No OpenAPI document yet</h3>
+  <p>
+    Add an OpenAPI document in the version settings to publish its endpoints,
+    parameters and response definitions here.
+  </p>
+</div>
+} @else if (docs.state === 'invalid') {
+<div class="documentation-empty" role="status">
+  <span class="empty-icon" aria-hidden="true">&#123; &#125;</span>
+  <h3>Documentation could not be displayed</h3>
+  <p>
+    This version needs a valid OpenAPI 3.x or Swagger 2.0 JSON document. You can
+    download the saved document and update it in the version settings.
+  </p>
+</div>
+} @else {
+<div class="operations-heading">
+  <h3>Endpoints</h3>
+  <span
+    >{{ docs.operations.length }} {{ docs.operations.length === 1 ? 'operation'
+    : 'operations' }}</span
+  >
+</div>
+<div class="operations">
+  @for (operation of docs.operations; track operation.key) {
+  <details class="operation" [class.deprecated]="operation.deprecated">
+    <summary>
+      <span class="method" [attr.data-method]="operation.method"
+        >{{ operation.method }}</span
+      >
+      <code class="operation-path">{{ operation.path }}</code>
+      <span class="operation-summary">{{ operation.summary }}</span>
+      @if (operation.deprecated) {
+      <span class="badge neutral">Deprecated</span> }
+      <span class="expand-icon" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="operation-content">
+      @if (operation.tags.length) {
+      <div class="tags">
+        @for (tag of operation.tags; track $index) {
+        <span class="badge neutral">{{ tag }}</span> }
+      </div>
+      } @if (operation.description) {
+      <p class="description">{{ operation.description }}</p>
+      }
+      <h4>Parameters</h4>
+      @if (operation.parameters.length) {
+      <div class="parameter-scroll">
+        <table aria-label="Endpoint parameters">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Location</th>
+              <th>Description / schema</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (parameter of operation.parameters; track $index) {
+            <tr>
+              <td>
+                <code>{{ parameter.name }}</code>@if (parameter.required) {
+                <span class="required-label">Required</span> }
+              </td>
+              <td>{{ parameter.location || 'Unspecified' }}</td>
+              <td>
+                @if (parameter.description) {
+                <p class="description">{{ parameter.description }}</p>
+                }@if (parameter.schema) {
+                <pre>{{ parameter.schema }}</pre>
+                }
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      } @else {
+      <p class="empty-note">No parameters are defined for this endpoint.</p>
+      } @if (operation.request; as request) {
+      <h4>
+        Request body @if (request.required) {
+        <span class="required-label inline">Required</span> }
+      </h4>
+      @if (request.description) {
+      <p class="description">{{ request.description }}</p>
+      } @for (media of request.media; track $index) {
+      <div class="media-definition">
+        <span class="media-type">{{ media.type }}</span> @if (media.schema) {
+        <h5>Schema</h5>
+        <pre>{{ media.schema }}</pre>
+        } @for (example of media.examples; track $index) {
+        <h5>{{ example.name }}</h5>
+        <pre>{{ example.value }}</pre>
+        }
+      </div>
+      } @empty {
+      <p class="empty-note">No request content is defined.</p>
+      } }
+      <h4>Responses</h4>
+      @for (response of operation.responses; track response.status) {
+      <div class="response-definition">
+        <div class="response-heading">
+          <code class="response-status">{{ response.status }}</code>
+          <p class="description">
+            {{ response.description || 'No description provided.' }}
+          </p>
+        </div>
+        @for (media of response.media; track $index) {
+        <div class="media-definition">
+          <span class="media-type">{{ media.type }}</span> @if (media.schema) {
+          <h5>Schema</h5>
+          <pre>{{ media.schema }}</pre>
+          } @for (example of media.examples; track $index) {
+          <h5>{{ example.name }}</h5>
+          <pre>{{ example.value }}</pre>
+          }
+        </div>
+        }
+      </div>
+      } @empty {
+      <p class="empty-note">No responses are defined for this endpoint.</p>
+      }
+    </div>
+  </details>
+  } @empty {
+  <div class="documentation-empty" role="status">
+    <h3>No endpoints are documented</h3>
+    <p>The saved document does not define any HTTP operations under paths.</p>
+  </div>
+  }
+</div>
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "eventId": "8ba857d3-e86f-4246-a513-a7d12db59011",
+  "occurredAt": "2026-11-05T10:00:00Z",
+  "callerId": "3e4c1943-4f7c-49e0-a632-23f0a6e6c821",
+  "apiVersionId": "7bf0ba93-41ad-42d4-9d6c-e4fa48401bf7",
+  "httpMethod": "GET",
+  "httpStatus": 200,
+  "durationMs": 24
+}

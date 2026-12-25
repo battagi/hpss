@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:apim-test;DB_CLOSE_DELAY=-1;MODE=Oracle
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+apim:
+  mail-delivery: file
+  jwt-secret: test-secret-only-at-least-thirty-two-characters-long
+  cookie-secure: false
+  bootstrap-email: admin@powerconnect.local
+  bootstrap-password: LocalDemo!2026

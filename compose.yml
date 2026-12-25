@@ -1,0 +1,56 @@
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    ports:
+      - '127.0.0.1:9092:9092'
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,INTERNAL://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,INTERNAL://kafka:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+  upstream:
+    image: python:3.12-alpine
+    volumes:
+      - ./scripts/demo-upstream.py:/demo.py:ro
+    environment:
+      DEMO_BIND: 0.0.0.0
+      DEMO_UPSTREAM_TOKEN: ${APIM_DEMO_UPSTREAM_TOKEN:-}
+    command: ["python", "/demo.py"]
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      # The Gmail launcher imports only mail settings from ignored .env.local.
+      # Keep the Docker database/network settings in .env.
+      APIM_MAIL_DELIVERY: ${APIM_MAIL_DELIVERY:-file}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@example.test}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-true}
+      MAIL_STARTTLS_ENABLED: ${MAIL_STARTTLS_ENABLED:-true}
+      MAIL_STARTTLS_REQUIRED: ${MAIL_STARTTLS_REQUIRED:-true}
+      MAIL_SSL_ENABLED: ${MAIL_SSL_ENABLED:-false}
+    volumes:
+      - apim-configured-data:/app/data
+    depends_on: [kafka, upstream]
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:4200:80"]
+    depends_on: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 36
+      start_period: 20s
+volumes:
+  apim-configured-data:

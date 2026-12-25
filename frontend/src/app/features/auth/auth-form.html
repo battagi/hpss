@@ -1,0 +1,92 @@
+<div class="form-card">
+  <span class="form-overline">POWERCONNECT APIM</span>
+  <header class="form-header">
+    <h2 class="form-title">{{text.title}}</h2>
+    <p class="form-subtitle">{{text.description}}</p>
+  </header>
+  @if(error()){
+  <div class="alert alert-error" role="alert">{{error()}}</div>
+  } @if(success()){
+  <div class="alert alert-success" role="status">{{success()}}</div>
+  } @if(!success()) {
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    @if(mode()!=='reset-password') {
+    <div class="field-group">
+      <label class="field-label" for="email">Email address</label
+      ><input
+        class="input"
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="username"
+        placeholder="you@company.com"
+        maxlength="254"
+        [attr.aria-invalid]="invalid('email')"
+      />
+      @if(invalid('email')){<small class="field-error"
+        >Enter a valid email address.</small
+      >}
+    </div>
+    } @if(mode()==='login' || mode()==='reset-password') {
+    <div class="field-group">
+      <label class="field-label" for="password"
+        >{{mode()==='reset-password'?'New password':'Password'}}</label
+      >
+      <div class="password-field">
+        <input
+          class="input"
+          id="password"
+          [type]="showPassword()?'text':'password'"
+          formControlName="password"
+          [attr.autocomplete]="mode()==='login'?'current-password':'new-password'"
+          [attr.aria-invalid]="invalid('password')"
+        /><button
+          type="button"
+          (click)="showPassword.set(!showPassword())"
+          [attr.aria-label]="showPassword()?'Hide password':'Show password'"
+        >
+          {{showPassword()?'Hide':'Show'}}
+        </button>
+      </div>
+      @if(invalid('password')){<small class="field-error"
+        >{{mode()==='login'?'Enter your password.':'Use at least 12
+        characters.'}}</small
+      >} @if(mode()!=='login'){<small class="muted"
+        >At least 12 characters with uppercase, lowercase and a number. Maximum
+        72 UTF-8 bytes.</small
+      >}
+    </div>
+    } @if(mode()==='reset-password') {
+    <div class="field-group">
+      <label class="field-label" for="confirmPassword">Confirm password</label
+      ><input
+        class="input"
+        id="confirmPassword"
+        type="password"
+        formControlName="confirmPassword"
+        autocomplete="new-password"
+      />
+      @if(invalid('confirmPassword')){<small class="field-error"
+        >Confirm your password.</small
+      >}
+    </div>
+    } @if(mode()==='login'){
+    <div class="form-links-end">
+      <a class="form-link" routerLink="/forgot-password">Forgot password?</a>
+    </div>
+    }
+    <app-ui-button
+      type="submit"
+      [loading]="busy()"
+      [disabled]="form.invalid"
+      loadingLabel="Please wait…"
+      >{{text.button}}</app-ui-button
+    >
+  </form>
+  }
+  <div class="auth-secondary">
+    @if(mode()==='login'){
+    <p class="muted">Access is managed by your Super Admin.</p>
+    } @else{<a class="form-link" routerLink="/login">Back to sign in</a>}
+  </div>
+</div>

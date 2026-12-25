@@ -1,0 +1,110 @@
+{
+  "environment": "Local PowerConnect with fictional upstream",
+  "scenarios": [
+    {
+      "scenario": "GET preserves path and query",
+      "status": 200,
+      "response": {
+        "service": "Local demonstration upstream",
+        "method": "GET",
+        "path": "/echo/ping?demo=1",
+        "body": "",
+        "tokenAccepted": true,
+        "apiKeyReceived": false
+      }
+    },
+    {
+      "scenario": "POST preserves method and JSON",
+      "status": 200,
+      "response": {
+        "service": "Local demonstration upstream",
+        "method": "POST",
+        "path": "/echo/payments?source=demo",
+        "body": "{\"amount\": 100, \"currency\": \"MAD\"}",
+        "tokenAccepted": true,
+        "apiKeyReceived": false
+      }
+    },
+    {
+      "scenario": "Missing key rejected",
+      "status": 401,
+      "response": {
+        "code": "INVALID_API_KEY",
+        "message": "A valid X-API-Key is required.",
+        "timestamp": "2026-12-11T09:53:45.241130200Z"
+      }
+    },
+    {
+      "scenario": "Upstream timeout",
+      "status": 504,
+      "response": {
+        "code": "UPSTREAM_TIMEOUT",
+        "message": "Upstream timed out.",
+        "timestamp": "2026-12-11T09:53:46.258016500Z"
+      }
+    },
+    {
+      "scenario": "Rate policy decision",
+      "status": 200
+    },
+    {
+      "scenario": "Rate policy decision",
+      "status": 429
+    },
+    {
+      "scenario": "Rotated old key rejected",
+      "status": 401,
+      "response": {
+        "code": "INVALID_API_KEY",
+        "message": "Key is invalid, expired, revoked or lacks API permission.",
+        "timestamp": "2026-12-11T09:53:46.449207600Z"
+      }
+    },
+    {
+      "scenario": "Replacement key accepted",
+      "status": 200,
+      "response": {
+        "service": "Local demonstration upstream",
+        "method": "GET",
+        "path": "/echo/ping",
+        "body": "",
+        "tokenAccepted": true,
+        "apiKeyReceived": false
+      }
+    },
+    {
+      "scenario": "Revoked key rejected",
+      "status": 401,
+      "response": {
+        "code": "INVALID_API_KEY",
+        "message": "Key is invalid, expired, revoked or lacks API permission.",
+        "timestamp": "2026-12-11T09:53:46.526206700Z"
+      }
+    },
+    {
+      "scenario": "Disabled API rejected",
+      "status": 503,
+      "response": {
+        "code": "API_DISABLED",
+        "message": "This API is disabled.",
+        "timestamp": "2026-12-11T09:53:46.568068800Z"
+      }
+    },
+    {
+      "scenario": "Deletion with dependencies guarded",
+      "status": 400,
+      "response": {
+        "code": "VERSION_IN_USE",
+        "message": "Version has keys, events or policies. Disable it to retain history.",
+        "timestamp": "2026-12-11T09:53:46.604653500Z"
+      }
+    }
+  ],
+  "pipeline": {
+    "published": 0,
+    "pending": 10,
+    "consumed": 0
+  },
+  "eventCount": 10,
+  "recordedAt": "2026-12-11T09:53:46.651057+00:00"
+}

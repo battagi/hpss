@@ -1,0 +1,3 @@
+$kind: collection
+description: A separate policy reset and burst. The first request waits at most five seconds to avoid starting near a fixed-window boundary. Run this folder with zero request delay.
+order: 4000

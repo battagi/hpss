@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/rate-policies/{{keyId}}/{{versionId}}"
+method: DELETE
+scripts:
+  - type: beforeRequest
+    code: |-
+      (() => {
+        ['versionId','keyId','clientKey'].forEach(name => {
+          if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');
+        });
+      })();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      (() => {
+        pm.test('No rate policy is configured for the main demo client', () => pm.expect([200,204]).to.include(pm.response.code));
+      })();
+    language: text/javascript
+order: 1000

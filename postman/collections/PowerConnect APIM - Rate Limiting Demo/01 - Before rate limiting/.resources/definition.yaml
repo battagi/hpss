@@ -1,0 +1,3 @@
+$kind: collection
+description: Six gateway calls succeed with no policy configured. This is a functional baseline, not a throughput benchmark.
+order: 2000

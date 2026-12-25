@@ -1,0 +1,17 @@
+$kind: http-request
+description: The main client/version has at least one HTTP 429 with rejectionReason RATE_LIMIT_EXCEEDED. The same event appears in the website's Gateway events screen after Refresh.
+url: "{{baseUrl}}/api/events"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      (() => {
+        pm.test('Gateway events are available', () => pm.response.to.have.status(200));
+        if (pm.response.code === 200) {
+          const demoEvents = pm.response.json();
+          const demoHasRejection = Array.isArray(demoEvents) && demoEvents.some(event => event.callerId === pm.environment.get('keyId') && event.apiVersionId === pm.environment.get('versionId') && event.httpStatus === 429 && event.rejectionReason === 'RATE_LIMIT_EXCEEDED');
+          pm.test('This demo has a recorded RATE_LIMIT_EXCEEDED event', () => pm.expect(demoHasRejection).to.eql(true));
+        }
+      })();
+    language: text/javascript
+order: 10000

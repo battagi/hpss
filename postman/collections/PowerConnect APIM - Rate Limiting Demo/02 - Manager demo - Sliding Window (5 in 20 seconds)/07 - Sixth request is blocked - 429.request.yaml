@@ -1,0 +1,32 @@
+$kind: http-request
+description: "This is the screenshot to show the manager: HTTP 429, a positive Retry-After header, and passing Test Results. Run the numbered calls quickly so all five previous admissions are still within the last 20 seconds."
+url: "{{baseUrl}}/gateway/{{versionId}}/ping"
+method: GET
+headers:
+  X-API-Key: "{{clientKey}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      (() => {
+        ['versionId','keyId','clientKey'].forEach(name => {
+          if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');
+        });
+      })();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      (() => {
+        pm.test('Excess request is blocked (429 Too Many Requests)', () => pm.response.to.have.status(429));
+        const demoRetrySeconds = Number(pm.response.headers.get('Retry-After'));
+        pm.test('Retry-After provides a positive whole number of seconds', () => pm.expect(Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20).to.eql(true));
+        pm.test('Blocked response is not cacheable', () => pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'));
+        pm.test('Current gateway returns an empty rejection body', () => pm.expect(pm.response.text()).to.eql(''));
+        if (pm.response.code === 429 && Number.isInteger(demoRetrySeconds) && demoRetrySeconds >= 1 && demoRetrySeconds <= 20) {
+          pm.environment.set('retryAfterSeconds', String(demoRetrySeconds));
+          pm.environment.set('retryAtMs', String(Date.now() + demoRetrySeconds * 1000 + 200));
+        }
+      })();
+    language: text/javascript
+order: 7000

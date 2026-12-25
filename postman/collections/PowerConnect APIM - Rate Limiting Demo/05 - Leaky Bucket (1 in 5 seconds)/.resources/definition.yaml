@@ -1,0 +1,3 @@
+$kind: collection
+description: "Capacity-one admission demonstration: accept, reject, recover. The current implementation bounds queued delay to two seconds; this folder does not claim that five requests can be queued under a 5/20s policy."
+order: 6000

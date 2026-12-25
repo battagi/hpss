@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-05",
+  "backendSuites": [
+    {
+      "suite": "com.hps.powerconnect.KafkaPipelineIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.hps.powerconnect.IdentityIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.hps.powerconnect.GatewayIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "frontendProductionBuild": "passed",
+  "oracleBuildProfile": "passed; no Oracle runtime available",
+  "localHttpDemoScenarios": 9,
+  "browserVisualCheck": "unavailable"
+}

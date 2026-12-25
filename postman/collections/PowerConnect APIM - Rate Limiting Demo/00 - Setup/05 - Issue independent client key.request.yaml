@@ -1,0 +1,33 @@
+$kind: http-request
+description: The key is permitted for this fictional version and expires after 24 hours. The raw secret is saved only to the selected environment.
+url: "{{baseUrl}}/api/keys"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "label": "Independent Postman {{demoSuffix}}",
+      "applicationName": "Independent presentation client",
+      "ownerId": "{{ownerId}}",
+      "expiresAt": "{{keyExpiresAt}}",
+      "versionIds": [
+        "{{versionId}}"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      (() => {
+        pm.test('Demo client key is issued', () => pm.expect([200,201]).to.include(pm.response.code));
+        if (pm.response.code < 200 || pm.response.code >= 300) { pm.execution.setNextRequest(null); throw new Error('Setup request failed. Check application startup and local environment values.'); }
+        const demoBody = pm.response.json();
+        const demoValid = demoBody.key && typeof demoBody.key.id === 'string' && typeof demoBody.secret === 'string' && demoBody.secret.length > 0;
+        pm.test('Key metadata and one-time secret are available', () => pm.expect(Boolean(demoValid)).to.eql(true));
+        if (!demoValid) { pm.execution.setNextRequest(null); throw new Error('Key issuance response does not contain the expected fields.'); }
+        pm.environment.set('independentKeyId', demoBody.key.id);
+        pm.environment.set('independentKey', demoBody.secret);
+      })();
+    language: text/javascript
+order: 5000

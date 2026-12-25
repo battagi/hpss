@@ -1,0 +1,15 @@
+$kind: collection
+description: "Local, repeatable rate limiting demonstration through the actual PowerConnect gateway. Import the matching environment, select it, and run the collection once with one iteration and zero request delay. Setup creates fictional API/version/key records and never sends email. Main presentation: folder 02, using Sliding Window 5 requests/20 seconds. Other folders demonstrate all four implemented algorithms with policy settings documented in each request. No passwords, client keys or tokens are embedded in this collection. Current 429 responses intentionally have an empty body; use Status, Headers and Test Results, plus Gateway events in the website. See docs/POSTMAN_RATE_LIMITING.md."
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      (() => {
+        if (!pm.environment.get('baseUrl')) throw new Error('Import and select the PowerConnect local environment first.');
+      })();
+    language: text/javascript
+auth:
+  - id: 79bf1d5d-a312-4118-aaf0-7a0663edb1d5
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{accessToken}}"

@@ -1,0 +1,8 @@
+<button class="btn-primary" [type]="type" [disabled]="disabled || loading">
+  @if (loading) {
+    <span class="btn-spinner" aria-hidden="true"></span>
+    <span>{{ loadingLabel }}</span>
+  } @else {
+    <ng-content />
+  }
+</button>

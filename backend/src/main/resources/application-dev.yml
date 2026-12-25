@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/apim;DB_CLOSE_ON_EXIT=FALSE;MODE=Oracle
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+apim:
+  cookie-secure: false
+  bootstrap-email: ${APIM_ADMIN_EMAIL:admin@powerconnect.local}
+  bootstrap-password: ${APIM_ADMIN_PASSWORD:LocalDemo!2026}
+  dev-key-file: ./data/dev-jwt.key
+  dev-mail-dir: ./data/mail
+  mail-delivery: ${APIM_MAIL_DELIVERY:file}

@@ -1,0 +1,34 @@
+$kind: http-request
+description: Waits for the rejection's Retry-After header, then proves the budget can admit a new request.
+url: "{{baseUrl}}/gateway/{{versionId}}/ping"
+method: GET
+headers:
+  X-API-Key: "{{clientKey}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      (() => {
+        ['versionId','keyId','clientKey'].forEach(name => {
+          if (!pm.environment.get(name)) throw new Error('Run 00 - Setup first; missing ' + name + '.');
+        });
+        const demoRetryAt = Number(pm.environment.get('retryAtMs'));
+        if (!Number.isFinite(demoRetryAt) || demoRetryAt <= 0) throw new Error('Run the preceding rejection request first.');
+        const demoWaitMs = Math.max(0, demoRetryAt - Date.now());
+        if (demoWaitMs > 25000) throw new Error('Retry time exceeds this demo range; run the preceding rejection request again.');
+        setTimeout(() => {}, demoWaitMs);
+      })();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      (() => {
+        pm.test('Request reaches the demo API (200 OK)', () => pm.response.to.have.status(200));
+        if (pm.response.code === 200) {
+          const demoBody = pm.response.json();
+          pm.test('Caller API key is stripped before forwarding', () => pm.expect(demoBody.apiKeyReceived === false).to.eql(true));
+          pm.test('Demo API response is readable JSON', () => pm.expect(demoBody !== null && typeof demoBody === 'object').to.eql(true));
+        }
+      })();
+    language: text/javascript
+order: 8000

@@ -1,0 +1,831 @@
+{
+  "recordedAt": "2026-12-18T08:56:31.731Z",
+  "collection": "PowerConnect APIM - Rate Limiting Demo",
+  "target": "http://localhost:8080",
+  "folder": null,
+  "passed": true,
+  "totals": {
+    "requests": 38,
+    "assertions": 102,
+    "failedAssertions": 0,
+    "failedRequests": 0
+  },
+  "requests": [
+    {
+      "name": "01 - Sign in as Admin",
+      "method": "POST",
+      "status": 200,
+      "responseMs": 1471,
+      "assertions": [
+        {
+          "name": "Admin login succeeds",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Login supplies an access token and account ID",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "02 - Create fictional demo API",
+      "method": "POST",
+      "status": 200,
+      "responseMs": 171,
+      "assertions": [
+        {
+          "name": "Fictional API is created",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "API ID is available",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "03 - Add demo API version",
+      "method": "POST",
+      "status": 200,
+      "responseMs": 164,
+      "assertions": [
+        {
+          "name": "Demo version is created",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Version ID is available",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "04 - Issue main demo client key",
+      "method": "POST",
+      "status": 200,
+      "responseMs": 148,
+      "assertions": [
+        {
+          "name": "Demo client key is issued",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Key metadata and one-time secret are available",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "05 - Issue independent client key",
+      "method": "POST",
+      "status": 200,
+      "responseMs": 40,
+      "assertions": [
+        {
+          "name": "Demo client key is issued",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Key metadata and one-time secret are available",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "01 - Remove main client's rate policy",
+      "method": "DELETE",
+      "status": 200,
+      "responseMs": 15,
+      "assertions": [
+        {
+          "name": "No rate policy is configured for the main demo client",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "02 - Without limit - request 1 is accepted",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 368,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "03 - Without limit - request 2 is accepted",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 22,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "04 - Without limit - request 3 is accepted",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 41,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "05 - Without limit - request 4 is accepted",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 43,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "06 - Without limit - request 5 is accepted",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 39,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "07 - Without limit - request 6 is accepted",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 37,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "01 - Set Sliding Window to 5 requests per 20 seconds",
+      "method": "PUT",
+      "status": 200,
+      "responseMs": 48,
+      "assertions": [
+        {
+          "name": "Policy saved and its admission state reset",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "02 - Allowed request 1 of 5",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 20,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "03 - Allowed request 2 of 5",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 17,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "04 - Allowed request 3 of 5",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 32,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "05 - Allowed request 4 of 5",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 24,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "06 - Allowed request 5 of 5",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 23,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "07 - Sixth request is blocked - 429",
+      "method": "GET",
+      "status": 429,
+      "responseMs": 62,
+      "assertions": [
+        {
+          "name": "Excess request is blocked (429 Too Many Requests)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Retry-After provides a positive whole number of seconds",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Blocked response is not cacheable",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Current gateway returns an empty rejection body",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "08 - Another client still succeeds",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 22,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "09 - Wait for Retry-After, then recover - 200",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 48,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "10 - Show recorded rate limit events",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 66,
+      "assertions": [
+        {
+          "name": "Gateway events are available",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "This demo has a recorded RATE_LIMIT_EXCEEDED event",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "01 - Set Fixed Window to 5 requests per 20 seconds",
+      "method": "PUT",
+      "status": 200,
+      "responseMs": 9,
+      "assertions": [
+        {
+          "name": "Policy saved and its admission state reset",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "02 - Fixed Window - allowed request 1",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 15,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "03 - Fixed Window - allowed request 2",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 22,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "04 - Fixed Window - allowed request 3",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 16,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "05 - Fixed Window - allowed request 4",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 17,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "06 - Fixed Window - allowed request 5",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 19,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "07 - Fixed Window - sixth request is blocked",
+      "method": "GET",
+      "status": 429,
+      "responseMs": 14,
+      "assertions": [
+        {
+          "name": "Excess request is blocked (429 Too Many Requests)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Retry-After provides a positive whole number of seconds",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Blocked response is not cacheable",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Current gateway returns an empty rejection body",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "08 - Fixed Window - wait and recover",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 32,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "01 - Set Token Bucket to 1 request per 5 seconds",
+      "method": "PUT",
+      "status": 200,
+      "responseMs": 20,
+      "assertions": [
+        {
+          "name": "Policy saved and its admission state reset",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "02 - Token Bucket - first request is accepted",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 29,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "03 - Token Bucket - immediate second request is blocked",
+      "method": "GET",
+      "status": 429,
+      "responseMs": 11,
+      "assertions": [
+        {
+          "name": "Excess request is blocked (429 Too Many Requests)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Retry-After provides a positive whole number of seconds",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Blocked response is not cacheable",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Current gateway returns an empty rejection body",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "04 - Token Bucket - wait and recover",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 37,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "01 - Set Leaky Bucket to 1 request per 5 seconds",
+      "method": "PUT",
+      "status": 200,
+      "responseMs": 32,
+      "assertions": [
+        {
+          "name": "Policy saved and its admission state reset",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "02 - Leaky Bucket - first request is accepted",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 37,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "03 - Leaky Bucket - immediate second request is blocked",
+      "method": "GET",
+      "status": 429,
+      "responseMs": 22,
+      "assertions": [
+        {
+          "name": "Excess request is blocked (429 Too Many Requests)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Retry-After provides a positive whole number of seconds",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Blocked response is not cacheable",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Current gateway returns an empty rejection body",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "04 - Leaky Bucket - wait and recover",
+      "method": "GET",
+      "status": 200,
+      "responseMs": 33,
+      "assertions": [
+        {
+          "name": "Request reaches the demo API (200 OK)",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Caller API key is stripped before forwarding",
+          "passed": true,
+          "skipped": false
+        },
+        {
+          "name": "Demo API response is readable JSON",
+          "passed": true,
+          "skipped": false
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "runnerError": false
+}

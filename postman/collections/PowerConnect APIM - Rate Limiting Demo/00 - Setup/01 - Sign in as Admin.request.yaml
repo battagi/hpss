@@ -1,0 +1,39 @@
+$kind: http-request
+description: Uses the credentials in the selected local environment. Generated credentials and tokens stay in that environment and are never printed by scripts.
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{{loginBody}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      (() => {
+        const demoNeeded = ['baseUrl', 'upstreamUrl', 'adminEmail', 'adminPassword'];
+        demoNeeded.forEach(name => {
+          if (!pm.environment.get(name)) throw new Error('Select the local environment and set ' + name + ' before running Setup.');
+        });
+        ['accessToken','ownerId','apiId','versionId','keyId','clientKey','independentKeyId','independentKey','retryAtMs','retryAfterSeconds'].forEach(name => pm.environment.set(name, ''));
+        pm.environment.set('demoSuffix', Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7));
+        pm.environment.set('keyExpiresAt', new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString());
+        pm.variables.set('loginBody', JSON.stringify({email: pm.environment.get('adminEmail'), password: pm.environment.get('adminPassword')}));
+      })();
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      (() => {
+        pm.test('Admin login succeeds', () => pm.response.to.have.status(200));
+        if (pm.response.code < 200 || pm.response.code >= 300) { pm.execution.setNextRequest(null); throw new Error('Setup request failed. Check application startup and local environment values.'); }
+        const demoBody = pm.response.json();
+        const demoValid = typeof demoBody.accessToken === 'string' && demoBody.accessToken.length > 0 && demoBody.user && typeof demoBody.user.id === 'string';
+        pm.test('Login supplies an access token and account ID', () => pm.expect(Boolean(demoValid)).to.eql(true));
+        if (!demoValid) { pm.execution.setNextRequest(null); throw new Error('Login response does not contain the expected fields.'); }
+        pm.environment.set('accessToken', demoBody.accessToken);
+        pm.environment.set('ownerId', demoBody.user.id);
+      })();
+    language: text/javascript
+order: 1000

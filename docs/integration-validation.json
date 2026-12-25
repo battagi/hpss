@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-11",
+  "upstreamEnvironment": "local bearer-enforcing mock; not real HPS",
+  "backendTestSuites": [
+    {
+      "name": "com.hps.powerconnect.GatewayIntegrationTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.hps.powerconnect.IdentityIntegrationTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.hps.powerconnect.KafkaPipelineIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.hps.powerconnect.MailDeliveryIntegrationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.hps.powerconnect.MailDeliveryTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "backendTestsPassed": 25,
+  "gatewaySmokeChecks": 11,
+  "liveOutgoingTokenAccepted": true,
+  "liveOutgoingApiKeyPresent": false,
+  "frontendProductionBuild": "passed",
+  "browserLoginAndNavigation": "passed",
+  "liveEmailTest": {
+    "recipient": "ayoubbattagi2@gmail.com",
+    "operation": "resend",
+    "httpStatus": 503,
+    "code": "MAIL_NOT_CONFIGURED",
+    "existingAccountPreserved": true,
+    "generatedForLiveAttempt": false,
+    "realSmtpProviderAccepted": false,
+    "inboxDeliveryConfirmed": false
+  },
+  "mailGenerationAndSetupSecurity": "passed against local SMTP capture; real delivery not attempted without credentials",
+  "secretScan": {
+    "sourceFilesContainingConfiguredSecret": [],
+    "logFilesContainingConfiguredSecret": []
+  },
+  "browserPasswordSetupForm": "passed with synthetic token; real recipient token not consumed",
+  "browserSetupTokenFragmentRemoved": true,
+  "dockerCompose": "YAML parsed and environment mapping reviewed; Docker runtime unavailable"
+}

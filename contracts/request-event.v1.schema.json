@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:powerconnect:request-event:v1",
+  "title": "Sprint 4 masked request outcome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "schemaVersion",
+    "occurredAt",
+    "httpMethod",
+    "httpStatus",
+    "durationMs"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "callerId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Opaque API-key record ID mapped to application_name. Never the key secret."
+    },
+    "apiVersionId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "httpMethod": {
+      "type": "string"
+    },
+    "httpStatus": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rejectionReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

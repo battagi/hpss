@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: f9367869-2b10-4244-8b11-4f87dce32871
+
+cloudResources:
+  collections:
+    ../postman/collections/PowerConnect APIM - Rate Limiting Demo: 330022c2-e325-4821-aa8b-57940490f0cb
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

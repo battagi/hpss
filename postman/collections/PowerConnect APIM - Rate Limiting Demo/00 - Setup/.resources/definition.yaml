@@ -1,0 +1,3 @@
+$kind: collection
+description: Run first, in order. Creates a fresh fictional demo API/version and two client keys. Credentials are read from the selected local environment.
+order: 1000

@@ -1,0 +1,11 @@
+{
+  "$schema":"./node_modules/@angular/cli/lib/config/schema.json",
+  "version":1,
+  "cli":{"analytics":false},
+  "projects":{"apim":{"projectType":"application","root":"","sourceRoot":"src","prefix":"app","architect":{
+    "build":{"builder":"@angular/build:application","options":{"browser":"src/main.ts","tsConfig":"tsconfig.app.json","outputPath":"dist/apim","assets":[{"glob":"**/*","input":"public"}],"styles":["src/styles.scss"]},
+      "configurations":{"production":{"budgets":[{"type":"initial","maximumWarning":"450kB","maximumError":"750kB"},{"type":"anyComponentStyle","maximumWarning":"12kB","maximumError":"24kB"}],"outputHashing":"all"},"development":{"optimization":false,"extractLicenses":false,"sourceMap":true}},"defaultConfiguration":"production"},
+    "serve":{"builder":"@angular/build:dev-server","options":{"proxyConfig":"proxy.conf.json"},"configurations":{"development":{"buildTarget":"apim:build:development"},"production":{"buildTarget":"apim:build:production"}},"defaultConfiguration":"development"},
+    "test":{"builder":"@angular/build:unit-test"}
+  }}}
+}
